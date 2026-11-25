@@ -9,8 +9,9 @@
 |---|---|---|---|---|
 | E0 — Reconhecimento e estrutura | ☑ | `chore: estrutura inicial do repositório` | `ls conteudo/`; ler a seção "Divergências entre fontes" | respostas às dúvidas abaixo |
 | E1 — Taxonomia + schema | ☑ | `feat(conteudo): taxonomia v1` | `python conteudo/_ferramentas/validar.py` e `python -m pytest conteudo/_ferramentas/tests` | equivalência com o padrão Diego (Wallace); playbooks citados só são conferidos a partir do E3 |
-| E2 — Regra do score, referência Decimal e casos de teste | ☑ | `feat(conteudo): regra do score e fator M com casos de teste` | `python conteudo/_ferramentas/validar.py --inject-defects`; `python -m pytest conteudo/_ferramentas/tests/test_score.py` | casos de M com as 25 perguntas só são conferidos a partir do E4 (questionário) |
+| E2 — Regra do score, referência Decimal e casos de teste | ☑ | `feat(conteudo): regra do score e fator M com casos de teste` | `python conteudo/_ferramentas/validar.py --inject-defects`; `python -m pytest conteudo/_ferramentas/tests/test_score.py` | — (os casos de M passaram a ser conferidos no E4) |
 | E3 — Catálogo e playbooks | ☑ | `feat(conteudo): catálogo de ações e playbooks` | `python conteudo/_ferramentas/validar.py`; `python -m pytest conteudo/_ferramentas/tests/test_catalogo.py` | 14 ações com `verificar: true` (normas e prazos a conferir pelo Wallace); GER-07 a GER-09 e PV-26 são proposta (dúvida 7); caminho do No More Ransom a conferir |
+| E4 — Questionário Assess | ☑ | `feat(conteudo): questionário assess` | `python conteudo/_ferramentas/validar.py` (reproduz os 19 casos de M, 7 deles publicados em 24/11) | alinhamento com o Tier 1 (Wallace); perguntas eliminatórias reservadas no schema |
 
 ## Decisões
 
@@ -41,6 +42,9 @@ Cada decisão foi tomada pela opção mais simples e conservadora quando as font
 | D21 | Ids internos (PB-, PV-, GER-) saíram dos textos que o usuário lê e foram para `aciona_playbooks` e `relacionadas`; referências ao protótipo saíram do texto e ficaram em `fonte`. Marca da WhatsApp trocada por "aplicativo de mensagens". | Texto para o usuário em linguagem simples (regra 8); o encadeamento entre planos fica legível para o back. |
 | D22 | Ação marcada `verificar: true` quando cita norma com `verificar: true` ou traz `[verificar]` no texto; o validador exige as duas direções. Prazos sem fonte nos Referenciais (prazo em dobro, 20 dias úteis, 5 anos, números de artigo da Res. 15/2024) ganharam `[verificar]` no texto. | Regra 7. A ação continua no plano (a orientação é segura), mas o Cartão não apresenta o número como certo. |
 | D23 | Ações de prevenção herdaram as famílias das perguntas do Assess que as recomendam; PV-26 (sem pergunta) ficou com F2 e `proposta: true`. | O vínculo família → ação → pergunta → lacuna é o que permite montar o Guide por incidente. |
+| D24 | No Likert, lacuna para o Guide é nível 0, 1 ou 2, ou "Não sei"; lacuna crítica (piso do M) é nível 0 ou 1, ou "Não sei". | O rascunho de 16/11 marcava lacuna em "Em parte", "Não" e "Não sei", que equivalem aos níveis 2 e 0; a regra de 24/11 define a crítica como nível ≤ 1. Dúvida 5. |
+| D25 | Perguntas carregam `origem` (`brunno-2026-11-16` ou `wallace-tier1`) e o schema reserva `eliminatoria`. Os campos do M (`id`, `funcao`, `peso`, `critica`, `familias`, `lacuna`, `acoes`) são obrigatórios para qualquer origem. | Deixa o arquivo pronto para receber o Tier 1 sem mudar a regra (24/11 §5). `TODO(wallace)` registrado no próprio arquivo. |
+| D26 | Pergunta → ação e ação → lacuna são conferidas nos dois sentidos. | Se só um lado for conferido, o Guide pode recomendar uma ação sem saber de qual lacuna ela vem, ou o contrário. |
 
 ## Dúvidas para o Brunno
 

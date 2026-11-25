@@ -874,6 +874,24 @@
       "valor_da_fonte": {
         "m": "1.00",
         "M": "0.90"
+      },
+      "esperado": {
+        "M": "0.90",
+        "motivo": "calculado",
+        "m": "1.00",
+        "aplicaveis": 25,
+        "respondidas": 25,
+        "niveis_funcao": {
+          "GV": "1.00",
+          "ID": "1.00",
+          "PR": "1.00",
+          "DE": "1.00",
+          "RS": "1.00",
+          "RC": "1.00"
+        },
+        "lacunas_criticas": [],
+        "piso_aplicado_por": [],
+        "camada_2_liberada": true
       }
     },
     {
@@ -916,6 +934,24 @@
       "valor_da_fonte": {
         "m": "0.75",
         "M": "0.96"
+      },
+      "esperado": {
+        "M": "0.96",
+        "motivo": "calculado",
+        "m": "0.75",
+        "aplicaveis": 25,
+        "respondidas": 25,
+        "niveis_funcao": {
+          "GV": "0.75",
+          "ID": "0.75",
+          "PR": "0.75",
+          "DE": "0.75",
+          "RS": "0.75",
+          "RC": "0.75"
+        },
+        "lacunas_criticas": [],
+        "piso_aplicado_por": [],
+        "camada_2_liberada": true
       }
     },
     {
@@ -958,6 +994,24 @@
       "valor_da_fonte": {
         "m": "0.50",
         "M": "1.03"
+      },
+      "esperado": {
+        "M": "1.03",
+        "motivo": "calculado",
+        "m": "0.50",
+        "aplicaveis": 25,
+        "respondidas": 25,
+        "niveis_funcao": {
+          "GV": "0.50",
+          "ID": "0.50",
+          "PR": "0.50",
+          "DE": "0.50",
+          "RS": "0.50",
+          "RC": "0.50"
+        },
+        "lacunas_criticas": [],
+        "piso_aplicado_por": [],
+        "camada_2_liberada": true
       }
     },
     {
@@ -1000,6 +1054,31 @@
       "valor_da_fonte": {
         "m": "0.00",
         "M": "1.15"
+      },
+      "esperado": {
+        "M": "1.15",
+        "motivo": "calculado",
+        "m": "0.00",
+        "aplicaveis": 25,
+        "respondidas": 25,
+        "niveis_funcao": {
+          "GV": "0.00",
+          "ID": "0.00",
+          "PR": "0.00",
+          "DE": "0.00",
+          "RS": "0.00",
+          "RC": "0.00"
+        },
+        "lacunas_criticas": [
+          "Q05",
+          "Q09",
+          "Q23"
+        ],
+        "piso_aplicado_por": [
+          "Q05",
+          "Q09"
+        ],
+        "camada_2_liberada": false
       }
     },
     {
@@ -1042,6 +1121,28 @@
       "valor_da_fonte": {
         "m": "0.96",
         "M": "1.05"
+      },
+      "esperado": {
+        "M": "1.05",
+        "motivo": "calculado",
+        "m": "0.96",
+        "aplicaveis": 25,
+        "respondidas": 25,
+        "niveis_funcao": {
+          "GV": "1.00",
+          "ID": "1.00",
+          "PR": "0.87",
+          "DE": "1.00",
+          "RS": "1.00",
+          "RC": "1.00"
+        },
+        "lacunas_criticas": [
+          "Q09"
+        ],
+        "piso_aplicado_por": [
+          "Q09"
+        ],
+        "camada_2_liberada": true
       }
     },
     {
@@ -1084,6 +1185,26 @@
       "valor_da_fonte": {
         "m": "0.94",
         "M": "0.92"
+      },
+      "esperado": {
+        "M": "0.92",
+        "motivo": "calculado",
+        "m": "0.94",
+        "aplicaveis": 25,
+        "respondidas": 25,
+        "niveis_funcao": {
+          "GV": "1.00",
+          "ID": "1.00",
+          "PR": "1.00",
+          "DE": "1.00",
+          "RS": "1.00",
+          "RC": "0.50"
+        },
+        "lacunas_criticas": [
+          "Q23"
+        ],
+        "piso_aplicado_por": [],
+        "camada_2_liberada": true
       }
     },
     {
@@ -1115,6 +1236,17 @@
       },
       "valor_da_fonte": {
         "M": "1.00"
+      },
+      "esperado": {
+        "M": "1.00",
+        "motivo": "cobertura_insuficiente",
+        "m": null,
+        "aplicaveis": 25,
+        "respondidas": 15,
+        "niveis_funcao": null,
+        "lacunas_criticas": [],
+        "piso_aplicado_por": [],
+        "camada_2_liberada": false
       }
     },
     {
@@ -1153,6 +1285,28 @@
             "Q25": 4
           }
         }
+      },
+      "esperado": {
+        "M": "1.05",
+        "motivo": "calculado",
+        "m": "0.94",
+        "aplicaveis": 25,
+        "respondidas": 25,
+        "niveis_funcao": {
+          "GV": "1.00",
+          "ID": "1.00",
+          "PR": "1.00",
+          "DE": "1.00",
+          "RS": "1.00",
+          "RC": "0.50"
+        },
+        "lacunas_criticas": [
+          "Q23"
+        ],
+        "piso_aplicado_por": [
+          "Q23"
+        ],
+        "camada_2_liberada": true
       }
     },
     {
@@ -1191,6 +1345,24 @@
             "Q25": 2
           }
         }
+      },
+      "esperado": {
+        "M": "1.05",
+        "motivo": "calculado",
+        "m": "0.40",
+        "aplicaveis": 25,
+        "respondidas": 25,
+        "niveis_funcao": {
+          "GV": "0.06",
+          "ID": "0.50",
+          "PR": "0.41",
+          "DE": "0.50",
+          "RS": "0.50",
+          "RC": "0.50"
+        },
+        "lacunas_criticas": [],
+        "piso_aplicado_por": [],
+        "camada_2_liberada": true
       }
     },
     {
@@ -1229,6 +1401,24 @@
             "Q25": 2
           }
         }
+      },
+      "esperado": {
+        "M": "1.00",
+        "motivo": "calculado",
+        "m": "0.60",
+        "aplicaveis": 25,
+        "respondidas": 25,
+        "niveis_funcao": {
+          "GV": "0.94",
+          "ID": "0.50",
+          "PR": "0.59",
+          "DE": "0.50",
+          "RS": "0.50",
+          "RC": "0.50"
+        },
+        "lacunas_criticas": [],
+        "piso_aplicado_por": [],
+        "camada_2_liberada": true
       }
     },
     {
@@ -1267,6 +1457,24 @@
             "Q25": 3
           }
         }
+      },
+      "esperado": {
+        "M": "0.95",
+        "motivo": "calculado",
+        "m": "0.80",
+        "aplicaveis": 25,
+        "respondidas": 25,
+        "niveis_funcao": {
+          "GV": "0.97",
+          "ID": "0.75",
+          "PR": "0.79",
+          "DE": "0.75",
+          "RS": "0.75",
+          "RC": "0.75"
+        },
+        "lacunas_criticas": [],
+        "piso_aplicado_por": [],
+        "camada_2_liberada": true
       }
     },
     {
@@ -1300,6 +1508,24 @@
             "Q23": 4
           }
         }
+      },
+      "esperado": {
+        "M": "0.90",
+        "motivo": "calculado",
+        "m": "1.00",
+        "aplicaveis": 25,
+        "respondidas": 20,
+        "niveis_funcao": {
+          "GV": "1.00",
+          "ID": "1.00",
+          "PR": "1.00",
+          "DE": "1.00",
+          "RS": null,
+          "RC": "1.00"
+        },
+        "lacunas_criticas": [],
+        "piso_aplicado_por": [],
+        "camada_2_liberada": true
       }
     },
     {
@@ -1333,6 +1559,17 @@
             "Q23": 4
           }
         }
+      },
+      "esperado": {
+        "M": "1.00",
+        "motivo": "cobertura_insuficiente",
+        "m": null,
+        "aplicaveis": 24,
+        "respondidas": 19,
+        "niveis_funcao": null,
+        "lacunas_criticas": [],
+        "piso_aplicado_por": [],
+        "camada_2_liberada": false
       }
     },
     {
@@ -1371,6 +1608,24 @@
             "Q25": 4
           }
         }
+      },
+      "esperado": {
+        "M": "0.90",
+        "motivo": "calculado",
+        "m": "1.00",
+        "aplicaveis": 25,
+        "respondidas": 25,
+        "niveis_funcao": {
+          "GV": "1.00",
+          "ID": "1.00",
+          "PR": "1.00",
+          "DE": "1.00",
+          "RS": "1.00",
+          "RC": "1.00"
+        },
+        "lacunas_criticas": [],
+        "piso_aplicado_por": [],
+        "camada_2_liberada": true
       }
     },
     {
@@ -1409,6 +1664,17 @@
             "Q25": 4
           }
         }
+      },
+      "esperado": {
+        "M": "1.00",
+        "motivo": "vencido",
+        "m": null,
+        "aplicaveis": 0,
+        "respondidas": 0,
+        "niveis_funcao": null,
+        "lacunas_criticas": [],
+        "piso_aplicado_por": [],
+        "camada_2_liberada": false
       }
     },
     {
@@ -1418,6 +1684,17 @@
       "entrada": {
         "familia": "F1",
         "formulario": null
+      },
+      "esperado": {
+        "M": "1.00",
+        "motivo": "sem_formulario",
+        "m": null,
+        "aplicaveis": 0,
+        "respondidas": 0,
+        "niveis_funcao": null,
+        "lacunas_criticas": [],
+        "piso_aplicado_por": [],
+        "camada_2_liberada": false
       }
     },
     {
@@ -1456,6 +1733,24 @@
             "Q25": 4
           }
         }
+      },
+      "esperado": {
+        "M": "0.90",
+        "motivo": "calculado",
+        "m": "1.00",
+        "aplicaveis": 22,
+        "respondidas": 22,
+        "niveis_funcao": {
+          "GV": "1.00",
+          "ID": "1.00",
+          "PR": "1.00",
+          "DE": "1.00",
+          "RS": "1.00",
+          "RC": "1.00"
+        },
+        "lacunas_criticas": [],
+        "piso_aplicado_por": [],
+        "camada_2_liberada": true
       }
     },
     {
@@ -1493,6 +1788,30 @@
             "Q23": 1
           }
         }
+      },
+      "esperado": {
+        "M": "1.09",
+        "motivo": "calculado",
+        "m": "0.25",
+        "aplicaveis": 11,
+        "respondidas": 11,
+        "niveis_funcao": {
+          "GV": "0.25",
+          "ID": "0.25",
+          "PR": "0.25",
+          "DE": "0.25",
+          "RS": "0.25",
+          "RC": "0.25"
+        },
+        "lacunas_criticas": [
+          "Q05",
+          "Q09",
+          "Q23"
+        ],
+        "piso_aplicado_por": [
+          "Q09"
+        ],
+        "camada_2_liberada": false
       }
     },
     {
@@ -1530,6 +1849,24 @@
             "Q23": 2
           }
         }
+      },
+      "esperado": {
+        "M": "1.03",
+        "motivo": "calculado",
+        "m": "0.50",
+        "aplicaveis": 11,
+        "respondidas": 11,
+        "niveis_funcao": {
+          "GV": "0.50",
+          "ID": "0.50",
+          "PR": "0.50",
+          "DE": "0.50",
+          "RS": "0.50",
+          "RC": "0.50"
+        },
+        "lacunas_criticas": [],
+        "piso_aplicado_por": [],
+        "camada_2_liberada": true
       }
     }
   ]

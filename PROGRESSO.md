@@ -76,7 +76,7 @@ Legenda: ☐ a fazer · ◐ em andamento · ☑ feito · ⚠ depende de decisão
 | ☐ | Conteúdo do chat guiado: perguntas fixas, orientações por família, textos de consentimento | 01–02/12 | `conteudo/chatbot/` |
 | ☐ | Texto de limites (orienta, não é parecer jurídico) | 03/12 | `conteudo/chatbot/` |
 | ☐ | Design visual (tokens + página de referência do resultado) | até 02/12 | `design/` |
-| ⚠ | Questionário Assess alinhado ao Tier 1 do Wallace (campos para o cálculo do M) | depende do corte | `conteudo/assess/` |
+| ◐ | Questionário Assess alinhado ao Tier 1 do Wallace (campos para o cálculo do M): 25 perguntas e schema prontos; falta o Tier 1 | depende do corte | `conteudo/assess/` |
 | ☐ | Revisão de segurança do MVP + parecer | 05–06/12 | `docs/revisao-seguranca.md` |
 | ☐ | Anexo III: seções 3, 4 e 8 | 07/12 | fora do repo |
 | ☐ | Remarcar com o desenvolvedor do dFrui (fluxo guiado apontando para os nossos modelos) e contatar a equipe do IA Hub sobre o cálculo do percentual | esta semana | `docs/` |

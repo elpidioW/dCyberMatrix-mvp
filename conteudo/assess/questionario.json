@@ -1,0 +1,928 @@
+{
+  "versao": "1.0.0",
+  "atualizado_em": "2026-11-24",
+  "situacao": "proposta",
+  "fonte": "Rascunho Questionário Assess (16/11/2026), 25 perguntas; Proposta Score e Fator M (24/11/2026), seções 3, 5 e 6",
+  "descricao": "Formulário de maturidade (Assess) que alimenta o fator M e o plano de prevenção (Guide). Cada pergunta traz os campos que o cálculo do M exige (id, funcao, peso, critica, familias) e a ligação com o catálogo (lacuna e acoes). Perguntas de outra origem (ex.: Tier 1 do Wallace) entram com os mesmos campos obrigatórios.",
+  "pendencias": [
+    "TODO(wallace): alinhar com o Tier 1 (20 perguntas Sim/Parcial/Não, 5 eliminatórias, 80%). Cada pergunta nova precisa de id, funcao, peso, critica, familias, lacuna e acoes; origem 'wallace-tier1'. Sim/Parcial/Não equivale aos níveis 4/2/0.",
+    "TODO(brunno): confirmar se PV-26 (privilégios mínimos) vira a 26ª pergunta ou fica só no playbook de ransomware."
+  ],
+  "escala_resposta": {
+    "niveis": [
+      {
+        "nivel": 0,
+        "rotulo": "Não existe",
+        "nota": "0.00"
+      },
+      {
+        "nivel": 1,
+        "rotulo": "Informal: às vezes, depende de alguém lembrar",
+        "nota": "0.25"
+      },
+      {
+        "nivel": 2,
+        "rotulo": "Parcial: existe para parte das coisas",
+        "nota": "0.50"
+      },
+      {
+        "nivel": 3,
+        "rotulo": "Implementado: existe para tudo o que importa",
+        "nota": "0.75"
+      },
+      {
+        "nivel": 4,
+        "rotulo": "Implementado e verificado: revisado ou testado com regularidade",
+        "nota": "1.00"
+      }
+    ],
+    "nao_sei": {
+      "valor": "nao_sei",
+      "rotulo": "Não sei",
+      "nota": "0.00",
+      "conta_como_respondida": true,
+      "observacao": "Conta como lacuna e aparece à parte, como 'verificar com quem cuida da TI'."
+    },
+    "nao_se_aplica": {
+      "valor": "nao_se_aplica",
+      "rotulo": "Não se aplica",
+      "observacao": "A pergunta sai da conta. Só é oferecida nas perguntas com admite_nao_se_aplica = true."
+    },
+    "equivalencia_sim_em_parte_nao": {
+      "sim": 4,
+      "em_parte": 2,
+      "nao": 0
+    },
+    "fonte": "Proposta Score e Fator M (24/11/2026), seção 3, passo 1"
+  },
+  "lacuna": {
+    "regra": "A pergunta indica lacuna (vai para o plano de prevenção) quando a resposta é nível 0, 1 ou 2, ou 'Não sei'.",
+    "nivel_maximo": 2,
+    "lacuna_critica": "Pergunta crítica com nível 0, nível 1 ou 'Não sei' (piso do M, ver score/regra-score.json).",
+    "fonte": "Rascunho Questionário 16/11 (Em parte, Não e Não sei indicam lacuna), convertido para a escala 0–4; decisão D24"
+  },
+  "camadas": [
+    {
+      "id": 1,
+      "nome": "Triagem",
+      "tempo_estimado_min": 4,
+      "perguntas": [
+        "Q01",
+        "Q04",
+        "Q05",
+        "Q09",
+        "Q10",
+        "Q12",
+        "Q13",
+        "Q14",
+        "Q17",
+        "Q21",
+        "Q23"
+      ],
+      "regra": "Já calcula um M provisório. Se m < 0,40, encerra e mostra as orientações básicas."
+    },
+    {
+      "id": 2,
+      "nome": "Aprofundamento",
+      "tempo_estimado_min": 6,
+      "perguntas": [
+        "Q02",
+        "Q03",
+        "Q06",
+        "Q07",
+        "Q08",
+        "Q11",
+        "Q15",
+        "Q16",
+        "Q18",
+        "Q19",
+        "Q20",
+        "Q22",
+        "Q24",
+        "Q25"
+      ],
+      "regra": "Oferecida quando m ≥ 0,40 na triagem; o M é recalculado com todas as perguntas apresentadas."
+    }
+  ],
+  "funcoes": [
+    {
+      "id": "GV",
+      "nome": "Governar"
+    },
+    {
+      "id": "ID",
+      "nome": "Identificar"
+    },
+    {
+      "id": "PR",
+      "nome": "Proteger"
+    },
+    {
+      "id": "DE",
+      "nome": "Detectar"
+    },
+    {
+      "id": "RS",
+      "nome": "Responder"
+    },
+    {
+      "id": "RC",
+      "nome": "Recuperar"
+    }
+  ],
+  "niveis_maturidade_por_funcao": [
+    {
+      "nivel": "Inicial",
+      "minimo_percentual": 0,
+      "maximo_percentual": 39
+    },
+    {
+      "nivel": "Básico",
+      "minimo_percentual": 40,
+      "maximo_percentual": 69
+    },
+    {
+      "nivel": "Gerenciado",
+      "minimo_percentual": 70,
+      "maximo_percentual": 100
+    }
+  ],
+  "referencias": {
+    "nist_csf": "2.0",
+    "cis_controls": "v8.1"
+  },
+  "perguntas": [
+    {
+      "id": "Q01",
+      "ordem": 1,
+      "camada": 1,
+      "origem": "brunno-2026-11-16",
+      "texto": "Existe uma pessoa definida como responsável por cuidar da segurança digital da empresa (mesmo que não seja da área de TI)?",
+      "funcao": "GV",
+      "peso": 2,
+      "critica": false,
+      "familias": [
+        "F1",
+        "F2",
+        "F3",
+        "F4",
+        "F5",
+        "F6",
+        "F7",
+        "F8"
+      ],
+      "admite_nao_se_aplica": false,
+      "lacuna": {
+        "id": "L01",
+        "descricao": "Ninguém responde pela segurança: alertas e incidentes ficam sem dono e as decisões atrasam."
+      },
+      "acoes": [
+        "PV-01"
+      ],
+      "referencias": {
+        "nist_csf": "GV.RR-02",
+        "nist_csf_resumo": "Papéis e responsabilidades de segurança definidos e comunicados",
+        "cis": "17.1 Designate Personnel to Manage Incident Handling (controle 17, Incident Response Management; mapeamento aproximado)"
+      },
+      "versao": "1.0.0",
+      "atualizado_em": "2026-11-24",
+      "fonte": "Rascunho Questionário Assess (16/11/2026); camadas e escala: Proposta Score e Fator M (24/11/2026), seção 3"
+    },
+    {
+      "id": "Q02",
+      "ordem": 2,
+      "camada": 2,
+      "origem": "brunno-2026-11-16",
+      "texto": "A empresa sabe o que precisa fazer por lei quando guarda dados pessoais de clientes e funcionários (por exemplo, avisar a ANPD e as pessoas afetadas se houver vazamento)?",
+      "funcao": "GV",
+      "peso": 2,
+      "critica": false,
+      "familias": [
+        "F2",
+        "F4"
+      ],
+      "admite_nao_se_aplica": false,
+      "lacuna": {
+        "id": "L02",
+        "descricao": "Obrigações da LGPD desconhecidas: risco de perder o prazo de comunicação de incidente."
+      },
+      "acoes": [
+        "PV-02"
+      ],
+      "referencias": {
+        "nist_csf": "GV.OC-03",
+        "nist_csf_resumo": "Requisitos legais, regulatórios e contratuais de segurança e privacidade compreendidos",
+        "cis": "3.1 Establish and Maintain a Data Management Process (controle 3, Data Protection; mapeamento aproximado)"
+      },
+      "versao": "1.0.0",
+      "atualizado_em": "2026-11-24",
+      "fonte": "Rascunho Questionário Assess (16/11/2026); camadas e escala: Proposta Score e Fator M (24/11/2026), seção 3"
+    },
+    {
+      "id": "Q03",
+      "ordem": 3,
+      "camada": 2,
+      "origem": "brunno-2026-11-16",
+      "texto": "Vocês sabem quais fornecedores (contador, sistema de gestão, suporte de TI, hospedagem do site) têm acesso aos dados ou aos sistemas da empresa?",
+      "funcao": "GV",
+      "peso": 1,
+      "critica": false,
+      "familias": [
+        "F1",
+        "F4",
+        "F5"
+      ],
+      "admite_nao_se_aplica": true,
+      "lacuna": {
+        "id": "L03",
+        "descricao": "Acesso de terceiros desconhecido: um incidente no fornecedor atinge a empresa sem que ela saiba por onde."
+      },
+      "acoes": [
+        "PV-03"
+      ],
+      "referencias": {
+        "nist_csf": "GV.SC-07",
+        "nist_csf_resumo": "Riscos de fornecedores e terceiros conhecidos e registrados",
+        "cis": "15.1 Establish and Maintain an Inventory of Service Providers (controle 15, Service Provider Management; mapeamento direto)"
+      },
+      "versao": "1.0.0",
+      "atualizado_em": "2026-11-24",
+      "fonte": "Rascunho Questionário Assess (16/11/2026); camadas e escala: Proposta Score e Fator M (24/11/2026), seção 3"
+    },
+    {
+      "id": "Q04",
+      "ordem": 4,
+      "camada": 1,
+      "origem": "brunno-2026-11-16",
+      "texto": "Antes de pagar um boleto ou fazer um Pix para uma conta nova ou alterada, alguém confirma com o fornecedor por um telefone que a empresa já conhecia?",
+      "funcao": "GV",
+      "peso": 3,
+      "critica": false,
+      "familias": [
+        "F1",
+        "F7"
+      ],
+      "admite_nao_se_aplica": false,
+      "lacuna": {
+        "id": "L04",
+        "descricao": "Pagamentos sem dupla confirmação: porta aberta para falso fornecedor e boleto adulterado."
+      },
+      "acoes": [
+        "PV-04",
+        "PV-05"
+      ],
+      "referencias": {
+        "nist_csf": "GV.PO-01",
+        "nist_csf_resumo": "Política de gestão de riscos de segurança estabelecida",
+        "cis": "14.2 Train Workforce Members to Recognize Social Engineering Attacks (controle 14, Security Awareness and Skills Training; mapeamento aproximado)"
+      },
+      "versao": "1.0.0",
+      "atualizado_em": "2026-11-24",
+      "fonte": "Rascunho Questionário Assess (16/11/2026); camadas e escala: Proposta Score e Fator M (24/11/2026), seção 3"
+    },
+    {
+      "id": "Q05",
+      "ordem": 5,
+      "camada": 1,
+      "origem": "brunno-2026-11-16",
+      "texto": "A empresa tem uma lista atualizada dos computadores, celulares, roteadores e outros equipamentos que usa no trabalho?",
+      "funcao": "ID",
+      "peso": 3,
+      "critica": true,
+      "familias": [
+        "F2",
+        "F3",
+        "F5",
+        "F6"
+      ],
+      "admite_nao_se_aplica": false,
+      "lacuna": {
+        "id": "L05",
+        "descricao": "Sem inventário de equipamentos: não dá para saber o que proteger, atualizar ou isolar num incidente."
+      },
+      "acoes": [
+        "PV-06"
+      ],
+      "referencias": {
+        "nist_csf": "ID.AM-01",
+        "nist_csf_resumo": "Inventário de hardware mantido",
+        "cis": "1.1 Establish and Maintain Detailed Enterprise Asset Inventory (controle 1, Inventory and Control of Enterprise Assets; mapeamento direto)"
+      },
+      "versao": "1.0.0",
+      "atualizado_em": "2026-11-24",
+      "fonte": "Rascunho Questionário Assess (16/11/2026); camadas e escala: Proposta Score e Fator M (24/11/2026), seção 3"
+    },
+    {
+      "id": "Q06",
+      "ordem": 6,
+      "camada": 2,
+      "origem": "brunno-2026-11-16",
+      "texto": "Existe uma lista das contas e sistemas online da empresa (e-mail, banco, redes sociais, sistema de gestão) e de quem tem acesso a cada um?",
+      "funcao": "ID",
+      "peso": 2,
+      "critica": false,
+      "familias": [
+        "F3",
+        "F4"
+      ],
+      "admite_nao_se_aplica": false,
+      "lacuna": {
+        "id": "L06",
+        "descricao": "Contas e acessos sem controle: contas esquecidas ou compartilhadas facilitam invasão e dificultam a recuperação."
+      },
+      "acoes": [
+        "PV-07"
+      ],
+      "referencias": {
+        "nist_csf": "ID.AM-02",
+        "nist_csf_resumo": "Inventário de software, serviços e sistemas mantido",
+        "cis": "5.1 Establish and Maintain an Inventory of Accounts (controle 5, Account Management; mapeamento aproximado)"
+      },
+      "versao": "1.0.0",
+      "atualizado_em": "2026-11-24",
+      "fonte": "Rascunho Questionário Assess (16/11/2026); camadas e escala: Proposta Score e Fator M (24/11/2026), seção 3"
+    },
+    {
+      "id": "Q07",
+      "ordem": 7,
+      "camada": 2,
+      "origem": "brunno-2026-11-16",
+      "texto": "Vocês sabem onde ficam guardados os dados de clientes e de funcionários (em quais computadores, planilhas, sistemas ou serviços de nuvem)?",
+      "funcao": "ID",
+      "peso": 2,
+      "critica": false,
+      "familias": [
+        "F4"
+      ],
+      "admite_nao_se_aplica": false,
+      "lacuna": {
+        "id": "L07",
+        "descricao": "Dados pessoais sem mapa: num vazamento, a empresa não consegue dizer o que foi exposto nem de quem."
+      },
+      "acoes": [
+        "PV-08"
+      ],
+      "referencias": {
+        "nist_csf": "ID.AM-07",
+        "nist_csf_resumo": "Inventário de dados e metadados mantido",
+        "cis": "3.2 Establish and Maintain a Data Inventory (controle 3, Data Protection; mapeamento direto)"
+      },
+      "versao": "1.0.0",
+      "atualizado_em": "2026-11-24",
+      "fonte": "Rascunho Questionário Assess (16/11/2026); camadas e escala: Proposta Score e Fator M (24/11/2026), seção 3"
+    },
+    {
+      "id": "Q08",
+      "ordem": 8,
+      "camada": 2,
+      "origem": "brunno-2026-11-16",
+      "texto": "Existe um roteiro simples, por escrito, do que fazer se houver um golpe, invasão ou perda de dados (quem decide, quem chamar, o que fazer primeiro)?",
+      "funcao": "ID",
+      "peso": 2,
+      "critica": false,
+      "familias": [
+        "F1",
+        "F2",
+        "F3",
+        "F4",
+        "F5",
+        "F6",
+        "F7",
+        "F8"
+      ],
+      "admite_nao_se_aplica": false,
+      "lacuna": {
+        "id": "L08",
+        "descricao": "Sem roteiro de incidente: a resposta é improvisada e as primeiras horas são perdidas."
+      },
+      "acoes": [
+        "PV-09"
+      ],
+      "referencias": {
+        "nist_csf": "ID.IM-04",
+        "nist_csf_resumo": "Planos de resposta a incidentes estabelecidos, comunicados e mantidos",
+        "cis": "17.4 Establish and Maintain an Incident Response Process (controle 17, Incident Response Management; mapeamento direto)"
+      },
+      "versao": "1.0.0",
+      "atualizado_em": "2026-11-24",
+      "fonte": "Rascunho Questionário Assess (16/11/2026); camadas e escala: Proposta Score e Fator M (24/11/2026), seção 3"
+    },
+    {
+      "id": "Q09",
+      "ordem": 9,
+      "camada": 1,
+      "origem": "brunno-2026-11-16",
+      "texto": "O e-mail e as contas mais importantes da empresa (banco, redes sociais, sistema de gestão) pedem um segundo código ou confirmação no celular além da senha?",
+      "funcao": "PR",
+      "peso": 3,
+      "critica": true,
+      "familias": [
+        "F1",
+        "F3",
+        "F7"
+      ],
+      "admite_nao_se_aplica": false,
+      "lacuna": {
+        "id": "L09",
+        "descricao": "Sem verificação em duas etapas: uma senha roubada basta para tomar a conta."
+      },
+      "acoes": [
+        "PV-10"
+      ],
+      "referencias": {
+        "nist_csf": "PR.AA-03",
+        "nist_csf_resumo": "Usuários, serviços e hardware autenticados",
+        "cis": "6.3 Require MFA for Externally-Exposed Applications (controle 6, Access Control Management; mapeamento direto)"
+      },
+      "versao": "1.0.0",
+      "atualizado_em": "2026-11-24",
+      "fonte": "Rascunho Questionário Assess (16/11/2026); camadas e escala: Proposta Score e Fator M (24/11/2026), seção 3"
+    },
+    {
+      "id": "Q10",
+      "ordem": 10,
+      "camada": 1,
+      "origem": "brunno-2026-11-16",
+      "texto": "Cada conta da empresa tem uma senha diferente, sem repetir a mesma senha em vários serviços?",
+      "funcao": "PR",
+      "peso": 2,
+      "critica": false,
+      "familias": [
+        "F3"
+      ],
+      "admite_nao_se_aplica": false,
+      "lacuna": {
+        "id": "L10",
+        "descricao": "Senhas repetidas: o vazamento de um serviço abre todos os outros."
+      },
+      "acoes": [
+        "PV-11"
+      ],
+      "referencias": {
+        "nist_csf": "PR.AA-01",
+        "nist_csf_resumo": "Identidades e credenciais gerenciadas",
+        "cis": "5.2 Use Unique Passwords (controle 5, Account Management; mapeamento direto)"
+      },
+      "versao": "1.0.0",
+      "atualizado_em": "2026-11-24",
+      "fonte": "Rascunho Questionário Assess (16/11/2026); camadas e escala: Proposta Score e Fator M (24/11/2026), seção 3"
+    },
+    {
+      "id": "Q11",
+      "ordem": 11,
+      "camada": 2,
+      "origem": "brunno-2026-11-16",
+      "texto": "Quando um funcionário sai da empresa, os acessos dele (e-mail, sistemas, senhas compartilhadas) são removidos ou trocados no mesmo dia?",
+      "funcao": "PR",
+      "peso": 2,
+      "critica": false,
+      "familias": [
+        "F3",
+        "F4"
+      ],
+      "admite_nao_se_aplica": true,
+      "lacuna": {
+        "id": "L11",
+        "descricao": "Acessos de ex-funcionários ativos: risco de vazamento ou uso indevido por quem já saiu."
+      },
+      "acoes": [
+        "PV-12"
+      ],
+      "referencias": {
+        "nist_csf": "PR.AA-05",
+        "nist_csf_resumo": "Permissões de acesso definidas, gerenciadas e revisadas",
+        "cis": "6.2 Establish an Access Revoking Process (controle 6, Access Control Management; mapeamento direto)"
+      },
+      "versao": "1.0.0",
+      "atualizado_em": "2026-11-24",
+      "fonte": "Rascunho Questionário Assess (16/11/2026); camadas e escala: Proposta Score e Fator M (24/11/2026), seção 3"
+    },
+    {
+      "id": "Q12",
+      "ordem": 12,
+      "camada": 1,
+      "origem": "brunno-2026-11-16",
+      "texto": "Nos últimos 12 meses, a equipe recebeu alguma orientação sobre como reconhecer golpes (mensagens falsas, links suspeitos, pedidos urgentes de pagamento)?",
+      "funcao": "PR",
+      "peso": 2,
+      "critica": false,
+      "familias": [
+        "F1",
+        "F7",
+        "F8"
+      ],
+      "admite_nao_se_aplica": false,
+      "lacuna": {
+        "id": "L12",
+        "descricao": "Equipe sem orientação contra golpes: a pessoa é o primeiro alvo e a única barreira."
+      },
+      "acoes": [
+        "PV-13"
+      ],
+      "referencias": {
+        "nist_csf": "PR.AT-01",
+        "nist_csf_resumo": "Pessoal recebe conscientização e treinamento",
+        "cis": "14.2 Train Workforce Members to Recognize Social Engineering Attacks (controle 14, Security Awareness and Skills Training; mapeamento direto)"
+      },
+      "versao": "1.0.0",
+      "atualizado_em": "2026-11-24",
+      "fonte": "Rascunho Questionário Assess (16/11/2026); camadas e escala: Proposta Score e Fator M (24/11/2026), seção 3"
+    },
+    {
+      "id": "Q13",
+      "ordem": 13,
+      "camada": 1,
+      "origem": "brunno-2026-11-16",
+      "texto": "Os computadores, celulares e programas da empresa (inclusive o site, se houver) são atualizados automaticamente ou com frequência?",
+      "funcao": "PR",
+      "peso": 2,
+      "critica": false,
+      "familias": [
+        "F2",
+        "F5"
+      ],
+      "admite_nao_se_aplica": false,
+      "lacuna": {
+        "id": "L13",
+        "descricao": "Sistemas desatualizados: falhas conhecidas ficam abertas para malware e invasão do site."
+      },
+      "acoes": [
+        "PV-14"
+      ],
+      "referencias": {
+        "nist_csf": "PR.PS-02",
+        "nist_csf_resumo": "Software mantido, substituído e removido conforme o risco",
+        "cis": "7.3 Perform Automated Operating System Patch Management (controle 7, Continuous Vulnerability Management; mapeamento direto)"
+      },
+      "versao": "1.0.0",
+      "atualizado_em": "2026-11-24",
+      "fonte": "Rascunho Questionário Assess (16/11/2026); camadas e escala: Proposta Score e Fator M (24/11/2026), seção 3"
+    },
+    {
+      "id": "Q14",
+      "ordem": 14,
+      "camada": 1,
+      "origem": "brunno-2026-11-16",
+      "texto": "Os arquivos e dados importantes da empresa têm cópia de segurança (backup) feita automaticamente, pelo menos uma vez por semana?",
+      "funcao": "PR",
+      "peso": 3,
+      "critica": false,
+      "familias": [
+        "F2",
+        "F4"
+      ],
+      "admite_nao_se_aplica": false,
+      "lacuna": {
+        "id": "L14",
+        "descricao": "Sem backup automático: ransomware, defeito ou erro humano significam perda definitiva."
+      },
+      "acoes": [
+        "PV-15"
+      ],
+      "referencias": {
+        "nist_csf": "PR.DS-11",
+        "nist_csf_resumo": "Backups criados, protegidos, mantidos e testados",
+        "cis": "11.2 Perform Automated Backups (controle 11, Data Recovery; mapeamento direto)"
+      },
+      "versao": "1.0.0",
+      "atualizado_em": "2026-11-24",
+      "fonte": "Rascunho Questionário Assess (16/11/2026); camadas e escala: Proposta Score e Fator M (24/11/2026), seção 3"
+    },
+    {
+      "id": "Q15",
+      "ordem": 15,
+      "camada": 2,
+      "origem": "brunno-2026-11-16",
+      "texto": "Existe pelo menos uma cópia do backup guardada separada do computador ou da rede principal (HD desconectado ou serviço de nuvem com histórico de versões)?",
+      "funcao": "PR",
+      "peso": 2,
+      "critica": false,
+      "familias": [
+        "F2"
+      ],
+      "admite_nao_se_aplica": false,
+      "lacuna": {
+        "id": "L15",
+        "descricao": "Backup sempre conectado: o ransomware cifra a cópia junto com o original."
+      },
+      "acoes": [
+        "PV-16"
+      ],
+      "referencias": {
+        "nist_csf": "PR.DS-11",
+        "nist_csf_resumo": "Backups criados, protegidos, mantidos e testados",
+        "cis": "11.4 Establish and Maintain an Isolated Instance of Recovery Data (controle 11, Data Recovery; mapeamento direto)"
+      },
+      "versao": "1.0.0",
+      "atualizado_em": "2026-11-24",
+      "fonte": "Rascunho Questionário Assess (16/11/2026); camadas e escala: Proposta Score e Fator M (24/11/2026), seção 3"
+    },
+    {
+      "id": "Q16",
+      "ordem": 16,
+      "camada": 2,
+      "origem": "brunno-2026-11-16",
+      "texto": "A senha do Wi-Fi e a senha de administração do roteador foram trocadas (não são as que vieram de fábrica) e os visitantes usam uma rede separada?",
+      "funcao": "PR",
+      "peso": 1,
+      "critica": false,
+      "familias": [
+        "F6"
+      ],
+      "admite_nao_se_aplica": true,
+      "lacuna": {
+        "id": "L16",
+        "descricao": "Rede com senha de fábrica ou compartilhada com visitantes: facilita interceptação e desvio de tráfego."
+      },
+      "acoes": [
+        "PV-17"
+      ],
+      "referencias": {
+        "nist_csf": "PR.IR-01",
+        "nist_csf_resumo": "Redes e ambientes protegidos contra acesso lógico não autorizado",
+        "cis": "4.7 Manage Default Accounts on Enterprise Assets and Software (controle 4, Secure Configuration of Enterprise Assets and Software; mapeamento aproximado)"
+      },
+      "versao": "1.0.0",
+      "atualizado_em": "2026-11-24",
+      "fonte": "Rascunho Questionário Assess (16/11/2026); camadas e escala: Proposta Score e Fator M (24/11/2026), seção 3"
+    },
+    {
+      "id": "Q17",
+      "ordem": 17,
+      "camada": 1,
+      "origem": "brunno-2026-11-16",
+      "texto": "Todos os computadores da empresa têm antivírus ativo e atualizado (pode ser o que já vem com o sistema)?",
+      "funcao": "DE",
+      "peso": 2,
+      "critica": false,
+      "familias": [
+        "F2"
+      ],
+      "admite_nao_se_aplica": false,
+      "lacuna": {
+        "id": "L17",
+        "descricao": "Sem antivírus ativo: malware conhecido roda sem nenhum alerta."
+      },
+      "acoes": [
+        "PV-18"
+      ],
+      "referencias": {
+        "nist_csf": "DE.CM-09",
+        "nist_csf_resumo": "Hardware, software e dados monitorados para achar eventos adversos",
+        "cis": "10.1 Deploy and Maintain Anti-Malware Software (controle 10, Malware Defenses; mapeamento direto)"
+      },
+      "versao": "1.0.0",
+      "atualizado_em": "2026-11-24",
+      "fonte": "Rascunho Questionário Assess (16/11/2026); camadas e escala: Proposta Score e Fator M (24/11/2026), seção 3"
+    },
+    {
+      "id": "Q18",
+      "ordem": 18,
+      "camada": 2,
+      "origem": "brunno-2026-11-16",
+      "texto": "Os avisos de novo acesso (e-mail, redes sociais) e de movimentação bancária estão ativados e alguém da empresa lê esses avisos?",
+      "funcao": "DE",
+      "peso": 2,
+      "critica": false,
+      "familias": [
+        "F3",
+        "F7"
+      ],
+      "admite_nao_se_aplica": false,
+      "lacuna": {
+        "id": "L18",
+        "descricao": "Alertas de acesso e de transação desligados ou ignorados: invasão e fraude só são percebidas tarde."
+      },
+      "acoes": [
+        "PV-19"
+      ],
+      "referencias": {
+        "nist_csf": "DE.CM-03",
+        "nist_csf_resumo": "Atividade de pessoas e uso de tecnologia monitorados",
+        "cis": "8.11 Conduct Audit Log Reviews (controle 8, Audit Log Management; mapeamento aproximado)"
+      },
+      "versao": "1.0.0",
+      "atualizado_em": "2026-11-24",
+      "fonte": "Rascunho Questionário Assess (16/11/2026); camadas e escala: Proposta Score e Fator M (24/11/2026), seção 3"
+    },
+    {
+      "id": "Q19",
+      "ordem": 19,
+      "camada": 2,
+      "origem": "brunno-2026-11-16",
+      "texto": "Os funcionários sabem para quem avisar, e avisam, quando recebem algo suspeito ou percebem algo estranho no computador?",
+      "funcao": "DE",
+      "peso": 1,
+      "critica": false,
+      "familias": [
+        "F1",
+        "F2",
+        "F3",
+        "F4",
+        "F5",
+        "F6",
+        "F7",
+        "F8"
+      ],
+      "admite_nao_se_aplica": false,
+      "lacuna": {
+        "id": "L19",
+        "descricao": "Sem canal de aviso: o primeiro sinal do incidente não chega a quem pode agir."
+      },
+      "acoes": [
+        "PV-20"
+      ],
+      "referencias": {
+        "nist_csf": "DE.AE-06",
+        "nist_csf_resumo": "Informação sobre eventos adversos chega a quem deve agir",
+        "cis": "14.6 Train Workforce Members on Recognizing and Reporting Security Incidents (controle 14, Security Awareness and Skills Training; mapeamento direto)"
+      },
+      "versao": "1.0.0",
+      "atualizado_em": "2026-11-24",
+      "fonte": "Rascunho Questionário Assess (16/11/2026); camadas e escala: Proposta Score e Fator M (24/11/2026), seção 3"
+    },
+    {
+      "id": "Q20",
+      "ordem": 20,
+      "camada": 2,
+      "origem": "brunno-2026-11-16",
+      "texto": "A empresa tem anotados, em lugar fácil de achar mesmo sem computador, os contatos de emergência (canal oficial do banco, suporte de TI, operadora de celular, contador)?",
+      "funcao": "RS",
+      "peso": 2,
+      "critica": false,
+      "familias": [
+        "F2",
+        "F3",
+        "F7"
+      ],
+      "admite_nao_se_aplica": false,
+      "lacuna": {
+        "id": "L20",
+        "descricao": "Contatos de emergência não anotados: tempo perdido na janela em que o bloqueio ainda é possível."
+      },
+      "acoes": [
+        "PV-21"
+      ],
+      "referencias": {
+        "nist_csf": "RS.CO-02",
+        "nist_csf_resumo": "Partes interessadas internas e externas notificadas de incidentes",
+        "cis": "17.2 Establish and Maintain Contact Information for Reporting Security Incidents (controle 17, Incident Response Management; mapeamento direto)"
+      },
+      "versao": "1.0.0",
+      "atualizado_em": "2026-11-24",
+      "fonte": "Rascunho Questionário Assess (16/11/2026); camadas e escala: Proposta Score e Fator M (24/11/2026), seção 3"
+    },
+    {
+      "id": "Q21",
+      "ordem": 21,
+      "camada": 1,
+      "origem": "brunno-2026-11-16",
+      "texto": "Se um computador parecer infectado ou uma conta parecer invadida, a equipe sabe o que fazer primeiro (desconectar da rede sem desligar nem formatar; trocar a senha por outro aparelho)?",
+      "funcao": "RS",
+      "peso": 2,
+      "critica": false,
+      "familias": [
+        "F2",
+        "F3"
+      ],
+      "admite_nao_se_aplica": false,
+      "lacuna": {
+        "id": "L21",
+        "descricao": "Equipe não sabe conter: o problema se espalha ou as evidências são destruídas na tentativa de resolver."
+      },
+      "acoes": [
+        "PV-09",
+        "PV-20"
+      ],
+      "referencias": {
+        "nist_csf": "RS.MI-01",
+        "nist_csf_resumo": "Incidentes contidos",
+        "cis": "17.4 Establish and Maintain an Incident Response Process (controle 17, Incident Response Management; mapeamento aproximado)"
+      },
+      "versao": "1.0.0",
+      "atualizado_em": "2026-11-24",
+      "fonte": "Rascunho Questionário Assess (16/11/2026); camadas e escala: Proposta Score e Fator M (24/11/2026), seção 3"
+    },
+    {
+      "id": "Q22",
+      "ordem": 22,
+      "camada": 2,
+      "origem": "brunno-2026-11-16",
+      "texto": "Quando acontece um problema (golpe, mensagem de ameaça, acesso estranho), a empresa guarda as provas (prints, e-mails, comprovantes) e anota o que aconteceu e quando?",
+      "funcao": "RS",
+      "peso": 1,
+      "critica": false,
+      "familias": [
+        "F1",
+        "F7",
+        "F8"
+      ],
+      "admite_nao_se_aplica": false,
+      "lacuna": {
+        "id": "L22",
+        "descricao": "Evidências não preservadas: dificulta a contestação no banco, o boletim de ocorrência e a comunicação à ANPD."
+      },
+      "acoes": [
+        "PV-25"
+      ],
+      "referencias": {
+        "nist_csf": "RS.AN-07",
+        "nist_csf_resumo": "Dados do incidente coletados com integridade e origem preservadas",
+        "cis": "17.3 Establish and Maintain an Enterprise Process for Reporting Incidents (controle 17, Incident Response Management; mapeamento aproximado)"
+      },
+      "versao": "1.0.0",
+      "atualizado_em": "2026-11-24",
+      "fonte": "Rascunho Questionário Assess (16/11/2026); camadas e escala: Proposta Score e Fator M (24/11/2026), seção 3"
+    },
+    {
+      "id": "Q23",
+      "ordem": 23,
+      "camada": 1,
+      "origem": "brunno-2026-11-16",
+      "texto": "Nos últimos 6 meses, alguém testou recuperar arquivos a partir do backup e deu certo?",
+      "funcao": "RC",
+      "peso": 3,
+      "critica": true,
+      "familias": [
+        "F2"
+      ],
+      "admite_nao_se_aplica": false,
+      "lacuna": {
+        "id": "L23",
+        "descricao": "Backup nunca testado: só se descobre que não funciona no dia em que ele é necessário."
+      },
+      "acoes": [
+        "PV-22"
+      ],
+      "referencias": {
+        "nist_csf": "RC.RP-03",
+        "nist_csf_resumo": "Integridade dos backups verificada antes da restauração",
+        "cis": "11.5 Test Data Recovery (controle 11, Data Recovery; mapeamento direto)"
+      },
+      "versao": "1.0.0",
+      "atualizado_em": "2026-11-24",
+      "fonte": "Rascunho Questionário Assess (16/11/2026); camadas e escala: Proposta Score e Fator M (24/11/2026), seção 3"
+    },
+    {
+      "id": "Q24",
+      "ordem": 24,
+      "camada": 2,
+      "origem": "brunno-2026-11-16",
+      "texto": "Se os computadores ou o sistema principal ficarem parados por alguns dias, a empresa sabe como continuar atendendo e em que ordem religar as coisas?",
+      "funcao": "RC",
+      "peso": 2,
+      "critica": false,
+      "familias": [
+        "F2",
+        "F6"
+      ],
+      "admite_nao_se_aplica": false,
+      "lacuna": {
+        "id": "L24",
+        "descricao": "Sem plano de continuidade: uma parada de sistema vira parada do negócio."
+      },
+      "acoes": [
+        "PV-23"
+      ],
+      "referencias": {
+        "nist_csf": "RC.RP-01",
+        "nist_csf_resumo": "Parte de recuperação do plano de resposta executada",
+        "cis": "11.1 Establish and Maintain a Data Recovery Process (controle 11, Data Recovery; mapeamento aproximado)"
+      },
+      "versao": "1.0.0",
+      "atualizado_em": "2026-11-24",
+      "fonte": "Rascunho Questionário Assess (16/11/2026); camadas e escala: Proposta Score e Fator M (24/11/2026), seção 3"
+    },
+    {
+      "id": "Q25",
+      "ordem": 25,
+      "camada": 2,
+      "origem": "brunno-2026-11-16",
+      "texto": "Está definido quem avisa clientes e fornecedores, e por qual canal, se a empresa sofrer um incidente que os afete?",
+      "funcao": "RC",
+      "peso": 1,
+      "critica": false,
+      "familias": [
+        "F4",
+        "F6",
+        "F8"
+      ],
+      "admite_nao_se_aplica": false,
+      "lacuna": {
+        "id": "L25",
+        "descricao": "Comunicação de crise indefinida: clientes ficam sem aviso ou recebem versões contraditórias."
+      },
+      "acoes": [
+        "PV-24"
+      ],
+      "referencias": {
+        "nist_csf": "RC.CO-03",
+        "nist_csf_resumo": "Atividades de recuperação comunicadas às partes interessadas",
+        "cis": "17.6 Define Mechanisms for Communicating During Incident Response (controle 17, Incident Response Management; mapeamento aproximado)"
+      },
+      "versao": "1.0.0",
+      "atualizado_em": "2026-11-24",
+      "fonte": "Rascunho Questionário Assess (16/11/2026); camadas e escala: Proposta Score e Fator M (24/11/2026), seção 3"
+    }
+  ]
+}

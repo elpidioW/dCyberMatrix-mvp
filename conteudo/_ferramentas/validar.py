@@ -36,6 +36,7 @@ ARQUIVOS: dict[str, str] = {
     "score/regra-score.json": "regra-score.schema.json",
     "score/casos-teste.json": "casos-teste.schema.json",
     "playbooks/catalogo.json": "catalogo.schema.json",
+    "assess/questionario.json": "questionario.schema.json",
 }
 
 # Padrões de id procurados dentro de qualquer texto. Um id citado em texto
@@ -371,12 +372,63 @@ def checar_catalogo(docs: dict[str, Any], u: dict[str, set[str]]) -> Erros:
     return erros
 
 
+def checar_questionario(docs: dict[str, Any], u: dict[str, set[str]]) -> Erros:
+    quest = docs.get("assess/questionario.json")
+    if not quest:
+        return []
+    rel = "assess/questionario.json"
+    erros: Erros = []
+    perguntas = quest["perguntas"]
+    if [q["ordem"] for q in perguntas] != list(range(1, len(perguntas) + 1)):
+        erros.append(f"{rel}: 'ordem' das perguntas precisa ser 1..{len(perguntas)}")
+    for n in quest["escala_resposta"]["niveis"]:
+        if ref.dec(n["nota"]) != ref.Decimal(n["nivel"]) / 4:
+            erros.append(f"{rel}: nota do nível {n['nivel']} deve ser nível ÷ 4")
+    # cada pergunta em exatamente uma camada, e a camada declarada bate
+    camada_de: dict[str, int] = {}
+    for c in quest["camadas"]:
+        for qid in c["perguntas"]:
+            if qid in camada_de:
+                erros.append(f"{rel}: {qid} aparece em mais de uma camada")
+            camada_de[qid] = c["id"]
+            erros += exigir(u, "pergunta", qid, f"{rel}: camada {c['id']}")
+    if not any(q["critica"] for q in perguntas):
+        erros.append(f"{rel}: nenhuma pergunta crítica (o piso do M fica sem efeito)")
+    cat = docs.get("playbooks/catalogo.json")
+    acoes = {a["catalogo_id"]: a for a in cat["acoes"]} if cat else {}
+    lacuna_de: dict[str, dict[str, Any]] = {}
+    for q in perguntas:
+        onde = f"{rel}: {q['id']}"
+        if camada_de.get(q["id"]) != q["camada"]:
+            erros.append(f"{onde}: camada {q['camada']} não bate com a lista de camadas")
+        for f in q["familias"]:
+            erros += exigir(u, "familia", f, onde)
+        lacuna_de[q["lacuna"]["id"]] = q
+        for aid in q["acoes"]:
+            erros += exigir(u, "catalogo", aid, onde)
+            a = acoes.get(aid)
+            if a is None:
+                continue
+            if a["tipo"] != "prevencao":
+                erros.append(f"{onde}: ação {aid} não é de prevenção")
+            elif q["lacuna"]["id"] not in a["lacunas"]:
+                erros.append(f"{onde}: {aid} não declara a lacuna {q['lacuna']['id']}")
+    # o inverso: lacuna declarada numa ação de prevenção precisa recomendar essa ação
+    for a in acoes.values():
+        for lac in a.get("lacunas", []):
+            q = lacuna_de.get(lac)
+            if q and a["catalogo_id"] not in q["acoes"]:
+                erros.append(f"playbooks/catalogo.json: {a['catalogo_id']} declara {lac}, mas {q['id']} não recomenda a ação")
+    return erros
+
+
 def checar_referencias(docs: dict[str, Any]) -> Erros:
     universo, erros = universo_de_ids(docs)
     erros += checar_ids_em_texto(docs, universo)
     erros += checar_taxonomia(docs, universo)
     erros += checar_normas(docs)
     erros += checar_catalogo(docs, universo)
+    erros += checar_questionario(docs, universo)
     return erros
 
 
@@ -613,7 +665,11 @@ def _defeitos() -> list[tuple[str, Callable[[dict[str, Any]], Erros]]]:
         acao = next(a for a in d["playbooks/catalogo.json"]["acoes"] if a["catalogo_id"] == "PIX-C03")
         acao["porque"] += " Peça também a devolução pelo MED."
 
+    def pergunta_com_acao_inexistente(d: dict[str, Any]) -> None:
+        d["assess/questionario.json"]["perguntas"][8]["acoes"] = ["PV-99"]
+
     defeitos: list[tuple[str, Callable[[dict[str, Any]], Erros]]] = [
+        ("pergunta Q09 apontando ação inexistente (PV-99)", _mutacao(pergunta_com_acao_inexistente)),
         ("id de ação inexistente (PIX-C99) no playbook", _mutacao(acao_inexistente_no_playbook)),
         ("MED citado na ação de boleto", _mutacao(med_no_boleto)),
         ("família F9 citada em texto", _mutacao(familia_inexistente)),
