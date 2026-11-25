@@ -30,7 +30,7 @@ Cada decisão foi tomada pela opção mais simples e conservadora quando as font
 | D06 | Técnicas ATT&CK guardam a origem (`prototipo` ou `proposta`). | O rascunho de 16/11 separa o que veio do protótipo do que foi conferido depois; a distinção não pode se perder. |
 | D07 | Todo id citado dentro de texto (família, playbook, ação, pergunta, lacuna) é conferido pelo validador, não só os campos de referência. | Um "siga o PB-SEN" num texto quebra igual a um campo errado. O campo `relato` (fala simulada do usuário) fica fora da varredura. |
 | D08 | Referência a um tipo cujo arquivo ainda não está registrado no validador gera aviso, não erro; depois de registrado, vira erro. | Permite fechar um épico de cada vez sem desligar a checagem. No fim do E3 todos os tipos estão registrados. |
-| D09 | Todo número decimal do conteúdo (pesos, M, limiar) é texto (`"1.15"`); a referência recusa float e int. | JSON não tem tipo decimal: um `1.15` vira float em Python e `Number` em JavaScript, e o erro binário entra na conta antes de qualquer arredondamento. Texto força o leitor a converter para decimal. Dúvida 6. |
+| D09 | Todo número decimal do conteúdo (pesos, M, limiar) é texto (`"1.15"`); a referência recusa float e int. | JSON não tem tipo decimal: um `1.15` vira float em Python e `Number` em JavaScript, e o erro binário entra na conta antes de qualquer arredondamento. Texto força o leitor a converter para decimal. Dúvida 6. Confirmado em 24/11. |
 | D10 | Nos casos de teste, `esperado` é gerado pela referência (`--regenerar`) e `valor_da_fonte` guarda o número publicado no documento. O validador exige que os dois batam. | Separa o oráculo independente (o documento) do valor gerado. Se a regra mudar e o documento não, o validador acusa. |
 | D11 | m não é arredondado antes de calcular M; aparece com duas casas só na saída. | A pseudo-regra de 24/11 §8 aplica `arredonda_2_casas` só em M. Há caso de teste em que arredondar m antes muda M (m = 0,624). |
 | D12 | Pisos entram como condições da classificação (`ransomware_ativo`, `vazamento_sensivel_confirmado`, `perda_financeira_em_andamento`), não são deduzidos dos fatores. A saída informa as condições acionadas e o piso que de fato mudou o número. | As fontes definem os pisos por situação, não por fator. Quem afirma a situação é a classificação; o score só aplica. |
@@ -62,11 +62,11 @@ Cada decisão foi tomada pela opção mais simples e conservadora quando as font
 (lista única, ao fim do E0; o trabalho segue com `TODO(brunno)` enquanto não houver resposta)
 
 1. **Normas fora dos Referenciais** (V15): mantive no índice com `verificar: true` e regra de não exibir. Prefere remover de vez até o Wallace conferir?
-2. **Abaixo do limiar** (V16): F0 só quando o classificador de família indica F0 e não há sinais de R8; senão inconclusivo. Confirma?
+2. **Abaixo do limiar** (V16): F0 só quando o classificador de família indica F0 e não há sinais de R8; senão inconclusivo. Confirma? **Respondida em 24/11:** confirmado.
 3. **Score de F0** (V17): a regra calcula (teto 15). O Cartão mostra o número ou só "sem ameaça"?
-4. **Padaria** (V08): vale M = 1,10 (25 respostas) ou o M da triagem (≈ 1,11)? E você tem as respostas fictícias das três empresas para virar caso de M?
+4. **Padaria** (V08): vale M = 1,10 (25 respostas) ou o M da triagem (≈ 1,11)? E você tem as respostas fictícias das três empresas para virar caso de M? **Respondida em 24/11:** vale M = 1,10 (25 respostas). As respostas fictícias das três empresas seguem sem caso de M.
 5. **Lacuna no Likert**: considerei lacuna (para o Guide) nível ≤ 2 ou "Não sei" — o equivalente a "Em parte" ou "Não". Lacuna crítica (piso do M) segue nível ≤ 1 ou "Não sei". Confirma?
-6. **Decimais como texto no JSON** (`"M": "1.15"`): evita que o back leia como float. O Kezer aceita, ou prefere inteiros em centésimos (`115`)?
+6. **Decimais como texto no JSON** (`"M": "1.15"`): evita que o back leia como float. O Kezer aceita, ou prefere inteiros em centésimos (`115`)? **Respondida em 24/11:** mantido como texto; se o Kezer preferir outro formato, a mudança é feita depois.
 7. **GER-07 a GER-09 e PV-26** (marcados como proposta no catálogo de 16/11): entram no MVP? Deixei dentro, com `"proposta": true`.
 
 ## Divergências entre fontes
@@ -82,7 +82,7 @@ Inventário feito no E0. "Decisão" diz o que entrou no JSON; nada foi escolhido
 | V05 | Lacuna crítica (piso 1,05) | Entrega 17/11 §5.5 item 4 → vale sempre que faltar MFA, backup testado ou inventário | Proposta 24/11 §3 passo 5 → só nível ≤ 1 ou "Não sei" e só se a família do incidente está ligada à pergunta | Regra de 24/11. |
 | V06 | Cobertura mínima | Rascunho 16/11 §6.5 → 80% "das perguntas" | Proposta 24/11 §3 passo 6 → 80% das apresentadas, sem contar "Não se aplica"; validade de 180 dias | Regra de 24/11, com validade de 180 dias. |
 | V07 | M de "tudo Em parte" | Questionário 16/11 (tabela de exemplos) → 1,02 | Proposta 24/11 §8 → 1,03 (o 1,02 era erro de ponto flutuante) | 1,03, conferido em Decimal. |
-| V08 | M da padaria | Proposta 24/11 §4 → m = 0,20 com 25 respostas, M = 1,10 | Mesma tabela → "para na triagem (m = 0,17)"; se para na triagem, só 11 perguntas são apresentadas e o M sairia ≈ 1,11 | Caso de score usa M = 1,10 como entrada (valor publicado). As respostas da padaria não estão nas fontes: não foi criado caso de M para ela. Dúvida 4. |
+| V08 | M da padaria | Proposta 24/11 §4 → m = 0,20 com 25 respostas, M = 1,10 | Mesma tabela → "para na triagem (m = 0,17)"; se para na triagem, só 11 perguntas são apresentadas e o M sairia ≈ 1,11 | Caso de score usa M = 1,10 como entrada (valor publicado). As respostas da padaria não estão nas fontes: não foi criado caso de M para ela. Dúvida 4. Resolvido em 24/11: M = 1,10. |
 | V09 | Senha digitada: 72 ou 63 | Entrega 17/11 §5.6 → 72 (com M = 1,15) | Proposta 24/11 §4 → 63 (sem formulário, M = 1,00) | Não é conflito: muda o M. Os dois viram casos de teste. |
 | V10 | Fórmula do back | Arquitetura 17/11, "Motor de score" → `mín(100, arredondar(100 × Σ/4 × M))`, sem pisos nem teto | Proposta 24/11 §2 → fórmula, arredondamento, pisos, teto F0, limite 100 | Ordem de 24/11. A forma do Kezer é a mesma conta (100 × Σ/4 = 25 × Σ) e fica completa com pisos e teto. |
 | V11 | Boleto e MED | Rascunho Pix/Boleto §5 → "Banco do pagador: onde a contestação e o pedido de devolução pelo MED são abertos" na linha "Sempre" (vale também para boleto); Rascunho Taxonomia §3 F7 → "contestação pelo MED 2.0 do Pix" para toda a família F7 (que inclui boleto adulterado) | Regra da sessão → MED é só Pix | Corrigido: MED aparece só em ações e encaminhamentos de Pix; boleto vai para "contestação com o banco". |
@@ -90,7 +90,7 @@ Inventário feito no E0. "Decisão" diz o que entrou no JSON; nada foi escolhido
 | V13 | Horizonte das ações | Catálogo 16/11 §1 → sufixo I = "intervenção (até 72 h)", com subseções "até 24 h" e "Depois (até 72 h)" usando o mesmo prefixo | Abertura da sessão → contingência 30 min / intervenção 24 h / depois 72 h | O horizonte é um campo próprio, tirado da subseção. O prefixo do id não diz o horizonte. |
 | V14 | Prazos do MED | Protótipo §1 (citado no Rascunho Pix/Boleto §7) → devolução "em até 7 dias" | Imprensa (mesmo §7) → "até 11 dias"; "80 dias para contestar" sem fonte | Nenhum prazo do MED em dias entra no texto: `"verificar": true`. |
 | V15 | Normas fora dos Referenciais | Rascunhos 16/11 (matriz do protótipo §4.2) → CP arts. 154-A, 155 § 4º-B, 158, 147-A, 171 § 2º-A, 171-A, 218-C, 266 § 1º, 307; LGPD arts. 44, 47, 49; Regulamento do Pix (MED); artigos 5º, 6º, 9º e 10 da Res. CD/ANPD 15/2024; prazo em dobro para pequeno porte; guarda por 5 anos; complemento em 20 dias úteis | Referenciais Legais-Infralegais (07/11) §3.2–4.3 → só LGPD arts. 46 e 48, Res. 15/2024 (3 dias úteis), Res. 2/2022, Lei 12.737/2012, Lei 14.155/2021, Marco Civil + Dec. 8.771/2016, Dec. 11.491/2023, CMN 4.893/5.274, Anatel 740/767; Compilado → LGPD art. 41 | Entram no índice de normas com `"nos_referenciais": false` e `"verificar": true`. O back não deve exibi-las como "Aplica-se" até o Wallace conferir. LGPD art. 41 também fica com `verificar: true`, por regra da sessão. |
-| V16 | Abaixo do limiar: inconclusivo ou F0? | Proposta 24/11 §7 → abaixo de 0,6 o Cartão sai "inconclusivo ou F0" | Entrega 17/11 §4, regra R8 → na dúvida entre F0 e outra família, nunca F0 | Abaixo do limiar não há score de gravidade. Sai F0 só se o classificador de família indicar F0 e não houver pedido de senha, código, pagamento, instalação ou clique (sinais de R8); senão, inconclusivo. Dúvida 2. |
+| V16 | Abaixo do limiar: inconclusivo ou F0? | Proposta 24/11 §7 → abaixo de 0,6 o Cartão sai "inconclusivo ou F0" | Entrega 17/11 §4, regra R8 → na dúvida entre F0 e outra família, nunca F0 | Abaixo do limiar não há score de gravidade. Sai F0 só se o classificador de família indicar F0 e não houver pedido de senha, código, pagamento, instalação ou clique (sinais de R8); senão, inconclusivo. Dúvida 2. Confirmado em 24/11. |
 | V17 | Score de F0 | Entrega 17/11 §5.4 → F0 tem score com teto 15 | Proposta 24/11 §7 → caso abaixo do limiar sai sem score de gravidade | A regra calcula o score de F0 (teto 15) para o conjunto-ouro e os testes; se o Cartão mostra o número é decisão de interface. Dúvida 3. |
 | V18 | Taxonomia do MVP | F0–F8 (score, conjunto-ouro, protótipo) | Padrão Diego (Wiki), citado no PROGRESSO §6 | Fora do escopo: `conteudo/taxonomia/equivalencia.json` criado vazio, com formato. Decisão do Wallace com a equipe. |
 | V19 | Formato do questionário | Tier 1 do Wallace (PROGRESSO §6): Sim/Parcial/Não 2/1/0, 20 perguntas, 5 eliminatórias, 80% | Proposta 24/11: 0–4, 11 + 14, camada 2 com m ≥ 0,40 | O schema exige os campos do M (`id`, `funcao`, `peso`, `critica`, `familias`, `lacuna`, `acoes`) e aceita a origem `wallace-tier1`. `TODO(wallace)`. |
@@ -152,16 +152,16 @@ Tudo está com `situacao: "proposta"` até a validação com o professor.
 
 ### e) Pendências
 
-- **Dúvidas para o Brunno:** as 7 da seção acima.
-- **Divergências entre fontes:** V01–V20 acima; as de maior impacto são V08 (M da padaria), V15 (normas fora dos Referenciais), V16 e V17 (abaixo do limiar e score de F0).
+- **Dúvidas para o Brunno:** 2, 4 e 6 respondidas em 24/11; seguem abertas 1, 3, 5 e 7.
+- **Divergências entre fontes:** V01–V20 acima; as de maior impacto ainda abertas são V15 (normas fora dos Referenciais) e V17 (score de F0); V08 e V16 foram resolvidas em 24/11.
 - **TODO:** `TODO(wallace)` em `questionario.json` (Tier 1) e `equivalencia.json`; `TODO(jaime)` em `registro_id` de `normas.json`; `TODO(brunno)` em `relatos.json` (meta de acerto) e `questionario.json` (PV-26).
 - **Fontes não verificadas nesta sessão:** os textos oficiais da LGPD, do Código Penal, da Res. CD/ANPD 15/2024 e do Regulamento do Pix não foram abertos; tudo o que não está nos Referenciais de 07/11 ficou `verificar: true`. As técnicas ATT&CK e os ids de NIST CSF e CIS foram copiados dos rascunhos de 16/11, sem nova conferência. O caminho da ferramenta do No More Ransom continua a conferir.
 
 ### f) Antes de publicar
 
 1. Responder as dúvidas e revisar este arquivo.
-2. Decidir se o `PROGRESSO.md` (resumo de reunião, e-mail institucional, menção ao financiamento) fica num repositório que será tratado como público; a revisão de segurança marcou isso como risco baixo de confidencialidade, não como vazamento.
-3. Conferir o e-mail de autor dos commits (o seu e-mail pessoal fica no histórico; o `noreply` do GitHub evita isso).
+2. Feito em 24/11: trechos delicados (e-mail da coordenação, pasta interna, financiador, nota sobre a transcrição, nomes de pessoas de fora da equipe) retirados do `PROGRESSO.md` em todo o histórico do branch, antes do primeiro push.
+3. E-mail de autor dos commits: mantido por enquanto, por decisão do Brunno.
 4. `git push -u origin feat/conteudo-v1` e abrir PR para `main` no repositório do Wallace com a descrição da seção d.
 5. Avisar o Kezer (`docs/conteudo.md` §4 e `casos-teste.json`) e o Jaime (§5, `relatos.json` e `registro_id`).
 
