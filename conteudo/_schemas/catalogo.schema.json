@@ -1,0 +1,185 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://dcybermatrix.local/schemas/catalogo.schema.json",
+  "title": "Catálogo de ações e playbooks",
+  "type": "object",
+  "allOf": [{"$ref": "comum.schema.json#/$defs/cabecalho"}],
+  "required": ["horizontes", "acoes", "playbooks"],
+  "additionalProperties": false,
+  "properties": {
+    "versao": true,
+    "atualizado_em": true,
+    "situacao": true,
+    "fonte": true,
+    "descricao": true,
+    "horizontes": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["id", "nome", "minutos"],
+        "properties": {
+          "id": {"$ref": "#/$defs/horizonte"},
+          "nome": {"$ref": "comum.schema.json#/$defs/texto"},
+          "minutos": {"type": ["integer", "null"], "minimum": 1}
+        }
+      }
+    },
+    "acoes": {"type": "array", "minItems": 1, "items": {"$ref": "#/$defs/acao"}},
+    "playbooks": {"type": "array", "minItems": 1, "items": {"$ref": "#/$defs/playbook"}}
+  },
+  "$defs": {
+    "horizonte": {"enum": ["contingencia", "intervencao", "depois", "prevencao"]},
+    "meio": {"enum": ["pix", "boleto", "transferencia", "cartao", "criptoativo"]},
+    "ids_catalogo": {"type": "array", "uniqueItems": true, "items": {"$ref": "comum.schema.json#/$defs/catalogo_id"}},
+    "acao": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["catalogo_id", "tipo", "playbooks", "horizonte", "familias", "texto", "normas", "verificar", "versao", "atualizado_em", "fonte"],
+      "properties": {
+        "catalogo_id": {"$ref": "comum.schema.json#/$defs/catalogo_id"},
+        "tipo": {"enum": ["acao", "variante", "geral", "nao_faca", "prevencao"]},
+        "playbooks": {"type": "array", "uniqueItems": true, "items": {"$ref": "comum.schema.json#/$defs/playbook_id"}},
+        "horizonte": {"anyOf": [{"$ref": "#/$defs/horizonte"}, {"type": "null"}]},
+        "familias": {"type": "array", "uniqueItems": true, "items": {"$ref": "comum.schema.json#/$defs/familia"}},
+        "condicao": {"$ref": "comum.schema.json#/$defs/texto"},
+        "meios_pagamento": {"type": "array", "uniqueItems": true, "minItems": 1, "items": {"$ref": "#/$defs/meio"}},
+        "texto": {"$ref": "comum.schema.json#/$defs/texto"},
+        "porque": {"$ref": "comum.schema.json#/$defs/texto"},
+        "motivo": {"$ref": "comum.schema.json#/$defs/texto"},
+        "quem_executa": {"$ref": "comum.schema.json#/$defs/texto"},
+        "prazo": {"$ref": "comum.schema.json#/$defs/texto"},
+        "prazo_dias": {"type": "integer", "minimum": 1},
+        "como_verificar": {"$ref": "comum.schema.json#/$defs/texto"},
+        "esforco": {"enum": ["baixo", "médio", "alto"]},
+        "controle_cis": {"$ref": "comum.schema.json#/$defs/texto"},
+        "lacunas": {"type": "array", "uniqueItems": true, "items": {"$ref": "comum.schema.json#/$defs/lacuna_id"}},
+        "referencias_tecnicas": {"$ref": "comum.schema.json#/$defs/lista_textos"},
+        "normas": {"type": "array", "uniqueItems": true, "items": {"$ref": "comum.schema.json#/$defs/norma_id"}},
+        "relacionadas": {"type": "array", "uniqueItems": true, "items": {"anyOf": [{"$ref": "comum.schema.json#/$defs/catalogo_id"}, {"$ref": "comum.schema.json#/$defs/playbook_id"}]}},
+        "aciona_playbooks": {"type": "array", "uniqueItems": true, "items": {"$ref": "comum.schema.json#/$defs/playbook_id"}},
+        "irreversivel": {"type": "boolean"},
+        "irreversivel_nota": {"$ref": "comum.schema.json#/$defs/texto"},
+        "proposta": {"type": "boolean"},
+        "verificar": {"type": "boolean"},
+        "versao": {"$ref": "comum.schema.json#/$defs/versao"},
+        "atualizado_em": {"$ref": "comum.schema.json#/$defs/data"},
+        "fonte": {"$ref": "comum.schema.json#/$defs/fonte"}
+      },
+      "allOf": [
+        {
+          "if": {"properties": {"tipo": {"enum": ["acao", "variante", "geral"]}}},
+          "then": {"required": ["porque", "quem_executa", "prazo", "como_verificar", "referencias_tecnicas", "irreversivel"]}
+        },
+        {
+          "if": {"properties": {"tipo": {"const": "nao_faca"}}},
+          "then": {"required": ["motivo"], "properties": {"horizonte": {"type": "null"}}}
+        },
+        {
+          "if": {"properties": {"tipo": {"const": "prevencao"}}},
+          "then": {"required": ["esforco", "controle_cis", "prazo_dias", "como_verificar", "lacunas"], "properties": {"horizonte": {"const": "prevencao"}}}
+        },
+        {
+          "if": {"properties": {"irreversivel": {"const": true}}, "required": ["irreversivel"]},
+          "then": {"required": ["irreversivel_nota"]}
+        }
+      ]
+    },
+    "playbook": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "nome", "descricao", "gatilho", "familias", "primeira_acao", "pre_requisitos", "acoes", "variantes", "prevencao", "nao_faca", "encaminhamentos", "limites", "versao", "atualizado_em", "fonte"],
+      "properties": {
+        "id": {"$ref": "comum.schema.json#/$defs/playbook_id"},
+        "nome": {"$ref": "comum.schema.json#/$defs/texto"},
+        "descricao": {"$ref": "comum.schema.json#/$defs/texto"},
+        "gatilho": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["descricao", "dimensoes", "estagios", "familias"],
+          "properties": {
+            "descricao": {"$ref": "comum.schema.json#/$defs/texto"},
+            "dimensoes": {"type": "array", "items": {"$ref": "comum.schema.json#/$defs/dimensao"}},
+            "estagios": {"type": "array", "minItems": 1, "items": {"$ref": "comum.schema.json#/$defs/estagio"}},
+            "familias": {"type": "array", "minItems": 1, "items": {"$ref": "comum.schema.json#/$defs/familia"}}
+          }
+        },
+        "familias": {"type": "array", "minItems": 1, "uniqueItems": true, "items": {"$ref": "comum.schema.json#/$defs/familia"}},
+        "primeira_acao": {"$ref": "comum.schema.json#/$defs/catalogo_id"},
+        "primeira_acao_condicional": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["condicao", "acao"],
+            "properties": {
+              "condicao": {"$ref": "comum.schema.json#/$defs/texto"},
+              "acao": {"$ref": "comum.schema.json#/$defs/catalogo_id"}
+            }
+          }
+        },
+        "pre_requisitos": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["dado", "por_que", "se_faltar"],
+            "properties": {
+              "dado": {"$ref": "comum.schema.json#/$defs/texto"},
+              "por_que": {"$ref": "comum.schema.json#/$defs/texto"},
+              "se_faltar": {"$ref": "comum.schema.json#/$defs/texto"}
+            }
+          }
+        },
+        "acoes": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["contingencia", "intervencao", "depois"],
+          "properties": {
+            "contingencia": {"$ref": "#/$defs/ids_catalogo"},
+            "intervencao": {"$ref": "#/$defs/ids_catalogo"},
+            "depois": {"$ref": "#/$defs/ids_catalogo"}
+          }
+        },
+        "variantes": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["id", "condicao", "estagios", "acoes", "prevencao"],
+            "properties": {
+              "id": {"type": "string", "pattern": "^[a-z0-9-]+$"},
+              "condicao": {"$ref": "comum.schema.json#/$defs/texto"},
+              "estagios": {"type": "array", "items": {"$ref": "comum.schema.json#/$defs/estagio"}},
+              "acoes": {"$ref": "#/$defs/ids_catalogo"},
+              "prevencao": {"$ref": "#/$defs/ids_catalogo"}
+            }
+          }
+        },
+        "prevencao": {"$ref": "#/$defs/ids_catalogo"},
+        "nao_faca": {"$ref": "#/$defs/ids_catalogo"},
+        "encaminhamentos": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["situacao", "destino", "observacao"],
+            "properties": {
+              "situacao": {"$ref": "comum.schema.json#/$defs/texto"},
+              "destino": {"$ref": "comum.schema.json#/$defs/texto"},
+              "observacao": {"$ref": "comum.schema.json#/$defs/texto"},
+              "meios_pagamento": {"type": "array", "minItems": 1, "items": {"$ref": "#/$defs/meio"}},
+              "normas": {"type": "array", "items": {"$ref": "comum.schema.json#/$defs/norma_id"}},
+              "verificar": {"type": "boolean"}
+            }
+          }
+        },
+        "limites": {"type": "array", "minItems": 1, "items": {"$ref": "comum.schema.json#/$defs/texto"}},
+        "caso_referencia": {"type": "string", "pattern": "^S-[A-Z0-9-]+$"},
+        "versao": {"$ref": "comum.schema.json#/$defs/versao"},
+        "atualizado_em": {"$ref": "comum.schema.json#/$defs/data"},
+        "fonte": {"$ref": "comum.schema.json#/$defs/fonte"}
+      }
+    }
+  }
+}

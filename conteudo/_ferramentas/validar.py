@@ -35,6 +35,7 @@ ARQUIVOS: dict[str, str] = {
     "normas/normas.json": "normas.schema.json",
     "score/regra-score.json": "regra-score.schema.json",
     "score/casos-teste.json": "casos-teste.schema.json",
+    "playbooks/catalogo.json": "catalogo.schema.json",
 }
 
 # Padrões de id procurados dentro de qualquer texto. Um id citado em texto
@@ -265,11 +266,117 @@ def checar_normas(docs: dict[str, Any]) -> Erros:
     return erros
 
 
+MED = re.compile(r"\bMED\b")
+
+
+def checar_med(item: dict[str, Any], onde: str) -> Erros:
+    """Regra da sessão: o MED é só Pix. Item que fala de MED precisa ser restrito a Pix."""
+    if any(MED.search(t) for _, t in textos(item)) and item.get("meios_pagamento") != ["pix"]:
+        return [f"{onde}: cita o MED, mas meios_pagamento não é ['pix'] (o MED não vale para boleto)"]
+    return []
+
+
+def checar_catalogo(docs: dict[str, Any], u: dict[str, set[str]]) -> Erros:
+    cat = docs.get("playbooks/catalogo.json")
+    if not cat:
+        return []
+    rel = "playbooks/catalogo.json"
+    erros: Erros = []
+    normas = {n["id"]: n for n in docs.get("normas/normas.json", {}).get("normas", [])}
+    acoes = {a["catalogo_id"]: a for a in cat["acoes"]}
+    usadas: set[str] = set()
+    for a in cat["acoes"]:
+        aid = a["catalogo_id"]
+        onde = f"{rel}: {aid}"
+        for f in a["familias"]:
+            erros += exigir(u, "familia", f, onde)
+        for n in a["normas"]:
+            erros += exigir(u, "norma", n, onde)
+        for p in a["playbooks"] + a.get("aciona_playbooks", []):
+            erros += exigir(u, "playbook", p, onde)
+        for r in a.get("relacionadas", []):
+            erros += exigir(u, "playbook" if r.startswith("PB-") else "catalogo", r, onde)
+        for lac in a.get("lacunas", []):
+            erros += exigir(u, "lacuna", lac, onde)
+        erros += checar_med(a, onde)
+        # regra 7: prazo, número ou norma não conferidos exigem verificar = true
+        cita_verificar = any(normas.get(n, {}).get("verificar") for n in a["normas"])
+        tem_marca = any("[verificar]" in t for _, t in textos(a))
+        if (cita_verificar or tem_marca) and not a["verificar"]:
+            erros.append(f"{onde}: cita norma ou prazo não conferido e está com verificar = false")
+        if a["verificar"] and not (cita_verificar or tem_marca):
+            erros.append(f"{onde}: verificar = true sem norma a conferir nem [verificar] no texto")
+        if a["tipo"] == "prevencao" and not a["lacunas"] and not a.get("proposta"):
+            erros.append(f"{onde}: ação de prevenção sem lacuna do Assess (só aceito se proposta = true)")
+        prefixo = aid.split("-")[0]
+        if prefixo in ("PIX", "SEN", "RAN", "VAZ") and a["tipo"] != "prevencao":
+            esperado = {"PIX": "PB-PIX-BOLETO", "SEN": "PB-SEN", "RAN": "PB-RAN", "VAZ": "PB-VAZ"}[prefixo]
+            if a["playbooks"] != [esperado]:
+                erros.append(f"{onde}: ação do bloco {prefixo} deve pertencer a {esperado}")
+
+    for pb in cat["playbooks"]:
+        pid = pb["id"]
+        onde = f"{rel}: {pid}"
+        for f in pb["familias"] + pb["gatilho"]["familias"]:
+            erros += exigir(u, "familia", f, onde)
+
+        def conferir(lista: list[str], tipos: set[str], papel: str, horizonte: str | None = None) -> None:
+            for aid in lista:
+                usadas.add(aid)
+                a = acoes.get(aid)
+                if a is None:
+                    erros.append(f"{onde}: {papel} '{aid}' não existe no catálogo")
+                    continue
+                if a["tipo"] not in tipos:
+                    erros.append(f"{onde}: {papel} '{aid}' é do tipo {a['tipo']}")
+                if horizonte and a["horizonte"] != horizonte:
+                    erros.append(f"{onde}: '{aid}' está em {papel} mas tem horizonte {a['horizonte']}")
+                if a["tipo"] in ("acao", "variante") and pid not in a["playbooks"]:
+                    erros.append(f"{onde}: '{aid}' não declara pertencer a {pid}")
+
+        for h, lista in pb["acoes"].items():
+            conferir(lista, {"acao"}, f"acoes.{h}", h)
+        conferir(pb["prevencao"], {"prevencao"}, "prevencao")
+        conferir(pb["nao_faca"], {"nao_faca"}, "nao_faca")
+        for v in pb["variantes"]:
+            conferir(v["acoes"], {"variante"}, f"variante {v['id']}")
+            conferir(v["prevencao"], {"prevencao"}, f"variante {v['id']} (prevenção)")
+        todas = [x for lista in pb["acoes"].values() for x in lista]
+        if pb["primeira_acao"] not in pb["acoes"]["contingencia"]:
+            erros.append(f"{onde}: primeira_acao {pb['primeira_acao']} precisa estar na contingência")
+        for alt in pb.get("primeira_acao_condicional", []):
+            if alt["acao"] not in todas:
+                erros.append(f"{onde}: primeira ação condicional {alt['acao']} não está no playbook")
+        for e in pb["encaminhamentos"]:
+            for n in e.get("normas", []):
+                erros += exigir(u, "norma", n, onde)
+            erros += checar_med(e, f"{onde}: encaminhamento '{e['situacao']}'")
+        caso = pb.get("caso_referencia")
+        casos = docs.get("score/casos-teste.json")
+        if caso and casos and caso not in {c["id"] for c in casos["casos_score"]}:
+            erros.append(f"{onde}: caso_referencia {caso} não existe em score/casos-teste.json")
+
+    # toda ação de playbook é usada por algum playbook
+    for aid, a in acoes.items():
+        if a["playbooks"] and aid not in usadas:
+            erros.append(f"{rel}: {aid} declara playbook mas nenhum playbook a usa")
+    # famílias que apontam playbook precisam estar no gatilho dele
+    tax = docs.get("taxonomia/taxonomia.json")
+    if tax:
+        por_pb = {pb["id"]: pb for pb in cat["playbooks"]}
+        for f in tax["familias"]:
+            for p in f["playbooks"]:
+                if p in por_pb and f["codigo"] not in por_pb[p]["gatilho"]["familias"]:
+                    erros.append(f"taxonomia/taxonomia.json: {f['codigo']} aponta {p}, cujo gatilho não inclui {f['codigo']}")
+    return erros
+
+
 def checar_referencias(docs: dict[str, Any]) -> Erros:
     universo, erros = universo_de_ids(docs)
     erros += checar_ids_em_texto(docs, universo)
     erros += checar_taxonomia(docs, universo)
     erros += checar_normas(docs)
+    erros += checar_catalogo(docs, universo)
     return erros
 
 
@@ -498,7 +605,17 @@ def _defeitos() -> list[tuple[str, Callable[[dict[str, Any]], Erros]]]:
     def float_nos_dados(d: dict[str, Any]) -> None:
         d["score/casos-teste.json"]["casos_score"][1]["entrada"]["M"] = float("1.15")
 
+    def acao_inexistente_no_playbook(d: dict[str, Any]) -> None:
+        pb = next(p for p in d["playbooks/catalogo.json"]["playbooks"] if p["id"] == "PB-PIX-BOLETO")
+        pb["acoes"]["contingencia"].append("PIX-C99")
+
+    def med_no_boleto(d: dict[str, Any]) -> None:
+        acao = next(a for a in d["playbooks/catalogo.json"]["acoes"] if a["catalogo_id"] == "PIX-C03")
+        acao["porque"] += " Peça também a devolução pelo MED."
+
     defeitos: list[tuple[str, Callable[[dict[str, Any]], Erros]]] = [
+        ("id de ação inexistente (PIX-C99) no playbook", _mutacao(acao_inexistente_no_playbook)),
+        ("MED citado na ação de boleto", _mutacao(med_no_boleto)),
         ("família F9 citada em texto", _mutacao(familia_inexistente)),
         ("norma inexistente citada pela família", _mutacao(norma_inexistente)),
         ("norma fora dos Referenciais sem verificar", _mutacao(norma_sem_verificar)),

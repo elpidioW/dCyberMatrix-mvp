@@ -10,6 +10,7 @@
 | E0 — Reconhecimento e estrutura | ☑ | `chore: estrutura inicial do repositório` | `ls conteudo/`; ler a seção "Divergências entre fontes" | respostas às dúvidas abaixo |
 | E1 — Taxonomia + schema | ☑ | `feat(conteudo): taxonomia v1` | `python conteudo/_ferramentas/validar.py` e `python -m pytest conteudo/_ferramentas/tests` | equivalência com o padrão Diego (Wallace); playbooks citados só são conferidos a partir do E3 |
 | E2 — Regra do score, referência Decimal e casos de teste | ☑ | `feat(conteudo): regra do score e fator M com casos de teste` | `python conteudo/_ferramentas/validar.py --inject-defects`; `python -m pytest conteudo/_ferramentas/tests/test_score.py` | casos de M com as 25 perguntas só são conferidos a partir do E4 (questionário) |
+| E3 — Catálogo e playbooks | ☑ | `feat(conteudo): catálogo de ações e playbooks` | `python conteudo/_ferramentas/validar.py`; `python -m pytest conteudo/_ferramentas/tests/test_catalogo.py` | 14 ações com `verificar: true` (normas e prazos a conferir pelo Wallace); GER-07 a GER-09 e PV-26 são proposta (dúvida 7); caminho do No More Ransom a conferir |
 
 ## Decisões
 
@@ -33,6 +34,13 @@ Cada decisão foi tomada pela opção mais simples e conservadora quando as font
 | D14 | Cobertura do formulário conferida em inteiros (`respondidas × 100 ≥ 80 × aplicáveis`); formulário com 180 dias ainda vale, com 181 vence. | Evita divisão e arredondamento na fronteira de 80%; "mais de 180 dias" (24/11 §3) exclui o 180. |
 | D15 | O caso "senha digitada em página falsa" usa família F1 (estágio E3), embora a tabela de 24/11 §4 o chame de F3. | Regra R3: sem acesso de terceiro confirmado, fica F1. Nos casos de score o M entra pronto, então a família não muda o número. |
 | D16 | Bordas de faixa testadas com vetores que caem em 28,75/30, 53,75/55 e 78,75/80. Valores x,5 exatos nas bordas não existem com os pesos e Ms das fontes (busca exaustiva). | A busca percorreu os 3.125 vetores de fatores com os Ms das fontes. |
+| D17 | Um só arquivo (`playbooks/catalogo.json`) com a lista plana de ações (`acoes`) e os quatro playbooks (`playbooks`) que apontam para elas por id. Tipos de ação: `acao`, `variante`, `geral`, `nao_faca`, `prevencao`. | O back recusa ação sem `catalogo_id`; com lista plana, cada id existe uma vez e o playbook só referencia. A mesma ação de prevenção serve a vários playbooks sem duplicar. |
+| D18 | O horizonte (contingência 30 min, intervenção 24 h, depois 72 h, prevenção) é campo próprio, tirado da subseção do rascunho; os ids antigos foram mantidos. | Os ids `PIX-I06` a `PIX-I08` estão em "Depois (72 h)" com prefixo I; trocar o id quebraria o conjunto-ouro e o rascunho já entregue (V13). |
+| D19 | Condições que abriam o texto ("Se foi Pix:", "Só se você informou senha…") viraram o campo `condicao`, e o meio de pagamento virou `meios_pagamento`. | O back escolhe a ação pela condição sem interpretar texto; o texto mostrado ao usuário fica direto. |
+| D20 | MED só em item com `meios_pagamento: ["pix"]` (o validador confere qualquer texto que cite MED). PIX-C03 (boleto e demais meios) não cita mais o MED; PIX-N03 trocou "do MED" por "de um setor de devolução". O encaminhamento "Banco do pagador" foi separado do pedido de devolução pelo MED. | Regra da sessão (V11). A checagem é estrutural para que uma edição futura não reintroduza o erro. |
+| D21 | Ids internos (PB-, PV-, GER-) saíram dos textos que o usuário lê e foram para `aciona_playbooks` e `relacionadas`; referências ao protótipo saíram do texto e ficaram em `fonte`. Marca da WhatsApp trocada por "aplicativo de mensagens". | Texto para o usuário em linguagem simples (regra 8); o encadeamento entre planos fica legível para o back. |
+| D22 | Ação marcada `verificar: true` quando cita norma com `verificar: true` ou traz `[verificar]` no texto; o validador exige as duas direções. Prazos sem fonte nos Referenciais (prazo em dobro, 20 dias úteis, 5 anos, números de artigo da Res. 15/2024) ganharam `[verificar]` no texto. | Regra 7. A ação continua no plano (a orientação é segura), mas o Cartão não apresenta o número como certo. |
+| D23 | Ações de prevenção herdaram as famílias das perguntas do Assess que as recomendam; PV-26 (sem pergunta) ficou com F2 e `proposta: true`. | O vínculo família → ação → pergunta → lacuna é o que permite montar o Guide por incidente. |
 
 ## Dúvidas para o Brunno
 

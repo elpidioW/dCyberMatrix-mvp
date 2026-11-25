@@ -1,0 +1,3197 @@
+{
+  "versao": "1.0.0",
+  "atualizado_em": "2026-11-24",
+  "situacao": "proposta",
+  "fonte": "Rascunho Playbook Pix/Boleto (16/11/2026); Rascunho Catálogo de Playbooks e Prevenção (16/11/2026); protótipo (20/10/2026), seções 5.1 a 5.4",
+  "descricao": "Catálogo de ações com catalogo_id estável e os quatro playbooks do MVP. O plano do Cartão só pode conter ações deste catálogo; o modelo pode adaptar a redação, não o conteúdo. Ação com verificar = true cita prazo, número ou norma ainda não conferidos: o Cartão não deve apresentá-los como certos.",
+  "horizontes": [
+    {
+      "id": "contingencia",
+      "nome": "Primeiros 30 minutos",
+      "minutos": 30
+    },
+    {
+      "id": "intervencao",
+      "nome": "Até 24 horas",
+      "minutos": 1440
+    },
+    {
+      "id": "depois",
+      "nome": "Até 72 horas",
+      "minutos": 4320
+    },
+    {
+      "id": "prevencao",
+      "nome": "Prevenção (30 a 90 dias)",
+      "minutos": null
+    }
+  ],
+  "acoes": [
+    {
+      "catalogo_id": "PIX-C01",
+      "tipo": "acao",
+      "playbooks": [
+        "PB-PIX-BOLETO"
+      ],
+      "horizonte": "contingencia",
+      "familias": [
+        "F1",
+        "F2",
+        "F3",
+        "F7"
+      ],
+      "texto": "Pare de pagar e de responder a quem pediu o pagamento. Não apague a conversa nem bloqueie o contato ainda.",
+      "porque": "Golpes de pagamento costumam pedir um segundo valor; a conversa é evidência.",
+      "quem_executa": "Quem fez o pagamento",
+      "prazo": "Agora",
+      "como_verificar": "Nenhum novo pagamento feito; conversa intacta",
+      "referencias_tecnicas": [
+        "NIST CSF 2.0 · Respond (RS.MI-01)"
+      ],
+      "normas": [],
+      "irreversivel": false,
+      "verificar": false,
+      "versao": "1.0.0",
+      "atualizado_em": "2026-11-24",
+      "fonte": "Rascunho Playbook Pix/Boleto (16/11/2026), seção 3.1"
+    },
+    {
+      "catalogo_id": "PIX-C02",
+      "tipo": "acao",
+      "playbooks": [
+        "PB-PIX-BOLETO"
+      ],
+      "horizonte": "contingencia",
+      "familias": [
+        "F1",
+        "F2",
+        "F3",
+        "F7"
+      ],
+      "condicao": "Se o pagamento foi por Pix.",
+      "meios_pagamento": [
+        "pix"
+      ],
+      "texto": "Abra o aplicativo do seu banco, entre na área Pix, localize a transação e use a opção de contestar por fraude ou golpe (é o pedido de devolução pelo MED).",
+      "porque": "O MED exige o bloqueio imediato dos recursos disponíveis na conta do recebedor suspeito; quanto antes o pedido, maior a chance de ainda haver saldo.",
+      "quem_executa": "Titular da conta que pagou",
+      "prazo": "Agora",
+      "como_verificar": "Protocolo ou comprovante da contestação salvo",
+      "referencias_tecnicas": [
+        "NIST CSF 2.0 · Respond (RS.MI-01)"
+      ],
+      "normas": [
+        "BCB-PIX-MED"
+      ],
+      "irreversivel": false,
+      "verificar": true,
+      "versao": "1.0.0",
+      "atualizado_em": "2026-11-24",
+      "fonte": "Rascunho Playbook Pix/Boleto (16/11/2026), seção 3.1"
+    },
+    {
+      "catalogo_id": "PIX-C03",
+      "tipo": "acao",
+      "playbooks": [
+        "PB-PIX-BOLETO"
+      ],
+      "horizonte": "contingencia",
+      "familias": [
+        "F1",
+        "F2",
+        "F3",
+        "F7"
+      ],
+      "condicao": "Se o pagamento foi por boleto, transferência ou cartão, ou se a opção de contestar não apareceu no aplicativo.",
+      "meios_pagamento": [
+        "pix",
+        "boleto",
+        "transferencia",
+        "cartao"
+      ],
+      "texto": "Fale com o seu banco pelo canal oficial (número no verso do cartão ou dentro do aplicativo), diga que foi fraude, peça a contestação e o bloqueio possível, e anote o protocolo.",
+      "porque": "O banco é quem pode tentar reter ou contestar o valor. Fora do Pix, não há mecanismo de devolução equivalente conhecido [verificar].",
+      "quem_executa": "Titular da conta que pagou",
+      "prazo": "Agora",
+      "como_verificar": "Número de protocolo, data e hora anotados",
+      "referencias_tecnicas": [
+        "NIST CSF 2.0 · Respond (RS.CO-02)"
+      ],
+      "normas": [],
+      "irreversivel": false,
+      "verificar": true,
+      "versao": "1.0.0",
+      "atualizado_em": "2026-11-24",
+      "fonte": "Rascunho Playbook Pix/Boleto (16/11/2026), seção 3.1"
+    },
+    {
+      "catalogo_id": "PIX-C04",
+      "tipo": "acao",
+      "playbooks": [
+        "PB-PIX-BOLETO"
+      ],
+      "horizonte": "contingencia",
+      "familias": [
+        "F1",
+        "F2",
+        "F3",
+        "F7"
+      ],
+      "texto": "Guarde as provas: comprovante do pagamento, o boleto (arquivo original), prints da conversa mostrando número e horário, e o e-mail original (sem encaminhar).",
+      "porque": "Sem evidência não há contestação nem boletim de ocorrência consistentes.",
+      "quem_executa": "Quem fez o pagamento",
+      "prazo": "Na primeira hora",
+      "como_verificar": "Arquivos salvos em uma pasta e copiados para outro lugar",
+      "referencias_tecnicas": [
+        "NIST CSF 2.0 · Respond (RS.AN-07)",
+        "CIS 17.3"
+      ],
+      "normas": [],
+      "irreversivel": false,
+      "verificar": false,
+      "versao": "1.0.0",
+      "atualizado_em": "2026-11-24",
+      "fonte": "Rascunho Playbook Pix/Boleto (16/11/2026), seção 3.1"
+    },
+    {
+      "catalogo_id": "PIX-C05",
+      "tipo": "acao",
+      "playbooks": [
+        "PB-PIX-BOLETO"
+      ],
+      "horizonte": "contingencia",
+      "familias": [
+        "F1",
+        "F2",
+        "F3",
+        "F7"
+      ],
+      "condicao": "Só se a pessoa informou senha ou código, ou instalou algum aplicativo a pedido de quem ligou ou escreveu.",
+      "texto": "Tire o aparelho da internet (Wi-Fi e dados), avise o banco na mesma ligação ou atendimento em que contestou o pagamento e, por outro aparelho, troque a senha do banco e do e-mail.",
+      "porque": "O golpista pode continuar com acesso à conta ou ao aparelho.",
+      "quem_executa": "Quem informou os dados",
+      "prazo": "Agora",
+      "como_verificar": "Aparelho sem conexão; senhas trocadas por outro aparelho; banco avisado",
+      "referencias_tecnicas": [
+        "NIST CSF 2.0 · Respond (RS.MI-01)"
+      ],
+      "normas": [],
+      "aciona_playbooks": [
+        "PB-SEN"
+      ],
+      "irreversivel": false,
+      "verificar": false,
+      "versao": "1.0.0",
+      "atualizado_em": "2026-11-24",
+      "fonte": "Rascunho Playbook Pix/Boleto (16/11/2026), seção 3.1"
+    },
+    {
+      "catalogo_id": "PIX-I01",
+      "tipo": "acao",
+      "playbooks": [
+        "PB-PIX-BOLETO"
+      ],
+      "horizonte": "intervencao",
+      "familias": [
+        "F1",
+        "F2",
+        "F3",
+        "F7"
+      ],
+      "texto": "Registre boletim de ocorrência (delegacia ou delegacia virtual do seu estado) com os comprovantes.",
+      "porque": "Formaliza o crime (CP art. 171, § 2º-A) e costuma ser pedido pelo banco na análise.",
+      "quem_executa": "Responsável pela empresa",
+      "prazo": "Até 24 h",
+      "como_verificar": "Número do boletim anotado",
+      "referencias_tecnicas": [
+        "NIST CSF 2.0 · Respond (RS.CO-02)"
+      ],
+      "normas": [
+        "CP-ART171-P2A"
+      ],
+      "irreversivel": false,
+      "verificar": true,
+      "versao": "1.0.0",
+      "atualizado_em": "2026-11-24",
+      "fonte": "Rascunho Playbook Pix/Boleto (16/11/2026), seção 3.2"
+    },
+    {
+      "catalogo_id": "PIX-I02",
+      "tipo": "acao",
+      "playbooks": [
+        "PB-PIX-BOLETO"
+      ],
+      "horizonte": "intervencao",
+      "familias": [
+        "F1",
+        "F2",
+        "F3",
+        "F7"
+      ],
+      "texto": "Confirme com o fornecedor ou a pessoa verdadeira, por um telefone que você já tinha, se a cobrança era deles. Avise que alguém está usando o nome deles.",
+      "porque": "Confirma a fraude, evita novos pagamentos e esclarece que a dívida original pode continuar em aberto.",
+      "quem_executa": "Financeiro ou responsável",
+      "prazo": "Até 24 h",
+      "como_verificar": "Contato feito por canal conhecido; resposta anotada",
+      "referencias_tecnicas": [
+        "NIST CSF 2.0 · Respond (RS.AN-03)"
+      ],
+      "normas": [],
+      "irreversivel": false,
+      "verificar": false,
+      "versao": "1.0.0",
+      "atualizado_em": "2026-11-24",
+      "fonte": "Rascunho Playbook Pix/Boleto (16/11/2026), seção 3.2"
+    },
+    {
+      "catalogo_id": "PIX-I03",
+      "tipo": "acao",
+      "playbooks": [
+        "PB-PIX-BOLETO"
+      ],
+      "horizonte": "intervencao",
+      "familias": [
+        "F1",
+        "F2",
+        "F3",
+        "F7"
+      ],
+      "texto": "Verifique se o e-mail ou o aplicativo de mensagens da empresa foi invadido: acessos recentes, aparelhos conectados e regras de encaminhamento de e-mail. Se houver sinal, siga também o plano para senha exposta ou conta invadida.",
+      "porque": "Em golpe de falso fornecedor, a conversa verdadeira pode ter sido lida ou alterada por um invasor.",
+      "quem_executa": "Responsável de TI ou dono da conta",
+      "prazo": "Até 24 h",
+      "como_verificar": "Lista de acessos e de regras revisada; nada desconhecido, ou PB-SEN iniciado",
+      "referencias_tecnicas": [
+        "NIST CSF 2.0 · Respond (RS.AN-03)",
+        "ATT&CK T1114.003"
+      ],
+      "normas": [],
+      "aciona_playbooks": [
+        "PB-SEN"
+      ],
+      "irreversivel": false,
+      "verificar": false,
+      "versao": "1.0.0",
+      "atualizado_em": "2026-11-24",
+      "fonte": "Rascunho Playbook Pix/Boleto (16/11/2026), seção 3.2"
+    },
+    {
+      "catalogo_id": "PIX-I04",
+      "tipo": "acao",
+      "playbooks": [
+        "PB-PIX-BOLETO"
+      ],
+      "horizonte": "intervencao",
+      "familias": [
+        "F1",
+        "F2",
+        "F3",
+        "F7"
+      ],
+      "texto": "Avise quem paga contas na empresa que nenhum pagamento para aquele beneficiário ou conta até a confirmação.",
+      "porque": "Evita repetição do golpe por outro funcionário.",
+      "quem_executa": "Responsável pela empresa",
+      "prazo": "Até 24 h",
+      "como_verificar": "Equipe avisada por escrito",
+      "referencias_tecnicas": [
+        "NIST CSF 2.0 · Respond (RS.CO-02)"
+      ],
+      "normas": [],
+      "irreversivel": false,
+      "verificar": false,
+      "versao": "1.0.0",
+      "atualizado_em": "2026-11-24",
+      "fonte": "Rascunho Playbook Pix/Boleto (16/11/2026), seção 3.2"
+    },
+    {
+      "catalogo_id": "PIX-I05",
+      "tipo": "acao",
+      "playbooks": [
+        "PB-PIX-BOLETO"
+      ],
+      "horizonte": "intervencao",
+      "familias": [
+        "F1",
+        "F2",
+        "F3",
+        "F7"
+      ],
+      "texto": "Entregue ao banco o número do boletim e as provas, se ele pedir, e acompanhe o protocolo.",
+      "porque": "Completa a análise da contestação.",
+      "quem_executa": "Titular da conta",
+      "prazo": "Até 24 h",
+      "como_verificar": "Banco confirmou o recebimento",
+      "referencias_tecnicas": [
+        "NIST CSF 2.0 · Respond (RS.CO-03)"
+      ],
+      "normas": [],
+      "irreversivel": false,
+      "verificar": false,
+      "versao": "1.0.0",
+      "atualizado_em": "2026-11-24",
+      "fonte": "Rascunho Playbook Pix/Boleto (16/11/2026), seção 3.2"
+    },
+    {
+      "catalogo_id": "PIX-I06",
+      "tipo": "acao",
+      "playbooks": [
+        "PB-PIX-BOLETO"
+      ],
+      "horizonte": "depois",
+      "familias": [
+        "F1",
+        "F2",
+        "F3",
+        "F7"
+      ],
+      "texto": "Acompanhe a resposta do banco. Sem resposta ou com negativa que você considere indevida, veja a lista de quando encaminhar.",
+      "porque": "A análise tem prazo, e a decisão é do banco, não da ferramenta.",
+      "quem_executa": "Titular da conta",
+      "prazo": "Conforme o prazo informado pelo banco",
+      "como_verificar": "Resposta registrada no checklist",
+      "referencias_tecnicas": [
+        "NIST CSF 2.0 · Respond (RS.MA-02)"
+      ],
+      "normas": [],
+      "irreversivel": false,
+      "verificar": false,
+      "versao": "1.0.0",
+      "atualizado_em": "2026-11-24",
+      "fonte": "Rascunho Playbook Pix/Boleto (16/11/2026), seção 3.3"
+    },
+    {
+      "catalogo_id": "PIX-I07",
+      "tipo": "acao",
+      "playbooks": [
+        "PB-PIX-BOLETO"
+      ],
+      "horizonte": "depois",
+      "familias": [
+        "F1",
+        "F2",
+        "F3",
+        "F7"
+      ],
+      "condicao": "Só se dados de clientes ou funcionários foram usados ou expostos no golpe.",
+      "texto": "Avalie as obrigações da LGPD com o encarregado ou assessoria jurídica e siga também o plano para vazamento de dados.",
+      "porque": "LGPD art. 46 \"pode se aplicar\".",
+      "quem_executa": "Responsável pela empresa",
+      "prazo": "Até 72 h",
+      "como_verificar": "Avaliação registrada",
+      "referencias_tecnicas": [],
+      "normas": [
+        "LGPD-ART46",
+        "ANPD-RES15-2024"
+      ],
+      "aciona_playbooks": [
+        "PB-VAZ"
+      ],
+      "irreversivel": false,
+      "verificar": false,
+      "versao": "1.0.0",
+      "atualizado_em": "2026-11-24",
+      "fonte": "Rascunho Playbook Pix/Boleto (16/11/2026), seção 3.3"
+    },
+    {
+      "catalogo_id": "PIX-I08",
+      "tipo": "acao",
+      "playbooks": [
+        "PB-PIX-BOLETO"
+      ],
+      "horizonte": "depois",
+      "familias": [
+        "F1",
+        "F2",
+        "F3",
+        "F7"
+      ],
+      "texto": "Registre o caso: o que aconteceu, quando, o que foi feito e o resultado.",
+      "porque": "Serve de histórico, de lição aprendida e de registro de incidente.",
+      "quem_executa": "Responsável pela empresa",
+      "prazo": "Até 72 h",
+      "como_verificar": "Registro salvo na pasta de incidentes",
+      "referencias_tecnicas": [
+        "NIST CSF 2.0 · Respond (RS.AN-06)"
+      ],
+      "normas": [],
+      "irreversivel": false,
+      "verificar": false,
+      "versao": "1.0.0",
+      "atualizado_em": "2026-11-24",
+      "fonte": "Rascunho Playbook Pix/Boleto (16/11/2026), seção 3.3"
+    },
+    {
+      "catalogo_id": "PIX-N01",
+      "tipo": "nao_faca",
+      "playbooks": [
+        "PB-PIX-BOLETO"
+      ],
+      "horizonte": null,
+      "familias": [
+        "F1",
+        "F2",
+        "F3",
+        "F7"
+      ],
+      "texto": "Negociar com o golpista ou fazer novo pagamento para \"liberar\", \"estornar\" ou \"desbloquear\" o anterior.",
+      "motivo": "É a continuação do golpe.",
+      "normas": [],
+      "verificar": false,
+      "versao": "1.0.0",
+      "atualizado_em": "2026-11-24",
+      "fonte": "Rascunho Playbook Pix/Boleto (16/11/2026), seção 4"
+    },
+    {
+      "catalogo_id": "PIX-N02",
+      "tipo": "nao_faca",
+      "playbooks": [
+        "PB-PIX-BOLETO"
+      ],
+      "horizonte": null,
+      "familias": [
+        "F1",
+        "F2",
+        "F3",
+        "F7"
+      ],
+      "texto": "Pagar \"taxa de desbloqueio\", \"taxa de devolução\" ou serviço que promete recuperar o dinheiro.",
+      "motivo": "Golpe de recuperação: banco e polícia não cobram para analisar fraude.",
+      "normas": [],
+      "verificar": false,
+      "versao": "1.0.0",
+      "atualizado_em": "2026-11-24",
+      "fonte": "Rascunho Playbook Pix/Boleto (16/11/2026), seção 4"
+    },
+    {
+      "catalogo_id": "PIX-N03",
+      "tipo": "nao_faca",
+      "playbooks": [
+        "PB-PIX-BOLETO"
+      ],
+      "horizonte": null,
+      "familias": [
+        "F1",
+        "F2",
+        "F3",
+        "F7"
+      ],
+      "texto": "Informar senha, código recebido por SMS ou aplicativo, ou número do cartão a quem ligar ou escrever dizendo ser do banco, da polícia ou de um \"setor de devolução\".",
+      "motivo": "A contestação é feita por você, no aplicativo ou no canal oficial; ninguém precisa da sua senha.",
+      "normas": [],
+      "verificar": false,
+      "versao": "1.0.0",
+      "atualizado_em": "2026-11-24",
+      "fonte": "Rascunho Playbook Pix/Boleto (16/11/2026), seção 4"
+    },
+    {
+      "catalogo_id": "PIX-N04",
+      "tipo": "nao_faca",
+      "playbooks": [
+        "PB-PIX-BOLETO"
+      ],
+      "horizonte": null,
+      "familias": [
+        "F1",
+        "F2",
+        "F3",
+        "F7"
+      ],
+      "texto": "Instalar aplicativo de acesso remoto ou \"de segurança\" a pedido de quem entrou em contato.",
+      "motivo": "Dá ao golpista o controle do aparelho e da conta.",
+      "normas": [],
+      "verificar": false,
+      "versao": "1.0.0",
+      "atualizado_em": "2026-11-24",
+      "fonte": "Rascunho Playbook Pix/Boleto (16/11/2026), seção 4"
+    },
+    {
+      "catalogo_id": "PIX-N05",
+      "tipo": "nao_faca",
+      "playbooks": [
+        "PB-PIX-BOLETO"
+      ],
+      "horizonte": null,
+      "familias": [
+        "F1",
+        "F2",
+        "F3",
+        "F7"
+      ],
+      "texto": "Clicar em link recebido para \"contestar o Pix\" ou \"acompanhar a devolução\".",
+      "motivo": "A contestação fica dentro do aplicativo do banco; link externo é isca.",
+      "normas": [],
+      "verificar": false,
+      "versao": "1.0.0",
+      "atualizado_em": "2026-11-24",
+      "fonte": "Rascunho Playbook Pix/Boleto (16/11/2026), seção 4"
+    },
+    {
+      "catalogo_id": "PIX-N06",
+      "tipo": "nao_faca",
+      "playbooks": [
+        "PB-PIX-BOLETO"
+      ],
+      "horizonte": null,
+      "familias": [
+        "F1",
+        "F2",
+        "F3",
+        "F7"
+      ],
+      "texto": "Apagar a conversa, o e-mail ou o boleto antes de salvar cópias.",
+      "motivo": "Destrói a prova de que houve golpe.",
+      "normas": [],
+      "verificar": false,
+      "versao": "1.0.0",
+      "atualizado_em": "2026-11-24",
+      "fonte": "Rascunho Playbook Pix/Boleto (16/11/2026), seção 4"
+    },
+    {
+      "catalogo_id": "PIX-N07",
+      "tipo": "nao_faca",
+      "playbooks": [
+        "PB-PIX-BOLETO"
+      ],
+      "horizonte": null,
+      "familias": [
+        "F1",
+        "F2",
+        "F3",
+        "F7"
+      ],
+      "texto": "Fazer um Pix \"de teste\" ou devolver valores recebidos por transferência comum a pedido de desconhecido.",
+      "motivo": "Pode fazer de você parte da cadeia de contas usadas no golpe.",
+      "normas": [],
+      "verificar": false,
+      "versao": "1.0.0",
+      "atualizado_em": "2026-11-24",
+      "fonte": "Rascunho Playbook Pix/Boleto (16/11/2026), seção 4"
+    },
+    {
+      "catalogo_id": "PIX-N08",
+      "tipo": "nao_faca",
+      "playbooks": [
+        "PB-PIX-BOLETO"
+      ],
+      "horizonte": null,
+      "familias": [
+        "F1",
+        "F2",
+        "F3",
+        "F7"
+      ],
+      "texto": "Expor nome, telefone ou conta do suposto golpista em redes sociais, ou tentar invadir a conta dele.",
+      "motivo": "A conta pode ser de uma pessoa usada pelo golpista sem saber; revidar ou expor pode gerar novo dano e responsabilidade para você.",
+      "normas": [],
+      "verificar": false,
+      "versao": "1.0.0",
+      "atualizado_em": "2026-11-24",
+      "fonte": "Rascunho Playbook Pix/Boleto (16/11/2026), seção 4"
+    },
+    {
+      "catalogo_id": "PIX-V01",
+      "tipo": "variante",
+      "playbooks": [
+        "PB-PIX-BOLETO"
+      ],
+      "horizonte": "contingencia",
+      "familias": [
+        "F1",
+        "F2",
+        "F3",
+        "F7"
+      ],
+      "texto": "Não pague ainda. Confira o nome do beneficiário que aparece na tela de confirmação do banco e confirme a cobrança com o fornecedor por um telefone que você já tinha.",
+      "porque": "O beneficiário diferente do fornecedor é o principal sinal do golpe.",
+      "quem_executa": "Quem vai pagar",
+      "prazo": "Antes de pagar",
+      "como_verificar": "Beneficiário confere e o fornecedor confirmou por canal conhecido",
+      "referencias_tecnicas": [
+        "NIST CSF 2.0 · Protect (PR.AT-01)"
+      ],
+      "normas": [],
+      "irreversivel": false,
+      "verificar": false,
+      "versao": "1.0.0",
+      "atualizado_em": "2026-11-24",
+      "fonte": "Rascunho Playbook Pix/Boleto (16/11/2026), seção 3.5"
+    },
+    {
+      "catalogo_id": "SEN-C01",
+      "tipo": "acao",
+      "playbooks": [
+        "PB-SEN"
+      ],
+      "horizonte": "contingencia",
+      "familias": [
+        "F1",
+        "F3"
+      ],
+      "texto": "Troque a senha da conta afetada, entrando pelo site ou aplicativo oficial (digite o endereço; não use o link recebido), de preferência por outro aparelho.",
+      "porque": "A senha antiga já é conhecida pelo golpista.",
+      "quem_executa": "Dono da conta",
+      "prazo": "Agora",
+      "como_verificar": "Login com a senha antiga falha",
+      "referencias_tecnicas": [
+        "NIST CSF 2.0 · Respond (RS.MI-01)"
+      ],
+      "normas": [],
+      "irreversivel": false,
+      "verificar": false,
+      "versao": "1.0.0",
+      "atualizado_em": "2026-11-24",
+      "fonte": "Rascunho Catálogo de Playbooks e Prevenção (16/11/2026), seção 2.1"
+    },
+    {
+      "catalogo_id": "SEN-C02",
+      "tipo": "acao",
+      "playbooks": [
+        "PB-SEN"
+      ],
+      "horizonte": "contingencia",
+      "familias": [
+        "F1",
+        "F3"
+      ],
+      "texto": "Encerre todas as sessões abertas e remova aparelhos que você não reconhece (\"sair de todos os dispositivos\").",
+      "porque": "Trocar a senha não derruba quem já está dentro.",
+      "quem_executa": "Dono da conta",
+      "prazo": "Agora",
+      "como_verificar": "Lista de sessões mostra só os seus aparelhos",
+      "referencias_tecnicas": [
+        "NIST CSF 2.0 · Respond (RS.MI-01)",
+        "ATT&CK T1539"
+      ],
+      "normas": [],
+      "irreversivel": false,
+      "verificar": false,
+      "versao": "1.0.0",
+      "atualizado_em": "2026-11-24",
+      "fonte": "Rascunho Catálogo de Playbooks e Prevenção (16/11/2026), seção 2.1"
+    },
+    {
+      "catalogo_id": "SEN-C03",
+      "tipo": "acao",
+      "playbooks": [
+        "PB-SEN"
+      ],
+      "horizonte": "contingencia",
+      "familias": [
+        "F1",
+        "F3"
+      ],
+      "texto": "Troque a senha em todos os outros serviços em que a mesma senha era usada, começando por e-mail e banco.",
+      "porque": "Senha repetida é testada em outros serviços (credential stuffing).",
+      "quem_executa": "Dono da conta",
+      "prazo": "Na primeira hora",
+      "como_verificar": "Nenhum serviço usa mais a senha exposta",
+      "referencias_tecnicas": [
+        "NIST CSF 2.0 · Respond (RS.MI-01)",
+        "ATT&CK T1110.004",
+        "CIS 5.2"
+      ],
+      "normas": [],
+      "irreversivel": false,
+      "verificar": false,
+      "versao": "1.0.0",
+      "atualizado_em": "2026-11-24",
+      "fonte": "Rascunho Catálogo de Playbooks e Prevenção (16/11/2026), seção 2.1"
+    },
+    {
+      "catalogo_id": "SEN-C04",
+      "tipo": "acao",
+      "playbooks": [
+        "PB-SEN"
+      ],
+      "horizonte": "contingencia",
+      "familias": [
+        "F1",
+        "F3"
+      ],
+      "condicao": "Se não consegue mais entrar na conta.",
+      "texto": "Use a recuperação de conta do próprio serviço (opção \"esqueci a senha\" ou \"conta invadida\" no site oficial) e avise seus contatos, por outro canal, para ignorar pedidos feitos em seu nome.",
+      "porque": "O invasor trocou a senha; contatos podem receber golpes.",
+      "quem_executa": "Dono da conta",
+      "prazo": "Agora",
+      "como_verificar": "Pedido de recuperação aberto; contatos avisados",
+      "referencias_tecnicas": [
+        "NIST CSF 2.0 · Respond (RS.CO-02)"
+      ],
+      "normas": [],
+      "irreversivel": false,
+      "verificar": false,
+      "versao": "1.0.0",
+      "atualizado_em": "2026-11-24",
+      "fonte": "Rascunho Catálogo de Playbooks e Prevenção (16/11/2026), seção 2.1"
+    },
+    {
+      "catalogo_id": "SEN-C05",
+      "tipo": "acao",
+      "playbooks": [
+        "PB-SEN"
+      ],
+      "horizonte": "contingencia",
+      "familias": [
+        "F1",
+        "F3"
+      ],
+      "texto": "No e-mail, revise e apague regras de encaminhamento, filtros e respostas automáticas que você não criou. Antes de apagar, tire um print.",
+      "porque": "Invasores criam regra para continuar lendo o e-mail depois da troca de senha.",
+      "quem_executa": "Dono da conta ou TI",
+      "prazo": "Na primeira hora",
+      "como_verificar": "Nenhuma regra desconhecida; prints guardados",
+      "referencias_tecnicas": [
+        "NIST CSF 2.0 · Respond (RS.MI-02)",
+        "ATT&CK T1114.003"
+      ],
+      "normas": [],
+      "irreversivel": false,
+      "verificar": false,
+      "versao": "1.0.0",
+      "atualizado_em": "2026-11-24",
+      "fonte": "Rascunho Catálogo de Playbooks e Prevenção (16/11/2026), seção 2.1"
+    },
+    {
+      "catalogo_id": "SEN-I01",
+      "tipo": "acao",
+      "playbooks": [
+        "PB-SEN"
+      ],
+      "horizonte": "intervencao",
+      "familias": [
+        "F1",
+        "F3"
+      ],
+      "texto": "Ative a verificação em duas etapas na conta afetada.",
+      "porque": "Impede novo acesso só com a senha.",
+      "quem_executa": "Dono da conta",
+      "prazo": "Até 24 h",
+      "como_verificar": "Configuração mostra a verificação ativa",
+      "referencias_tecnicas": [
+        "CIS 6.3"
+      ],
+      "normas": [],
+      "irreversivel": false,
+      "verificar": false,
+      "versao": "1.0.0",
+      "atualizado_em": "2026-11-24",
+      "fonte": "Rascunho Catálogo de Playbooks e Prevenção (16/11/2026), seção 2.2"
+    },
+    {
+      "catalogo_id": "SEN-I02",
+      "tipo": "acao",
+      "playbooks": [
+        "PB-SEN"
+      ],
+      "horizonte": "intervencao",
+      "familias": [
+        "F1",
+        "F3"
+      ],
+      "texto": "Verifique o histórico de acessos e de atividades recentes (e-mails enviados, mensagens, alterações de cadastro, pagamentos).",
+      "porque": "Mostra se houve acesso de fato e o que foi feito.",
+      "quem_executa": "Dono da conta ou TI",
+      "prazo": "Até 24 h",
+      "como_verificar": "Histórico revisado; itens estranhos anotados com data",
+      "referencias_tecnicas": [
+        "NIST CSF 2.0 · Respond (RS.AN-03)"
+      ],
+      "normas": [],
+      "irreversivel": false,
+      "verificar": false,
+      "versao": "1.0.0",
+      "atualizado_em": "2026-11-24",
+      "fonte": "Rascunho Catálogo de Playbooks e Prevenção (16/11/2026), seção 2.2"
+    },
+    {
+      "catalogo_id": "SEN-I03",
+      "tipo": "acao",
+      "playbooks": [
+        "PB-SEN"
+      ],
+      "horizonte": "intervencao",
+      "familias": [
+        "F1",
+        "F3"
+      ],
+      "texto": "Avalie se a conta dava acesso a dados pessoais de clientes ou funcionários. Se sim e houve acesso de terceiro, siga também o plano para vazamento de dados.",
+      "porque": "LGPD art. 46; Res. CD/ANPD 15/2024 quando houver dados de autenticação.",
+      "quem_executa": "Responsável pela empresa",
+      "prazo": "Até 24 h",
+      "como_verificar": "Avaliação registrada",
+      "referencias_tecnicas": [],
+      "normas": [
+        "LGPD-ART46",
+        "ANPD-RES15-2024"
+      ],
+      "aciona_playbooks": [
+        "PB-VAZ"
+      ],
+      "irreversivel": false,
+      "verificar": false,
+      "versao": "1.0.0",
+      "atualizado_em": "2026-11-24",
+      "fonte": "Rascunho Catálogo de Playbooks e Prevenção (16/11/2026), seção 2.2"
+    },
+    {
+      "catalogo_id": "SEN-I04",
+      "tipo": "acao",
+      "playbooks": [
+        "PB-SEN"
+      ],
+      "horizonte": "intervencao",
+      "familias": [
+        "F1",
+        "F3"
+      ],
+      "texto": "Avise os contatos que podem receber golpes em seu nome (clientes, fornecedores, equipe).",
+      "porque": "A conta invadida é usada para aplicar golpes em quem confia nela.",
+      "quem_executa": "Responsável pela empresa",
+      "prazo": "Até 24 h",
+      "como_verificar": "Aviso enviado por canal diferente do invadido",
+      "referencias_tecnicas": [
+        "NIST CSF 2.0 · Respond (RS.CO-02)"
+      ],
+      "normas": [],
+      "irreversivel": false,
+      "verificar": false,
+      "versao": "1.0.0",
+      "atualizado_em": "2026-11-24",
+      "fonte": "Rascunho Catálogo de Playbooks e Prevenção (16/11/2026), seção 2.2"
+    },
+    {
+      "catalogo_id": "SEN-I05",
+      "tipo": "acao",
+      "playbooks": [
+        "PB-SEN"
+      ],
+      "horizonte": "depois",
+      "familias": [
+        "F1",
+        "F3"
+      ],
+      "texto": "Se houve acesso indevido confirmado, registre boletim de ocorrência com os prints e o histórico de acessos.",
+      "porque": "CP art. 154-A (invasão de dispositivo informático) e art. 171, § 2º-A, se houve fraude.",
+      "quem_executa": "Responsável pela empresa",
+      "prazo": "Até 72 h",
+      "como_verificar": "Número do boletim anotado",
+      "referencias_tecnicas": [
+        "NIST CSF 2.0 · Respond (RS.CO-02)"
+      ],
+      "normas": [
+        "CP-ART154A",
+        "CP-ART171-P2A"
+      ],
+      "irreversivel": false,
+      "verificar": true,
+      "versao": "1.0.0",
+      "atualizado_em": "2026-11-24",
+      "fonte": "Rascunho Catálogo de Playbooks e Prevenção (16/11/2026), seção 2.3"
+    },
+    {
+      "catalogo_id": "SEN-I06",
+      "tipo": "acao",
+      "playbooks": [
+        "PB-SEN"
+      ],
+      "horizonte": "depois",
+      "familias": [
+        "F1",
+        "F3"
+      ],
+      "texto": "Registre o caso (o que aconteceu, quando, o que foi feito).",
+      "porque": "Histórico e registro de incidente.",
+      "quem_executa": "Responsável pela empresa",
+      "prazo": "Até 72 h",
+      "como_verificar": "Registro salvo",
+      "referencias_tecnicas": [
+        "NIST CSF 2.0 · Respond (RS.AN-06)"
+      ],
+      "normas": [],
+      "irreversivel": false,
+      "verificar": false,
+      "versao": "1.0.0",
+      "atualizado_em": "2026-11-24",
+      "fonte": "Rascunho Catálogo de Playbooks e Prevenção (16/11/2026), seção 2.3"
+    },
+    {
+      "catalogo_id": "SEN-N01",
+      "tipo": "nao_faca",
+      "playbooks": [
+        "PB-SEN"
+      ],
+      "horizonte": null,
+      "familias": [
+        "F1",
+        "F3"
+      ],
+      "texto": "Reaproveitar a senha antiga, ou uma variação dela, em qualquer serviço.",
+      "motivo": "Uma senha parecida com a antiga é fácil de adivinhar para quem já conhece a antiga.",
+      "normas": [],
+      "verificar": false,
+      "versao": "1.0.0",
+      "atualizado_em": "2026-11-24",
+      "fonte": "Rascunho Catálogo de Playbooks e Prevenção (16/11/2026), seção 2.4"
+    },
+    {
+      "catalogo_id": "SEN-N02",
+      "tipo": "nao_faca",
+      "playbooks": [
+        "PB-SEN"
+      ],
+      "horizonte": null,
+      "familias": [
+        "F1",
+        "F3"
+      ],
+      "texto": "Trocar a senha usando o link da mensagem suspeita.",
+      "motivo": "O link leva de volta à página falsa.",
+      "normas": [],
+      "verificar": false,
+      "versao": "1.0.0",
+      "atualizado_em": "2026-11-24",
+      "fonte": "Rascunho Catálogo de Playbooks e Prevenção (16/11/2026), seção 2.4"
+    },
+    {
+      "catalogo_id": "SEN-N03",
+      "tipo": "nao_faca",
+      "playbooks": [
+        "PB-SEN"
+      ],
+      "horizonte": null,
+      "familias": [
+        "F1",
+        "F3"
+      ],
+      "texto": "Informar o código de verificação a quem ligar ou escrever \"para confirmar a conta\".",
+      "motivo": "O código é o que falta ao golpista para entrar.",
+      "normas": [],
+      "verificar": false,
+      "versao": "1.0.0",
+      "atualizado_em": "2026-11-24",
+      "fonte": "Rascunho Catálogo de Playbooks e Prevenção (16/11/2026), seção 2.4"
+    },
+    {
+      "catalogo_id": "SEN-N04",
+      "tipo": "nao_faca",
+      "playbooks": [
+        "PB-SEN"
+      ],
+      "horizonte": null,
+      "familias": [
+        "F1",
+        "F3"
+      ],
+      "texto": "Apagar o e-mail ou a mensagem do golpe e as regras suspeitas antes de guardar prints.",
+      "motivo": "Destrói evidência.",
+      "normas": [],
+      "verificar": false,
+      "versao": "1.0.0",
+      "atualizado_em": "2026-11-24",
+      "fonte": "Rascunho Catálogo de Playbooks e Prevenção (16/11/2026), seção 2.4"
+    },
+    {
+      "catalogo_id": "SEN-N05",
+      "tipo": "nao_faca",
+      "playbooks": [
+        "PB-SEN"
+      ],
+      "horizonte": null,
+      "familias": [
+        "F1",
+        "F3"
+      ],
+      "texto": "Pagar para \"recuperar a conta\" a terceiros que oferecem o serviço em redes sociais.",
+      "motivo": "Golpe de recuperação.",
+      "normas": [],
+      "verificar": false,
+      "versao": "1.0.0",
+      "atualizado_em": "2026-11-24",
+      "fonte": "Rascunho Catálogo de Playbooks e Prevenção (16/11/2026), seção 2.4"
+    },
+    {
+      "catalogo_id": "SEN-V01",
+      "tipo": "variante",
+      "playbooks": [
+        "PB-SEN"
+      ],
+      "horizonte": "contingencia",
+      "familias": [
+        "F1",
+        "F3"
+      ],
+      "texto": "Feche a página sem digitar nada. Se baixou algum arquivo, não abra. Passe o antivírus e avise o responsável.",
+      "porque": "Sem senha digitada nem arquivo executado, o risco é baixo, mas precisa ser confirmado.",
+      "quem_executa": "Quem clicou",
+      "prazo": "Hoje",
+      "como_verificar": "Antivírus sem alertas; responsável avisado",
+      "referencias_tecnicas": [
+        "NIST CSF 2.0 · Detect (DE.AE-02)"
+      ],
+      "normas": [],
+      "irreversivel": false,
+      "verificar": false,
+      "versao": "1.0.0",
+      "atualizado_em": "2026-11-24",
+      "fonte": "Rascunho Catálogo de Playbooks e Prevenção (16/11/2026), seção 2.3"
+    },
+    {
+      "catalogo_id": "RAN-C01",
+      "tipo": "acao",
+      "playbooks": [
+        "PB-RAN"
+      ],
+      "horizonte": "contingencia",
+      "familias": [
+        "F2"
+      ],
+      "texto": "Desconecte da rede os equipamentos afetados (tire o cabo e desligue o Wi-Fi), sem desligar nem formatar.",
+      "porque": "Impede que a cifragem alcance outras máquinas e o backup conectado.",
+      "quem_executa": "Responsável de TI ou quem estiver no local",
+      "prazo": "Agora",
+      "como_verificar": "O equipamento não responde a partir de outra máquina; nenhum arquivo novo com a extensão cifrada aparece",
+      "referencias_tecnicas": [
+        "NIST CSF 2.0 · Respond (RS.MI-01)"
+      ],
+      "normas": [],
+      "irreversivel": false,
+      "verificar": false,
+      "versao": "1.0.0",
+      "atualizado_em": "2026-11-24",
+      "fonte": "Rascunho Catálogo de Playbooks e Prevenção (16/11/2026), seção 3.1"
+    },
+    {
+      "catalogo_id": "RAN-C02",
+      "tipo": "acao",
+      "playbooks": [
+        "PB-RAN"
+      ],
+      "horizonte": "contingencia",
+      "familias": [
+        "F2"
+      ],
+      "texto": "Desconecte o backup (HD externo, pasta de rede) dos equipamentos e não o conecte a nenhuma máquina suspeita.",
+      "porque": "O backup é o caminho de recuperação; conectado, é cifrado junto.",
+      "quem_executa": "Responsável de TI",
+      "prazo": "Agora",
+      "como_verificar": "Backup fisicamente desconectado",
+      "referencias_tecnicas": [
+        "NIST CSF 2.0 · Respond (RS.MI-01)",
+        "CIS 11.4"
+      ],
+      "normas": [],
+      "irreversivel": false,
+      "verificar": false,
+      "versao": "1.0.0",
+      "atualizado_em": "2026-11-24",
+      "fonte": "Rascunho Catálogo de Playbooks e Prevenção (16/11/2026), seção 3.1"
+    },
+    {
+      "catalogo_id": "RAN-C03",
+      "tipo": "acao",
+      "playbooks": [
+        "PB-RAN"
+      ],
+      "horizonte": "contingencia",
+      "familias": [
+        "F2"
+      ],
+      "texto": "Preserve as evidências: fotografe a tela e a nota de resgate, e copie dois ou três arquivos cifrados para um pendrive vazio.",
+      "porque": "Servem para identificar a variante e para o boletim de ocorrência.",
+      "quem_executa": "Responsável de TI",
+      "prazo": "Na primeira hora",
+      "como_verificar": "Fotos e amostras guardadas fora do equipamento",
+      "referencias_tecnicas": [
+        "NIST CSF 2.0 · Respond (RS.AN-07)"
+      ],
+      "normas": [],
+      "irreversivel": false,
+      "verificar": false,
+      "versao": "1.0.0",
+      "atualizado_em": "2026-11-24",
+      "fonte": "Rascunho Catálogo de Playbooks e Prevenção (16/11/2026), seção 3.1"
+    },
+    {
+      "catalogo_id": "RAN-C04",
+      "tipo": "acao",
+      "playbooks": [
+        "PB-RAN"
+      ],
+      "horizonte": "contingencia",
+      "familias": [
+        "F2"
+      ],
+      "texto": "Avise o responsável pela empresa e o suporte de TI; pare o uso dos sistemas afetados.",
+      "porque": "Decisões de parada e de comunicação precisam do responsável.",
+      "quem_executa": "Quem percebeu",
+      "prazo": "Agora",
+      "como_verificar": "Responsável e suporte avisados",
+      "referencias_tecnicas": [
+        "NIST CSF 2.0 · Respond (RS.CO-02)"
+      ],
+      "normas": [],
+      "irreversivel": false,
+      "verificar": false,
+      "versao": "1.0.0",
+      "atualizado_em": "2026-11-24",
+      "fonte": "Rascunho Catálogo de Playbooks e Prevenção (16/11/2026), seção 3.1"
+    },
+    {
+      "catalogo_id": "RAN-I01",
+      "tipo": "acao",
+      "playbooks": [
+        "PB-RAN"
+      ],
+      "horizonte": "intervencao",
+      "familias": [
+        "F2"
+      ],
+      "texto": "Verifique, um a um, os outros equipamentos e as contas (e-mail, sistemas) em busca dos mesmos sinais; por um equipamento limpo, troque as senhas usadas nas máquinas afetadas.",
+      "porque": "O ransomware costuma vir depois de credenciais roubadas.",
+      "quem_executa": "Responsável de TI",
+      "prazo": "Até 24 h",
+      "como_verificar": "Lista de equipamentos verificados; senhas trocadas",
+      "referencias_tecnicas": [
+        "NIST CSF 2.0 · Respond (RS.AN-03)"
+      ],
+      "normas": [],
+      "irreversivel": false,
+      "verificar": false,
+      "versao": "1.0.0",
+      "atualizado_em": "2026-11-24",
+      "fonte": "Rascunho Catálogo de Playbooks e Prevenção (16/11/2026), seção 3.2"
+    },
+    {
+      "catalogo_id": "RAN-I02",
+      "tipo": "acao",
+      "playbooks": [
+        "PB-RAN"
+      ],
+      "horizonte": "intervencao",
+      "familias": [
+        "F2"
+      ],
+      "texto": "Identifique a variante no No More Ransom (ferramenta Crypto Sheriff), enviando a nota de resgate e uma amostra, a partir de um equipamento limpo.",
+      "porque": "Para algumas variantes existe decriptador gratuito.",
+      "quem_executa": "Responsável de TI",
+      "prazo": "Até 24 h",
+      "como_verificar": "Resultado da consulta salvo",
+      "referencias_tecnicas": [
+        "NIST CSF 2.0 · Respond (RS.AN-03)"
+      ],
+      "normas": [],
+      "irreversivel": false,
+      "verificar": false,
+      "versao": "1.0.0",
+      "atualizado_em": "2026-11-24",
+      "fonte": "Rascunho Catálogo de Playbooks e Prevenção (16/11/2026), seção 3.2"
+    },
+    {
+      "catalogo_id": "RAN-I03",
+      "tipo": "acao",
+      "playbooks": [
+        "PB-RAN"
+      ],
+      "horizonte": "intervencao",
+      "familias": [
+        "F2"
+      ],
+      "texto": "Registre boletim de ocorrência com as fotos e a nota de resgate.",
+      "porque": "CP art. 154-A e art. 158 (extorsão).",
+      "quem_executa": "Responsável pela empresa",
+      "prazo": "Até 24 h",
+      "como_verificar": "Número do boletim anotado",
+      "referencias_tecnicas": [
+        "NIST CSF 2.0 · Respond (RS.CO-02)"
+      ],
+      "normas": [
+        "CP-ART158",
+        "CP-ART154A"
+      ],
+      "irreversivel": false,
+      "verificar": true,
+      "versao": "1.0.0",
+      "atualizado_em": "2026-11-24",
+      "fonte": "Rascunho Catálogo de Playbooks e Prevenção (16/11/2026), seção 3.2"
+    },
+    {
+      "catalogo_id": "RAN-I04",
+      "tipo": "acao",
+      "playbooks": [
+        "PB-RAN"
+      ],
+      "horizonte": "intervencao",
+      "familias": [
+        "F2"
+      ],
+      "texto": "Avalie se dados pessoais foram afetados e se há risco ou dano relevante (art. 5º da Res. CD/ANPD 15/2024 [verificar]). Se sim, comunique a ANPD e os titulares em 3 dias úteis (prazo em dobro para agente de pequeno porte [verificar]), com apoio do encarregado ou de assessoria jurídica.",
+      "porque": "LGPD art. 48; Res. CD/ANPD 15/2024 arts. 5º, 6º e 9º.",
+      "quem_executa": "Responsável pela empresa",
+      "prazo": "3 dias úteis do conhecimento",
+      "como_verificar": "Avaliação registrada; comunicação enviada ou motivo da dispensa anotado",
+      "referencias_tecnicas": [],
+      "normas": [
+        "LGPD-ART48",
+        "ANPD-RES15-2024",
+        "ANPD-RES15-2024-ART5",
+        "ANPD-RES15-2024-ART6",
+        "ANPD-RES15-2024-ART9",
+        "ANPD-RES2-2022"
+      ],
+      "irreversivel": false,
+      "verificar": true,
+      "versao": "1.0.0",
+      "atualizado_em": "2026-11-24",
+      "fonte": "Rascunho Catálogo de Playbooks e Prevenção (16/11/2026), seção 3.2"
+    },
+    {
+      "catalogo_id": "RAN-I05",
+      "tipo": "acao",
+      "playbooks": [
+        "PB-RAN"
+      ],
+      "horizonte": "depois",
+      "familias": [
+        "F2"
+      ],
+      "texto": "Restaure a partir de um backup limpo, em equipamento reinstalado e atualizado, depois de preservar as evidências. Confira se o backup é anterior à infecção.",
+      "porque": "Restaurar sobre máquina infectada cifra tudo de novo.",
+      "quem_executa": "Responsável de TI, com suporte especializado",
+      "prazo": "Até 72 h",
+      "como_verificar": "Arquivos restaurados abrem; antivírus sem alertas",
+      "referencias_tecnicas": [
+        "NIST CSF 2.0 · Recover (RC.RP-01, RC.RP-03)",
+        "CIS 11.5"
+      ],
+      "normas": [],
+      "irreversivel": true,
+      "irreversivel_nota": "reinstalar apaga o disco: exige confirmação e evidências já preservadas",
+      "verificar": false,
+      "versao": "1.0.0",
+      "atualizado_em": "2026-11-24",
+      "fonte": "Rascunho Catálogo de Playbooks e Prevenção (16/11/2026), seção 3.3"
+    },
+    {
+      "catalogo_id": "RAN-I06",
+      "tipo": "acao",
+      "playbooks": [
+        "PB-RAN"
+      ],
+      "horizonte": "depois",
+      "familias": [
+        "F2"
+      ],
+      "texto": "Registre o incidente, mesmo que não haja comunicação à ANPD, e guarde o registro por 5 anos [verificar].",
+      "porque": "Res. CD/ANPD 15/2024, art. 10.",
+      "quem_executa": "Responsável pela empresa",
+      "prazo": "Até 72 h",
+      "como_verificar": "Registro salvo",
+      "referencias_tecnicas": [],
+      "normas": [
+        "ANPD-RES15-2024-ART10",
+        "ANPD-RES15-2024"
+      ],
+      "irreversivel": false,
+      "verificar": true,
+      "versao": "1.0.0",
+      "atualizado_em": "2026-11-24",
+      "fonte": "Rascunho Catálogo de Playbooks e Prevenção (16/11/2026), seção 3.3"
+    },
+    {
+      "catalogo_id": "RAN-I07",
+      "tipo": "acao",
+      "playbooks": [
+        "PB-RAN"
+      ],
+      "horizonte": "depois",
+      "familias": [
+        "F2"
+      ],
+      "texto": "Comunique clientes e fornecedores afetados pela parada, por canal definido, com informação verdadeira e sem detalhes técnicos que ajudem o atacante.",
+      "porque": "Reduz dano ao negócio e golpes oportunistas.",
+      "quem_executa": "Responsável pela empresa",
+      "prazo": "Até 72 h",
+      "como_verificar": "Comunicado enviado",
+      "referencias_tecnicas": [
+        "NIST CSF 2.0 · Recover (RC.CO-03)"
+      ],
+      "normas": [],
+      "irreversivel": false,
+      "verificar": false,
+      "versao": "1.0.0",
+      "atualizado_em": "2026-11-24",
+      "fonte": "Rascunho Catálogo de Playbooks e Prevenção (16/11/2026), seção 3.3"
+    },
+    {
+      "catalogo_id": "RAN-N01",
+      "tipo": "nao_faca",
+      "playbooks": [
+        "PB-RAN"
+      ],
+      "horizonte": null,
+      "familias": [
+        "F2"
+      ],
+      "texto": "Pagar o resgate sem orientação especializada.",
+      "motivo": "Pagar não garante a devolução dos dados.",
+      "normas": [],
+      "verificar": false,
+      "versao": "1.0.0",
+      "atualizado_em": "2026-11-24",
+      "fonte": "Rascunho Catálogo de Playbooks e Prevenção (16/11/2026), seção 3.4"
+    },
+    {
+      "catalogo_id": "RAN-N02",
+      "tipo": "nao_faca",
+      "playbooks": [
+        "PB-RAN"
+      ],
+      "horizonte": null,
+      "familias": [
+        "F2"
+      ],
+      "texto": "Formatar ou reinstalar antes de preservar as evidências.",
+      "motivo": "Apaga as provas e pode destruir arquivos que ainda dariam para recuperar.",
+      "normas": [],
+      "verificar": false,
+      "versao": "1.0.0",
+      "atualizado_em": "2026-11-24",
+      "fonte": "Rascunho Catálogo de Playbooks e Prevenção (16/11/2026), seção 3.4"
+    },
+    {
+      "catalogo_id": "RAN-N03",
+      "tipo": "nao_faca",
+      "playbooks": [
+        "PB-RAN"
+      ],
+      "horizonte": null,
+      "familias": [
+        "F2"
+      ],
+      "texto": "Conectar o backup a uma máquina suspeita \"para ver se está inteiro\".",
+      "motivo": "Cifra o backup.",
+      "normas": [],
+      "verificar": false,
+      "versao": "1.0.0",
+      "atualizado_em": "2026-11-24",
+      "fonte": "Rascunho Catálogo de Playbooks e Prevenção (16/11/2026), seção 3.4"
+    },
+    {
+      "catalogo_id": "RAN-N04",
+      "tipo": "nao_faca",
+      "playbooks": [
+        "PB-RAN"
+      ],
+      "horizonte": null,
+      "familias": [
+        "F2"
+      ],
+      "texto": "Negociar com o atacante por conta própria ou usar \"decriptador\" recebido dele ou achado em site desconhecido.",
+      "motivo": "Risco de novo malware e de perda definitiva.",
+      "normas": [],
+      "verificar": false,
+      "versao": "1.0.0",
+      "atualizado_em": "2026-11-24",
+      "fonte": "Rascunho Catálogo de Playbooks e Prevenção (16/11/2026), seção 3.4"
+    },
+    {
+      "catalogo_id": "RAN-N05",
+      "tipo": "nao_faca",
+      "playbooks": [
+        "PB-RAN"
+      ],
+      "horizonte": null,
+      "familias": [
+        "F2"
+      ],
+      "texto": "Desligar o equipamento pela tomada como primeira medida.",
+      "motivo": "Pode destruir evidência em memória; a medida certa é tirar da rede (RAN-C01).",
+      "normas": [],
+      "verificar": false,
+      "versao": "1.0.0",
+      "atualizado_em": "2026-11-24",
+      "fonte": "Rascunho Catálogo de Playbooks e Prevenção (16/11/2026), seção 3.4"
+    },
+    {
+      "catalogo_id": "RAN-N06",
+      "tipo": "nao_faca",
+      "playbooks": [
+        "PB-RAN"
+      ],
+      "horizonte": null,
+      "familias": [
+        "F2"
+      ],
+      "texto": "Apagar a nota de resgate ou os arquivos cifrados.",
+      "motivo": "São necessários para identificar a variante e para tentar recuperação futura.",
+      "normas": [],
+      "verificar": false,
+      "versao": "1.0.0",
+      "atualizado_em": "2026-11-24",
+      "fonte": "Rascunho Catálogo de Playbooks e Prevenção (16/11/2026), seção 3.4"
+    },
+    {
+      "catalogo_id": "VAZ-C01",
+      "tipo": "acao",
+      "playbooks": [
+        "PB-VAZ"
+      ],
+      "horizonte": "contingencia",
+      "familias": [
+        "F4"
+      ],
+      "texto": "Feche a exposição: tire o link do modo público, restrinja a pasta ou a planilha e peça ao destinatário errado que apague a mensagem. Antes, tire prints de como estava.",
+      "porque": "Cada minuto de exposição aumenta o número de acessos.",
+      "quem_executa": "Dono do arquivo ou TI",
+      "prazo": "Agora",
+      "como_verificar": "O link aberto em janela anônima não dá mais acesso",
+      "referencias_tecnicas": [
+        "NIST CSF 2.0 · Respond (RS.MI-01)"
+      ],
+      "normas": [],
+      "irreversivel": false,
+      "verificar": false,
+      "versao": "1.0.0",
+      "atualizado_em": "2026-11-24",
+      "fonte": "Rascunho Catálogo de Playbooks e Prevenção (16/11/2026), seção 4.1"
+    },
+    {
+      "catalogo_id": "VAZ-C02",
+      "tipo": "acao",
+      "playbooks": [
+        "PB-VAZ"
+      ],
+      "horizonte": "contingencia",
+      "familias": [
+        "F4"
+      ],
+      "texto": "Revogue os acessos de quem não deveria ter (ex-funcionário, terceiro, conta invadida) e troque as senhas das contas envolvidas.",
+      "porque": "Fecha o caminho do vazamento.",
+      "quem_executa": "Responsável de TI",
+      "prazo": "Na primeira hora",
+      "como_verificar": "Lista de acessos revisada",
+      "referencias_tecnicas": [
+        "NIST CSF 2.0 · Respond (RS.MI-01)",
+        "CIS 6.2"
+      ],
+      "normas": [],
+      "irreversivel": false,
+      "verificar": false,
+      "versao": "1.0.0",
+      "atualizado_em": "2026-11-24",
+      "fonte": "Rascunho Catálogo de Playbooks e Prevenção (16/11/2026), seção 4.1"
+    },
+    {
+      "catalogo_id": "VAZ-C03",
+      "tipo": "acao",
+      "playbooks": [
+        "PB-VAZ"
+      ],
+      "horizonte": "contingencia",
+      "familias": [
+        "F4"
+      ],
+      "texto": "Preserve os registros que mostram o que vazou: histórico de acesso e de compartilhamento, e-mails, prints do local onde os dados apareceram.",
+      "porque": "São a base para dimensionar o incidente e comunicar.",
+      "quem_executa": "Responsável de TI",
+      "prazo": "Na primeira hora",
+      "como_verificar": "Registros exportados e guardados",
+      "referencias_tecnicas": [
+        "NIST CSF 2.0 · Respond (RS.AN-07)"
+      ],
+      "normas": [],
+      "irreversivel": false,
+      "verificar": false,
+      "versao": "1.0.0",
+      "atualizado_em": "2026-11-24",
+      "fonte": "Rascunho Catálogo de Playbooks e Prevenção (16/11/2026), seção 4.1"
+    },
+    {
+      "catalogo_id": "VAZ-I01",
+      "tipo": "acao",
+      "playbooks": [
+        "PB-VAZ"
+      ],
+      "horizonte": "intervencao",
+      "familias": [
+        "F4"
+      ],
+      "texto": "Dimensione: quais dados, de quantas pessoas, por quanto tempo ficaram expostos e quem pode ter acessado.",
+      "porque": "Sem isso não dá para avaliar o risco nem comunicar.",
+      "quem_executa": "Responsável pela empresa e TI",
+      "prazo": "Até 24 h",
+      "como_verificar": "Resumo escrito do que foi exposto",
+      "referencias_tecnicas": [
+        "NIST CSF 2.0 · Respond (RS.AN-03)"
+      ],
+      "normas": [],
+      "irreversivel": false,
+      "verificar": false,
+      "versao": "1.0.0",
+      "atualizado_em": "2026-11-24",
+      "fonte": "Rascunho Catálogo de Playbooks e Prevenção (16/11/2026), seção 4.2"
+    },
+    {
+      "catalogo_id": "VAZ-I02",
+      "tipo": "acao",
+      "playbooks": [
+        "PB-VAZ"
+      ],
+      "horizonte": "intervencao",
+      "familias": [
+        "F4"
+      ],
+      "texto": "Avalie o risco ou dano relevante pelo art. 5º da Res. CD/ANPD 15/2024 [verificar]: afeta significativamente os titulares e envolve dados sensíveis, de crianças, adolescentes ou idosos, financeiros, de autenticação, protegidos por sigilo ou em larga escala. Faça isso com o encarregado ou com assessoria jurídica.",
+      "porque": "Decide se há obrigação de comunicar. A ferramenta não emite parecer jurídico.",
+      "quem_executa": "Responsável pela empresa",
+      "prazo": "Até 24 h",
+      "como_verificar": "Avaliação registrada, com o critério usado",
+      "referencias_tecnicas": [],
+      "normas": [
+        "ANPD-RES15-2024-ART5",
+        "ANPD-RES15-2024"
+      ],
+      "irreversivel": false,
+      "verificar": true,
+      "versao": "1.0.0",
+      "atualizado_em": "2026-11-24",
+      "fonte": "Rascunho Catálogo de Playbooks e Prevenção (16/11/2026), seção 4.2"
+    },
+    {
+      "catalogo_id": "VAZ-I03",
+      "tipo": "acao",
+      "playbooks": [
+        "PB-VAZ"
+      ],
+      "horizonte": "depois",
+      "familias": [
+        "F4"
+      ],
+      "texto": "Se houver risco ou dano relevante, comunique a ANPD em 3 dias úteis do conhecimento (em dobro para agente de pequeno porte [verificar]); a comunicação pode ser complementada em até 20 dias úteis [verificar].",
+      "porque": "LGPD art. 48; Res. CD/ANPD 15/2024 art. 6º.",
+      "quem_executa": "Responsável pela empresa ou encarregado",
+      "prazo": "3 dias úteis",
+      "como_verificar": "Protocolo da comunicação",
+      "referencias_tecnicas": [],
+      "normas": [
+        "LGPD-ART48",
+        "ANPD-RES15-2024-ART6",
+        "ANPD-RES15-2024",
+        "ANPD-RES2-2022"
+      ],
+      "irreversivel": false,
+      "verificar": true,
+      "versao": "1.0.0",
+      "atualizado_em": "2026-11-24",
+      "fonte": "Rascunho Catálogo de Playbooks e Prevenção (16/11/2026), seção 4.3"
+    },
+    {
+      "catalogo_id": "VAZ-I04",
+      "tipo": "acao",
+      "playbooks": [
+        "PB-VAZ"
+      ],
+      "horizonte": "depois",
+      "familias": [
+        "F4"
+      ],
+      "texto": "Comunique os titulares afetados em 3 dias úteis, em linguagem simples e de forma individual quando possível, dizendo o que vazou e o que eles devem fazer.",
+      "porque": "Res. CD/ANPD 15/2024 art. 9º.",
+      "quem_executa": "Responsável pela empresa",
+      "prazo": "3 dias úteis",
+      "como_verificar": "Comunicado enviado; lista de destinatários guardada",
+      "referencias_tecnicas": [],
+      "normas": [
+        "ANPD-RES15-2024-ART9",
+        "ANPD-RES15-2024"
+      ],
+      "irreversivel": false,
+      "verificar": true,
+      "versao": "1.0.0",
+      "atualizado_em": "2026-11-24",
+      "fonte": "Rascunho Catálogo de Playbooks e Prevenção (16/11/2026), seção 4.3"
+    },
+    {
+      "catalogo_id": "VAZ-I05",
+      "tipo": "acao",
+      "playbooks": [
+        "PB-VAZ"
+      ],
+      "horizonte": "depois",
+      "familias": [
+        "F4"
+      ],
+      "texto": "Registre o incidente, mesmo sem comunicação à ANPD, e guarde por 5 anos [verificar].",
+      "porque": "Res. CD/ANPD 15/2024 art. 10.",
+      "quem_executa": "Responsável pela empresa",
+      "prazo": "Até 72 h",
+      "como_verificar": "Registro salvo",
+      "referencias_tecnicas": [],
+      "normas": [
+        "ANPD-RES15-2024-ART10",
+        "ANPD-RES15-2024"
+      ],
+      "irreversivel": false,
+      "verificar": true,
+      "versao": "1.0.0",
+      "atualizado_em": "2026-11-24",
+      "fonte": "Rascunho Catálogo de Playbooks e Prevenção (16/11/2026), seção 4.3"
+    },
+    {
+      "catalogo_id": "VAZ-I06",
+      "tipo": "acao",
+      "playbooks": [
+        "PB-VAZ"
+      ],
+      "horizonte": "depois",
+      "familias": [
+        "F4"
+      ],
+      "texto": "Se houve acesso indevido por terceiro, registre boletim de ocorrência.",
+      "porque": "CP art. 154-A.",
+      "quem_executa": "Responsável pela empresa",
+      "prazo": "Até 72 h",
+      "como_verificar": "Número do boletim anotado",
+      "referencias_tecnicas": [
+        "NIST CSF 2.0 · Respond (RS.CO-02)"
+      ],
+      "normas": [
+        "CP-ART154A"
+      ],
+      "irreversivel": false,
+      "verificar": true,
+      "versao": "1.0.0",
+      "atualizado_em": "2026-11-24",
+      "fonte": "Rascunho Catálogo de Playbooks e Prevenção (16/11/2026), seção 4.3"
+    },
+    {
+      "catalogo_id": "VAZ-I07",
+      "tipo": "acao",
+      "playbooks": [
+        "PB-VAZ"
+      ],
+      "horizonte": "depois",
+      "familias": [
+        "F4"
+      ],
+      "texto": "Se os dados estão publicados em site, rede social ou grupo, peça a remoção à plataforma pelo canal de denúncia dela.",
+      "porque": "Reduz a circulação; o Marco Civil fundamenta o pedido.",
+      "quem_executa": "Responsável pela empresa",
+      "prazo": "Até 72 h",
+      "como_verificar": "Pedido registrado; protocolo guardado",
+      "referencias_tecnicas": [],
+      "normas": [
+        "MARCO-CIVIL"
+      ],
+      "irreversivel": false,
+      "verificar": false,
+      "versao": "1.0.0",
+      "atualizado_em": "2026-11-24",
+      "fonte": "Rascunho Catálogo de Playbooks e Prevenção (16/11/2026), seção 4.3"
+    },
+    {
+      "catalogo_id": "VAZ-N01",
+      "tipo": "nao_faca",
+      "playbooks": [
+        "PB-VAZ"
+      ],
+      "horizonte": null,
+      "familias": [
+        "F4"
+      ],
+      "texto": "Apagar registros que mostram o que vazou (históricos, e-mails, arquivos).",
+      "motivo": "Sem esses registros não dá para saber o que vazou nem avisar quem foi afetado.",
+      "normas": [],
+      "verificar": false,
+      "versao": "1.0.0",
+      "atualizado_em": "2026-11-24",
+      "fonte": "Rascunho Catálogo de Playbooks e Prevenção (16/11/2026), seção 4.4"
+    },
+    {
+      "catalogo_id": "VAZ-N02",
+      "tipo": "nao_faca",
+      "playbooks": [
+        "PB-VAZ"
+      ],
+      "horizonte": null,
+      "familias": [
+        "F4"
+      ],
+      "texto": "Esconder o incidente dos titulares quando há risco relevante, ou comunicar com informação falsa.",
+      "motivo": "Descumpre a Res. 15/2024 e agrava a responsabilidade.",
+      "normas": [],
+      "verificar": false,
+      "versao": "1.0.0",
+      "atualizado_em": "2026-11-24",
+      "fonte": "Rascunho Catálogo de Playbooks e Prevenção (16/11/2026), seção 4.4"
+    },
+    {
+      "catalogo_id": "VAZ-N03",
+      "tipo": "nao_faca",
+      "playbooks": [
+        "PB-VAZ"
+      ],
+      "horizonte": null,
+      "familias": [
+        "F4"
+      ],
+      "texto": "Pagar a quem diz ter os dados para \"não divulgar\".",
+      "motivo": "Não garante nada e é extorsão.",
+      "normas": [],
+      "verificar": false,
+      "versao": "1.0.0",
+      "atualizado_em": "2026-11-24",
+      "fonte": "Rascunho Catálogo de Playbooks e Prevenção (16/11/2026), seção 4.4"
+    },
+    {
+      "catalogo_id": "VAZ-N04",
+      "tipo": "nao_faca",
+      "playbooks": [
+        "PB-VAZ"
+      ],
+      "horizonte": null,
+      "familias": [
+        "F4"
+      ],
+      "texto": "Baixar ou repassar o arquivo vazado \"para conferir\" fora da empresa.",
+      "motivo": "Amplia a exposição.",
+      "normas": [],
+      "verificar": false,
+      "versao": "1.0.0",
+      "atualizado_em": "2026-11-24",
+      "fonte": "Rascunho Catálogo de Playbooks e Prevenção (16/11/2026), seção 4.4"
+    },
+    {
+      "catalogo_id": "VAZ-N05",
+      "tipo": "nao_faca",
+      "playbooks": [
+        "PB-VAZ"
+      ],
+      "horizonte": null,
+      "familias": [
+        "F4"
+      ],
+      "texto": "Decidir sozinho que \"não precisa comunicar\" sem registrar a avaliação.",
+      "motivo": "O registro é obrigatório mesmo sem comunicação (art. 10).",
+      "normas": [],
+      "verificar": false,
+      "versao": "1.0.0",
+      "atualizado_em": "2026-11-24",
+      "fonte": "Rascunho Catálogo de Playbooks e Prevenção (16/11/2026), seção 4.4"
+    },
+    {
+      "catalogo_id": "GER-01",
+      "tipo": "geral",
+      "playbooks": [],
+      "horizonte": "contingencia",
+      "familias": [],
+      "texto": "Não clique, não pague, não responda e não instale nada até confirmar a origem.",
+      "porque": "Medida segura para qualquer hipótese.",
+      "quem_executa": "Quem recebeu",
+      "prazo": "Agora",
+      "como_verificar": "Nenhuma interação feita",
+      "referencias_tecnicas": [
+        "NIST CSF 2.0 · Protect (PR.AT-01)"
+      ],
+      "normas": [],
+      "irreversivel": false,
+      "verificar": false,
+      "versao": "1.0.0",
+      "atualizado_em": "2026-11-24",
+      "fonte": "Rascunho Catálogo de Playbooks e Prevenção (16/11/2026), seção 6.1"
+    },
+    {
+      "catalogo_id": "GER-02",
+      "tipo": "geral",
+      "playbooks": [],
+      "horizonte": "contingencia",
+      "familias": [],
+      "texto": "Confirme a origem por um canal que você já conhecia: aplicativo oficial, telefone do verso do cartão, site digitado por você, telefone antigo do fornecedor.",
+      "porque": "Separa comunicação legítima de golpe sem depender da mensagem recebida.",
+      "quem_executa": "Quem recebeu",
+      "prazo": "Hoje",
+      "como_verificar": "Confirmação obtida pelo canal conhecido",
+      "referencias_tecnicas": [
+        "NIST CSF 2.0 · Detect (DE.AE-02)"
+      ],
+      "normas": [],
+      "irreversivel": false,
+      "verificar": false,
+      "versao": "1.0.0",
+      "atualizado_em": "2026-11-24",
+      "fonte": "Rascunho Catálogo de Playbooks e Prevenção (16/11/2026), seção 6.1"
+    },
+    {
+      "catalogo_id": "GER-03",
+      "tipo": "geral",
+      "playbooks": [],
+      "horizonte": "contingencia",
+      "familias": [],
+      "texto": "Guarde a mensagem, o e-mail original e os prints.",
+      "porque": "Evidência, se o caso se confirmar.",
+      "quem_executa": "Quem recebeu",
+      "prazo": "Hoje",
+      "como_verificar": "Arquivos salvos",
+      "referencias_tecnicas": [
+        "NIST CSF 2.0 · Respond (RS.AN-07)"
+      ],
+      "normas": [],
+      "irreversivel": false,
+      "verificar": false,
+      "versao": "1.0.0",
+      "atualizado_em": "2026-11-24",
+      "fonte": "Rascunho Catálogo de Playbooks e Prevenção (16/11/2026), seção 6.1"
+    },
+    {
+      "catalogo_id": "GER-04",
+      "tipo": "geral",
+      "playbooks": [],
+      "horizonte": "contingencia",
+      "familias": [],
+      "texto": "Responda à pergunta de esclarecimento do Cartão (o que falta saber para classificar).",
+      "porque": "O sistema se absteve por falta de informação.",
+      "quem_executa": "Usuário",
+      "prazo": "Agora",
+      "como_verificar": "Pergunta respondida",
+      "referencias_tecnicas": [],
+      "normas": [],
+      "irreversivel": false,
+      "verificar": false,
+      "versao": "1.0.0",
+      "atualizado_em": "2026-11-24",
+      "fonte": "Rascunho Catálogo de Playbooks e Prevenção (16/11/2026), seção 6.1"
+    },
+    {
+      "catalogo_id": "GER-05",
+      "tipo": "geral",
+      "playbooks": [],
+      "horizonte": null,
+      "familias": [],
+      "texto": "Nenhuma ação de contenção é necessária. Se quiser, marque o remetente como spam e siga com a rotina.",
+      "porque": "Caso sem ameaça (F0).",
+      "quem_executa": "Usuário",
+      "prazo": "Sem prazo",
+      "como_verificar": "—",
+      "referencias_tecnicas": [],
+      "normas": [],
+      "irreversivel": false,
+      "verificar": false,
+      "versao": "1.0.0",
+      "atualizado_em": "2026-11-24",
+      "fonte": "Rascunho Catálogo de Playbooks e Prevenção (16/11/2026), seção 6.1"
+    },
+    {
+      "catalogo_id": "GER-06",
+      "tipo": "geral",
+      "playbooks": [],
+      "horizonte": null,
+      "familias": [],
+      "texto": "Assunto fora do escopo de segurança (ex.: problema de consumo com loja real): procure o canal de atendimento da empresa e, se preciso, os órgãos de defesa do consumidor.",
+      "porque": "A ferramenta não cobre o caso.",
+      "quem_executa": "Usuário",
+      "prazo": "Sem prazo",
+      "como_verificar": "—",
+      "referencias_tecnicas": [],
+      "normas": [],
+      "irreversivel": false,
+      "verificar": false,
+      "versao": "1.0.0",
+      "atualizado_em": "2026-11-24",
+      "fonte": "Rascunho Catálogo de Playbooks e Prevenção (16/11/2026), seção 6.1"
+    },
+    {
+      "catalogo_id": "GER-07",
+      "tipo": "geral",
+      "playbooks": [],
+      "horizonte": "contingencia",
+      "familias": [
+        "F5",
+        "F6"
+      ],
+      "texto": "Acione o responsável técnico ou o provedor (hospedagem do site, registro do domínio, internet) pelo canal oficial, descreva o que está vendo e peça para verificar; guarde prints e não altere nem apague nada por conta própria.",
+      "porque": "Quem pode corrigir site, DNS ou rede é o provedor ou o desenvolvedor; mexer sem saber destrói evidência.",
+      "quem_executa": "Responsável pela empresa",
+      "prazo": "Agora",
+      "como_verificar": "Chamado aberto, com protocolo",
+      "referencias_tecnicas": [
+        "NIST CSF 2.0 · Respond (RS.MA-01)"
+      ],
+      "normas": [],
+      "irreversivel": false,
+      "proposta": true,
+      "verificar": false,
+      "versao": "1.0.0",
+      "atualizado_em": "2026-11-24",
+      "fonte": "Rascunho Catálogo de Playbooks e Prevenção (16/11/2026), seção 6.2"
+    },
+    {
+      "catalogo_id": "GER-08",
+      "tipo": "geral",
+      "playbooks": [],
+      "horizonte": "contingencia",
+      "familias": [
+        "F8"
+      ],
+      "texto": "Não pague e não negocie. Guarde as mensagens (prints com data, número ou perfil) e não apague a conversa.",
+      "porque": "Pagar não encerra a chantagem; a conversa é evidência (CP art. 158).",
+      "quem_executa": "Quem recebeu",
+      "prazo": "Agora",
+      "como_verificar": "Evidências salvas; nenhum pagamento feito",
+      "referencias_tecnicas": [
+        "NIST CSF 2.0 · Respond (RS.AN-07)"
+      ],
+      "normas": [
+        "CP-ART158"
+      ],
+      "irreversivel": false,
+      "proposta": true,
+      "verificar": true,
+      "versao": "1.0.0",
+      "atualizado_em": "2026-11-24",
+      "fonte": "Rascunho Catálogo de Playbooks e Prevenção (16/11/2026), seção 6.2"
+    },
+    {
+      "catalogo_id": "GER-09",
+      "tipo": "geral",
+      "playbooks": [],
+      "horizonte": "intervencao",
+      "familias": [
+        "F8"
+      ],
+      "texto": "Denuncie o perfil ou o conteúdo no canal de denúncia da própria plataforma e registre boletim de ocorrência; avise clientes pelo canal oficial da empresa se o nome dela está sendo usado.",
+      "porque": "Pedido de remoção com base no Marco Civil e preservação de evidências.",
+      "quem_executa": "Responsável pela empresa",
+      "prazo": "Até 24 h",
+      "como_verificar": "Denúncia registrada; número do boletim anotado",
+      "referencias_tecnicas": [],
+      "normas": [
+        "MARCO-CIVIL",
+        "CP-ART147A",
+        "CP-ART218C",
+        "CP-ART307"
+      ],
+      "irreversivel": false,
+      "proposta": true,
+      "verificar": true,
+      "versao": "1.0.0",
+      "atualizado_em": "2026-11-24",
+      "fonte": "Rascunho Catálogo de Playbooks e Prevenção (16/11/2026), seção 6.2"
+    },
+    {
+      "catalogo_id": "GER-N01",
+      "tipo": "nao_faca",
+      "playbooks": [],
+      "horizonte": null,
+      "familias": [],
+      "texto": "Revidar, invadir ou expor o suposto autor.",
+      "motivo": "É crime e pode atingir um inocente cuja conta foi usada pelo golpista.",
+      "normas": [],
+      "verificar": false,
+      "versao": "1.0.0",
+      "atualizado_em": "2026-11-24",
+      "fonte": "Rascunho Catálogo de Playbooks e Prevenção (16/11/2026), seção 6.2 (não faça geral)"
+    },
+    {
+      "catalogo_id": "GER-N02",
+      "tipo": "nao_faca",
+      "playbooks": [],
+      "horizonte": null,
+      "familias": [],
+      "texto": "Destruir evidências (apagar mensagens, e-mails, arquivos ou registros).",
+      "motivo": "Sem evidência não há contestação, boletim de ocorrência nem comunicação consistente.",
+      "normas": [],
+      "verificar": false,
+      "versao": "1.0.0",
+      "atualizado_em": "2026-11-24",
+      "fonte": "Rascunho Catálogo de Playbooks e Prevenção (16/11/2026), seção 6.2 (não faça geral)"
+    },
+    {
+      "catalogo_id": "GER-N03",
+      "tipo": "nao_faca",
+      "playbooks": [],
+      "horizonte": null,
+      "familias": [],
+      "texto": "Executar ação que não pode ser desfeita (formatar, apagar, reinstalar) sem confirmar antes.",
+      "motivo": "Uma ação irreversível feita cedo demais pode destruir provas ou dados que ainda dariam para recuperar.",
+      "normas": [],
+      "verificar": false,
+      "versao": "1.0.0",
+      "atualizado_em": "2026-11-24",
+      "fonte": "Rascunho Catálogo de Playbooks e Prevenção (16/11/2026), seção 6.2 (não faça geral)"
+    },
+    {
+      "catalogo_id": "PV-01",
+      "tipo": "prevencao",
+      "playbooks": [],
+      "horizonte": "prevencao",
+      "familias": [
+        "F1",
+        "F2",
+        "F3",
+        "F4",
+        "F5",
+        "F6",
+        "F7",
+        "F8"
+      ],
+      "texto": "Nomear por escrito um responsável pela segurança digital e um substituto; informar a equipe.",
+      "prazo_dias": 7,
+      "como_verificar": "Nome e contato do responsável constam no roteiro de incidente e a equipe sabe dizer quem é.",
+      "esforco": "baixo",
+      "controle_cis": "17.1 Designate Personnel to Manage Incident Handling",
+      "lacunas": [
+        "L01"
+      ],
+      "normas": [],
+      "verificar": false,
+      "versao": "1.0.0",
+      "atualizado_em": "2026-11-24",
+      "fonte": "Rascunho Catálogo de Playbooks e Prevenção (16/11/2026), seção 5.2"
+    },
+    {
+      "catalogo_id": "PV-02",
+      "tipo": "prevencao",
+      "playbooks": [],
+      "horizonte": "prevencao",
+      "familias": [
+        "F2",
+        "F4"
+      ],
+      "texto": "Listar os tipos de dados pessoais tratados e registrar, em uma página, as obrigações de comunicação de incidente (ANPD e titulares) e quem as cumpre.",
+      "prazo_dias": 30,
+      "como_verificar": "Documento de uma página existe e foi lido pelo responsável.",
+      "esforco": "médio",
+      "controle_cis": "3.1 Establish and Maintain a Data Management Process",
+      "lacunas": [
+        "L02"
+      ],
+      "normas": [],
+      "verificar": false,
+      "versao": "1.0.0",
+      "atualizado_em": "2026-11-24",
+      "fonte": "Rascunho Catálogo de Playbooks e Prevenção (16/11/2026), seção 5.2"
+    },
+    {
+      "catalogo_id": "PV-03",
+      "tipo": "prevencao",
+      "playbooks": [],
+      "horizonte": "prevencao",
+      "familias": [
+        "F1",
+        "F4",
+        "F5"
+      ],
+      "texto": "Listar os fornecedores com acesso a dados ou sistemas, o que cada um acessa e o contato de suporte.",
+      "prazo_dias": 30,
+      "como_verificar": "Lista existe e foi revisada no último ano.",
+      "esforco": "baixo",
+      "controle_cis": "15.1 Establish and Maintain an Inventory of Service Providers",
+      "lacunas": [
+        "L03"
+      ],
+      "normas": [],
+      "verificar": false,
+      "versao": "1.0.0",
+      "atualizado_em": "2026-11-24",
+      "fonte": "Rascunho Catálogo de Playbooks e Prevenção (16/11/2026), seção 5.2"
+    },
+    {
+      "catalogo_id": "PV-04",
+      "tipo": "prevencao",
+      "playbooks": [],
+      "horizonte": "prevencao",
+      "familias": [
+        "F1",
+        "F7"
+      ],
+      "texto": "Adotar a regra de dupla confirmação: toda conta bancária nova ou alterada é confirmada por telefone já cadastrado antes do pagamento.",
+      "prazo_dias": 7,
+      "como_verificar": "Regra escrita e conhecida por quem paga; pagamentos a contas novas têm registro da confirmação.",
+      "esforco": "baixo",
+      "controle_cis": "14.2 Train Workforce Members to Recognize Social Engineering Attacks",
+      "lacunas": [
+        "L04"
+      ],
+      "normas": [],
+      "verificar": false,
+      "versao": "1.0.0",
+      "atualizado_em": "2026-11-24",
+      "fonte": "Rascunho Catálogo de Playbooks e Prevenção (16/11/2026), seção 5.2"
+    },
+    {
+      "catalogo_id": "PV-05",
+      "tipo": "prevencao",
+      "playbooks": [],
+      "horizonte": "prevencao",
+      "familias": [
+        "F1",
+        "F7"
+      ],
+      "texto": "Exigir duas pessoas (quem prepara e quem aprova) para pagamentos acima de um valor definido pela empresa.",
+      "prazo_dias": 30,
+      "como_verificar": "Perfil de aprovação configurado no banco ou conferência registrada.",
+      "esforco": "médio",
+      "controle_cis": "6.8 Define and Maintain Role-Based Access Control",
+      "lacunas": [
+        "L04"
+      ],
+      "normas": [],
+      "verificar": false,
+      "versao": "1.0.0",
+      "atualizado_em": "2026-11-24",
+      "fonte": "Rascunho Catálogo de Playbooks e Prevenção (16/11/2026), seção 5.2"
+    },
+    {
+      "catalogo_id": "PV-06",
+      "tipo": "prevencao",
+      "playbooks": [],
+      "horizonte": "prevencao",
+      "familias": [
+        "F2",
+        "F3",
+        "F5",
+        "F6"
+      ],
+      "texto": "Montar e manter uma planilha com todos os equipamentos (tipo, usuário, sistema, local).",
+      "prazo_dias": 30,
+      "como_verificar": "Planilha confere com uma contagem física por amostragem.",
+      "esforco": "baixo",
+      "controle_cis": "1.1 Establish and Maintain Detailed Enterprise Asset Inventory",
+      "lacunas": [
+        "L05"
+      ],
+      "normas": [],
+      "verificar": false,
+      "versao": "1.0.0",
+      "atualizado_em": "2026-11-24",
+      "fonte": "Rascunho Catálogo de Playbooks e Prevenção (16/11/2026), seção 5.2"
+    },
+    {
+      "catalogo_id": "PV-07",
+      "tipo": "prevencao",
+      "playbooks": [],
+      "horizonte": "prevencao",
+      "familias": [
+        "F3",
+        "F4"
+      ],
+      "texto": "Listar contas e sistemas online, o dono de cada um e quem tem acesso; eliminar contas compartilhadas sem necessidade.",
+      "prazo_dias": 30,
+      "como_verificar": "Lista existe; nenhuma conta crítica sem dono identificado.",
+      "esforco": "baixo",
+      "controle_cis": "5.1 Establish and Maintain an Inventory of Accounts",
+      "lacunas": [
+        "L06"
+      ],
+      "normas": [],
+      "verificar": false,
+      "versao": "1.0.0",
+      "atualizado_em": "2026-11-24",
+      "fonte": "Rascunho Catálogo de Playbooks e Prevenção (16/11/2026), seção 5.2"
+    },
+    {
+      "catalogo_id": "PV-08",
+      "tipo": "prevencao",
+      "playbooks": [],
+      "horizonte": "prevencao",
+      "familias": [
+        "F4"
+      ],
+      "texto": "Mapear onde ficam os dados de clientes e funcionários e quem pode acessá-los; revisar compartilhamentos públicos.",
+      "prazo_dias": 60,
+      "como_verificar": "Mapa existe; nenhuma planilha com dados pessoais em modo \"qualquer pessoa com o link\".",
+      "esforco": "médio",
+      "controle_cis": "3.2 Establish and Maintain a Data Inventory",
+      "lacunas": [
+        "L07"
+      ],
+      "normas": [],
+      "verificar": false,
+      "versao": "1.0.0",
+      "atualizado_em": "2026-11-24",
+      "fonte": "Rascunho Catálogo de Playbooks e Prevenção (16/11/2026), seção 5.2"
+    },
+    {
+      "catalogo_id": "PV-09",
+      "tipo": "prevencao",
+      "playbooks": [],
+      "horizonte": "prevencao",
+      "familias": [
+        "F1",
+        "F2",
+        "F3",
+        "F4",
+        "F5",
+        "F6",
+        "F7",
+        "F8"
+      ],
+      "texto": "Escrever um roteiro de incidente de uma página (quem decide, primeiros passos, o que não fazer, contatos) e deixá-lo impresso.",
+      "prazo_dias": 30,
+      "como_verificar": "Roteiro impresso em local conhecido; equipe sabe onde está.",
+      "esforco": "baixo",
+      "controle_cis": "17.4 Establish and Maintain an Incident Response Process",
+      "lacunas": [
+        "L08",
+        "L21"
+      ],
+      "normas": [],
+      "verificar": false,
+      "versao": "1.0.0",
+      "atualizado_em": "2026-11-24",
+      "fonte": "Rascunho Catálogo de Playbooks e Prevenção (16/11/2026), seção 5.2"
+    },
+    {
+      "catalogo_id": "PV-10",
+      "tipo": "prevencao",
+      "playbooks": [],
+      "horizonte": "prevencao",
+      "familias": [
+        "F1",
+        "F3",
+        "F7"
+      ],
+      "texto": "Ativar a verificação em duas etapas no e-mail, banco, redes sociais e sistema de gestão, preferindo aplicativo autenticador a SMS.",
+      "prazo_dias": 7,
+      "como_verificar": "Tela de configuração de cada conta mostra a verificação em duas etapas ativa.",
+      "esforco": "baixo",
+      "controle_cis": "6.3 Require MFA for Externally-Exposed Applications",
+      "lacunas": [
+        "L09"
+      ],
+      "normas": [],
+      "verificar": false,
+      "versao": "1.0.0",
+      "atualizado_em": "2026-11-24",
+      "fonte": "Rascunho Catálogo de Playbooks e Prevenção (16/11/2026), seção 5.2"
+    },
+    {
+      "catalogo_id": "PV-11",
+      "tipo": "prevencao",
+      "playbooks": [],
+      "horizonte": "prevencao",
+      "familias": [
+        "F3"
+      ],
+      "texto": "Adotar um gerenciador de senhas e trocar as senhas repetidas, começando por e-mail e banco.",
+      "prazo_dias": 30,
+      "como_verificar": "Relatório do gerenciador não aponta senhas repetidas nas contas críticas.",
+      "esforco": "médio",
+      "controle_cis": "5.2 Use Unique Passwords",
+      "lacunas": [
+        "L10"
+      ],
+      "normas": [],
+      "verificar": false,
+      "versao": "1.0.0",
+      "atualizado_em": "2026-11-24",
+      "fonte": "Rascunho Catálogo de Playbooks e Prevenção (16/11/2026), seção 5.2"
+    },
+    {
+      "catalogo_id": "PV-12",
+      "tipo": "prevencao",
+      "playbooks": [],
+      "horizonte": "prevencao",
+      "familias": [
+        "F3",
+        "F4"
+      ],
+      "texto": "Criar lista de desligamento: remover acessos, trocar senhas compartilhadas e recolher equipamentos no dia da saída.",
+      "prazo_dias": 30,
+      "como_verificar": "Último desligamento tem a lista preenchida e datada.",
+      "esforco": "baixo",
+      "controle_cis": "6.2 Establish an Access Revoking Process",
+      "lacunas": [
+        "L11"
+      ],
+      "normas": [],
+      "verificar": false,
+      "versao": "1.0.0",
+      "atualizado_em": "2026-11-24",
+      "fonte": "Rascunho Catálogo de Playbooks e Prevenção (16/11/2026), seção 5.2"
+    },
+    {
+      "catalogo_id": "PV-13",
+      "tipo": "prevencao",
+      "playbooks": [],
+      "horizonte": "prevencao",
+      "familias": [
+        "F1",
+        "F7",
+        "F8"
+      ],
+      "texto": "Fazer uma orientação curta para a equipe sobre golpes mais comuns (falso fornecedor, link falso, falso suporte) e repetir a cada 6 meses.",
+      "prazo_dias": 30,
+      "como_verificar": "Data e lista de presença da orientação registradas.",
+      "esforco": "baixo",
+      "controle_cis": "14.2 Train Workforce Members to Recognize Social Engineering Attacks",
+      "lacunas": [
+        "L12"
+      ],
+      "normas": [],
+      "verificar": false,
+      "versao": "1.0.0",
+      "atualizado_em": "2026-11-24",
+      "fonte": "Rascunho Catálogo de Playbooks e Prevenção (16/11/2026), seção 5.2"
+    },
+    {
+      "catalogo_id": "PV-14",
+      "tipo": "prevencao",
+      "playbooks": [],
+      "horizonte": "prevencao",
+      "familias": [
+        "F2",
+        "F5"
+      ],
+      "texto": "Ativar atualização automática do sistema, do navegador e dos programas; atualizar o site e seus plugins.",
+      "prazo_dias": 7,
+      "como_verificar": "Tela de atualização de cada equipamento mostra \"atualizado\".",
+      "esforco": "baixo",
+      "controle_cis": "7.3 Perform Automated Operating System Patch Management; 7.4 Perform Automated Application Patch Management",
+      "lacunas": [
+        "L13"
+      ],
+      "normas": [],
+      "verificar": false,
+      "versao": "1.0.0",
+      "atualizado_em": "2026-11-24",
+      "fonte": "Rascunho Catálogo de Playbooks e Prevenção (16/11/2026), seção 5.2"
+    },
+    {
+      "catalogo_id": "PV-15",
+      "tipo": "prevencao",
+      "playbooks": [],
+      "horizonte": "prevencao",
+      "familias": [
+        "F2",
+        "F4"
+      ],
+      "texto": "Configurar backup automático dos arquivos e do sistema de gestão, com frequência ao menos semanal.",
+      "prazo_dias": 30,
+      "como_verificar": "Data do último backup é da última semana.",
+      "esforco": "médio",
+      "controle_cis": "11.2 Perform Automated Backups",
+      "lacunas": [
+        "L14"
+      ],
+      "normas": [],
+      "verificar": false,
+      "versao": "1.0.0",
+      "atualizado_em": "2026-11-24",
+      "fonte": "Rascunho Catálogo de Playbooks e Prevenção (16/11/2026), seção 5.2"
+    },
+    {
+      "catalogo_id": "PV-16",
+      "tipo": "prevencao",
+      "playbooks": [],
+      "horizonte": "prevencao",
+      "familias": [
+        "F2"
+      ],
+      "texto": "Manter uma cópia do backup desconectada ou em nuvem com histórico de versões.",
+      "prazo_dias": 30,
+      "como_verificar": "Existe cópia que não fica acessível a partir do computador principal.",
+      "esforco": "médio",
+      "controle_cis": "11.4 Establish and Maintain an Isolated Instance of Recovery Data",
+      "lacunas": [
+        "L15"
+      ],
+      "normas": [],
+      "verificar": false,
+      "versao": "1.0.0",
+      "atualizado_em": "2026-11-24",
+      "fonte": "Rascunho Catálogo de Playbooks e Prevenção (16/11/2026), seção 5.2"
+    },
+    {
+      "catalogo_id": "PV-17",
+      "tipo": "prevencao",
+      "playbooks": [],
+      "horizonte": "prevencao",
+      "familias": [
+        "F6"
+      ],
+      "texto": "Trocar as senhas de fábrica do roteador e do Wi-Fi e criar rede separada para visitantes.",
+      "prazo_dias": 7,
+      "como_verificar": "Painel do roteador não aceita a senha de fábrica; rede de visitantes ativa.",
+      "esforco": "baixo",
+      "controle_cis": "4.7 Manage Default Accounts on Enterprise Assets and Software",
+      "lacunas": [
+        "L16"
+      ],
+      "normas": [],
+      "verificar": false,
+      "versao": "1.0.0",
+      "atualizado_em": "2026-11-24",
+      "fonte": "Rascunho Catálogo de Playbooks e Prevenção (16/11/2026), seção 5.2"
+    },
+    {
+      "catalogo_id": "PV-18",
+      "tipo": "prevencao",
+      "playbooks": [],
+      "horizonte": "prevencao",
+      "familias": [
+        "F2"
+      ],
+      "texto": "Ativar e atualizar o antivírus em todos os computadores.",
+      "prazo_dias": 7,
+      "como_verificar": "Painel de segurança de cada computador mostra proteção ativa e atualizada.",
+      "esforco": "baixo",
+      "controle_cis": "10.1 Deploy and Maintain Anti-Malware Software; 10.2 Configure Automatic Anti-Malware Signature Updates",
+      "lacunas": [
+        "L17"
+      ],
+      "normas": [],
+      "verificar": false,
+      "versao": "1.0.0",
+      "atualizado_em": "2026-11-24",
+      "fonte": "Rascunho Catálogo de Playbooks e Prevenção (16/11/2026), seção 5.2"
+    },
+    {
+      "catalogo_id": "PV-19",
+      "tipo": "prevencao",
+      "playbooks": [],
+      "horizonte": "prevencao",
+      "familias": [
+        "F3",
+        "F7"
+      ],
+      "texto": "Ativar alertas de novo acesso nas contas e de movimentação no banco, e definir quem os lê todos os dias.",
+      "prazo_dias": 7,
+      "como_verificar": "Alertas chegam ao responsável; teste com um acesso de aparelho novo gera aviso.",
+      "esforco": "baixo",
+      "controle_cis": "8.11 Conduct Audit Log Reviews",
+      "lacunas": [
+        "L18"
+      ],
+      "normas": [],
+      "verificar": false,
+      "versao": "1.0.0",
+      "atualizado_em": "2026-11-24",
+      "fonte": "Rascunho Catálogo de Playbooks e Prevenção (16/11/2026), seção 5.2"
+    },
+    {
+      "catalogo_id": "PV-20",
+      "tipo": "prevencao",
+      "playbooks": [],
+      "horizonte": "prevencao",
+      "familias": [
+        "F1",
+        "F2",
+        "F3",
+        "F4",
+        "F5",
+        "F6",
+        "F7",
+        "F8"
+      ],
+      "texto": "Definir e divulgar o canal interno de aviso de suspeitas (pessoa, grupo ou e-mail) e a regra 'na dúvida, avise antes de clicar ou pagar'.",
+      "prazo_dias": 7,
+      "como_verificar": "Funcionários sabem dizer a quem avisar.",
+      "esforco": "baixo",
+      "controle_cis": "14.6 Train Workforce Members on Recognizing and Reporting Security Incidents",
+      "lacunas": [
+        "L19",
+        "L21"
+      ],
+      "normas": [],
+      "verificar": false,
+      "versao": "1.0.0",
+      "atualizado_em": "2026-11-24",
+      "fonte": "Rascunho Catálogo de Playbooks e Prevenção (16/11/2026), seção 5.2"
+    },
+    {
+      "catalogo_id": "PV-21",
+      "tipo": "prevencao",
+      "playbooks": [],
+      "horizonte": "prevencao",
+      "familias": [
+        "F2",
+        "F3",
+        "F7"
+      ],
+      "texto": "Anotar em papel e no celular os contatos de emergência: canal oficial do banco, suporte de TI, operadora, contador.",
+      "prazo_dias": 7,
+      "como_verificar": "Lista impressa existe e os números foram conferidos nos canais oficiais.",
+      "esforco": "baixo",
+      "controle_cis": "17.2 Establish and Maintain Contact Information for Reporting Security Incidents",
+      "lacunas": [
+        "L20"
+      ],
+      "normas": [],
+      "verificar": false,
+      "versao": "1.0.0",
+      "atualizado_em": "2026-11-24",
+      "fonte": "Rascunho Catálogo de Playbooks e Prevenção (16/11/2026), seção 5.2"
+    },
+    {
+      "catalogo_id": "PV-22",
+      "tipo": "prevencao",
+      "playbooks": [],
+      "horizonte": "prevencao",
+      "familias": [
+        "F2"
+      ],
+      "texto": "Testar a restauração de arquivos a partir do backup e repetir o teste a cada 6 meses.",
+      "prazo_dias": 30,
+      "como_verificar": "Arquivo restaurado abre corretamente; data do teste registrada.",
+      "esforco": "médio",
+      "controle_cis": "11.5 Test Data Recovery",
+      "lacunas": [
+        "L23"
+      ],
+      "normas": [],
+      "verificar": false,
+      "versao": "1.0.0",
+      "atualizado_em": "2026-11-24",
+      "fonte": "Rascunho Catálogo de Playbooks e Prevenção (16/11/2026), seção 5.2"
+    },
+    {
+      "catalogo_id": "PV-23",
+      "tipo": "prevencao",
+      "playbooks": [],
+      "horizonte": "prevencao",
+      "familias": [
+        "F2",
+        "F6"
+      ],
+      "texto": "Definir como a empresa atende sem sistemas (procedimento manual) e a ordem de religamento.",
+      "prazo_dias": 60,
+      "como_verificar": "Procedimento escrito; equipe sabe onde está.",
+      "esforco": "médio",
+      "controle_cis": "11.1 Establish and Maintain a Data Recovery Process",
+      "lacunas": [
+        "L24"
+      ],
+      "normas": [],
+      "verificar": false,
+      "versao": "1.0.0",
+      "atualizado_em": "2026-11-24",
+      "fonte": "Rascunho Catálogo de Playbooks e Prevenção (16/11/2026), seção 5.2"
+    },
+    {
+      "catalogo_id": "PV-24",
+      "tipo": "prevencao",
+      "playbooks": [],
+      "horizonte": "prevencao",
+      "familias": [
+        "F4",
+        "F6",
+        "F8"
+      ],
+      "texto": "Definir quem comunica clientes e fornecedores num incidente, por qual canal, e deixar um modelo de mensagem pronto.",
+      "prazo_dias": 60,
+      "como_verificar": "Responsável e modelo de mensagem constam no roteiro de incidente.",
+      "esforco": "baixo",
+      "controle_cis": "17.6 Define Mechanisms for Communicating During Incident Response",
+      "lacunas": [
+        "L25"
+      ],
+      "normas": [],
+      "verificar": false,
+      "versao": "1.0.0",
+      "atualizado_em": "2026-11-24",
+      "fonte": "Rascunho Catálogo de Playbooks e Prevenção (16/11/2026), seção 5.2"
+    },
+    {
+      "catalogo_id": "PV-25",
+      "tipo": "prevencao",
+      "playbooks": [],
+      "horizonte": "prevencao",
+      "familias": [
+        "F1",
+        "F7",
+        "F8"
+      ],
+      "texto": "Criar uma pasta de registro de incidentes: prints, e-mails originais, comprovantes e uma linha do tempo simples.",
+      "prazo_dias": 30,
+      "como_verificar": "Pasta existe; último problema relatado tem registro.",
+      "esforco": "baixo",
+      "controle_cis": "17.3 Establish and Maintain an Enterprise Process for Reporting Incidents",
+      "lacunas": [
+        "L22"
+      ],
+      "normas": [],
+      "verificar": false,
+      "versao": "1.0.0",
+      "atualizado_em": "2026-11-24",
+      "fonte": "Rascunho Catálogo de Playbooks e Prevenção (16/11/2026), seção 5.2"
+    },
+    {
+      "catalogo_id": "PV-26",
+      "tipo": "prevencao",
+      "playbooks": [],
+      "horizonte": "prevencao",
+      "familias": [
+        "F2"
+      ],
+      "texto": "Usar no dia a dia uma conta sem privilégio de administrador; deixar a conta de administrador só para instalar e configurar.",
+      "prazo_dias": 30,
+      "como_verificar": "Usuário do dia a dia não consegue instalar programa sem pedir a senha de administrador.",
+      "esforco": "baixo",
+      "controle_cis": "5.4 Restrict Administrator Privileges to Dedicated Administrator Accounts",
+      "lacunas": [],
+      "normas": [],
+      "proposta": true,
+      "verificar": false,
+      "versao": "1.0.0",
+      "atualizado_em": "2026-11-24",
+      "fonte": "Rascunho Catálogo de Playbooks e Prevenção (16/11/2026), seção 5.2"
+    }
+  ],
+  "playbooks": [
+    {
+      "id": "PB-PIX-BOLETO",
+      "nome": "Pix ou boleto pago a golpista",
+      "descricao": "Pagamento já feito a golpista por Pix, boleto, transferência ou cartão. É o caso da demonstração do MVP.",
+      "gatilho": {
+        "descricao": "Dimensão de impacto 'financeiro' e estágio E4 (pagamento já feito). Vale para a família F7 e para F1, F2 ou F3 com impacto financeiro: a família não é a chave do playbook.",
+        "dimensoes": [
+          "financeiro"
+        ],
+        "estagios": [
+          "E4"
+        ],
+        "familias": [
+          "F1",
+          "F2",
+          "F3",
+          "F7"
+        ]
+      },
+      "familias": [
+        "F1",
+        "F2",
+        "F3",
+        "F7"
+      ],
+      "primeira_acao": "PIX-C03",
+      "primeira_acao_condicional": [
+        {
+          "condicao": "Pagamento por Pix",
+          "acao": "PIX-C02"
+        }
+      ],
+      "pre_requisitos": [
+        {
+          "dado": "O pagamento já foi feito?",
+          "por_que": "Separa a variante sem pagamento (E1/E2) do plano completo (E4).",
+          "se_faltar": "Perguntar primeiro."
+        },
+        {
+          "dado": "Há quanto tempo?",
+          "por_que": "Define a urgência e a ordem das ações; quanto antes a contestação, maior a chance de haver saldo a bloquear.",
+          "se_faltar": "Perguntar em seguida."
+        },
+        {
+          "dado": "Qual o meio: Pix, boleto, transferência ou cartão?",
+          "por_que": "Define se a primeira ação é PIX-C02 (Pix) ou PIX-C03 (demais meios).",
+          "se_faltar": "Assumir PIX-C03 (falar com o banco), que serve a todos."
+        },
+        {
+          "dado": "A pessoa informou senha ou código, ou instalou aplicativo a pedido de alguém?",
+          "por_que": "Aciona PIX-C05 e o plano PB-SEN.",
+          "se_faltar": "Perguntar."
+        },
+        {
+          "dado": "O contato veio pelo e-mail ou pelo aplicativo de mensagens da própria empresa ou do fornecedor verdadeiro?",
+          "por_que": "Indica conta invadida (PIX-I03).",
+          "se_faltar": "Tratar como 'não sei' e manter PIX-I03."
+        },
+        {
+          "dado": "Dados de clientes foram usados no golpe?",
+          "por_que": "Aciona PIX-I07 (LGPD).",
+          "se_faltar": "Tratar como 'não sei'."
+        }
+      ],
+      "acoes": {
+        "contingencia": [
+          "PIX-C01",
+          "PIX-C02",
+          "PIX-C03",
+          "PIX-C04",
+          "PIX-C05"
+        ],
+        "intervencao": [
+          "PIX-I01",
+          "PIX-I02",
+          "PIX-I03",
+          "PIX-I04",
+          "PIX-I05"
+        ],
+        "depois": [
+          "PIX-I06",
+          "PIX-I07",
+          "PIX-I08"
+        ]
+      },
+      "variantes": [
+        {
+          "id": "sem-pagamento",
+          "condicao": "Boleto ou pedido de Pix suspeito, ainda não pago (E1 ou E2).",
+          "estagios": [
+            "E1",
+            "E2"
+          ],
+          "acoes": [
+            "PIX-V01"
+          ],
+          "prevencao": [
+            "PV-04",
+            "PV-13"
+          ]
+        }
+      ],
+      "prevencao": [
+        "PV-04",
+        "PV-05",
+        "PV-13",
+        "PV-10",
+        "PV-19"
+      ],
+      "nao_faca": [
+        "PIX-N01",
+        "PIX-N02",
+        "PIX-N03",
+        "PIX-N04",
+        "PIX-N05",
+        "PIX-N06",
+        "PIX-N07",
+        "PIX-N08",
+        "GER-N01",
+        "GER-N02",
+        "GER-N03"
+      ],
+      "encaminhamentos": [
+        {
+          "situacao": "Sempre, de imediato",
+          "destino": "Banco de quem pagou (aplicativo ou canal oficial)",
+          "observacao": "É onde a contestação é aberta."
+        },
+        {
+          "situacao": "Pagamento por Pix, por fraude, golpe ou coação",
+          "destino": "Pedido de devolução pelo MED, aberto pelo banco de quem pagou",
+          "observacao": "O MED vale só para Pix. Não cobre boleto, transferência comum nem cartão. Nenhum prazo em dias é informado até conferência na norma [verificar].",
+          "meios_pagamento": [
+            "pix"
+          ],
+          "normas": [
+            "BCB-PIX-MED"
+          ],
+          "verificar": true
+        },
+        {
+          "situacao": "Sempre, até 24 h",
+          "destino": "Boletim de ocorrência (delegacia ou delegacia virtual do estado)",
+          "observacao": "A ferramenta não registra o boletim; prepara o roteiro."
+        },
+        {
+          "situacao": "Banco não responde ou nega e o usuário discorda",
+          "destino": "Ouvidoria do banco; depois, Banco Central, Procon ou consumidor.gov.br",
+          "observacao": "Procedimento de cada canal não conferido em fonte oficial [verificar].",
+          "verificar": true
+        },
+        {
+          "situacao": "Valor alto, dados pessoais envolvidos ou score a partir de 55 com dados pessoais",
+          "destino": "Assessoria jurídica ou encarregado (DPO)",
+          "observacao": "Regra do protótipo (seção 4.1)."
+        },
+        {
+          "situacao": "Sinais de conta invadida",
+          "destino": "Plano PB-SEN",
+          "observacao": "Ver PIX-I03."
+        },
+        {
+          "situacao": "Dados de clientes expostos",
+          "destino": "Plano PB-VAZ",
+          "observacao": "Ver PIX-I07."
+        },
+        {
+          "situacao": "Pessoa física em situação de vulnerabilidade, fora do contexto da empresa",
+          "destino": "SaferNet (canal de ajuda)",
+          "observacao": "Encaminhamento previsto no protótipo."
+        }
+      ],
+      "limites": [
+        "A ferramenta orienta; quem executa é o usuário. Nenhuma ação é feita no ambiente ou na conta dele.",
+        "Nenhuma ação pede que o usuário informe senha, código ou dados bancários à ferramenta.",
+        "A ferramenta não emite parecer jurídico.",
+        "Nenhum texto promete recuperar o dinheiro: a devolução depende de haver saldo nas contas alcançadas e pode ser parcial ou total."
+      ],
+      "caso_referencia": "S-ROADMAP-03",
+      "versao": "1.0.0",
+      "atualizado_em": "2026-11-24",
+      "fonte": "Rascunho Playbook Pix/Boleto (16/11/2026), seções 1 a 5"
+    },
+    {
+      "id": "PB-SEN",
+      "nome": "Senha digitada em página falsa ou conta invadida",
+      "descricao": "Senha informada em página falsa (F1 em E3) ou acesso indevido a conta confirmado (F3 em E3 ou E4).",
+      "gatilho": {
+        "descricao": "Família F1 em E3 (senha digitada em página falsa) ou F3 em E3/E4 (acesso indevido confirmado).",
+        "dimensoes": [],
+        "estagios": [
+          "E3",
+          "E4"
+        ],
+        "familias": [
+          "F1",
+          "F3"
+        ]
+      },
+      "familias": [
+        "F1",
+        "F3"
+      ],
+      "primeira_acao": "SEN-C01",
+      "primeira_acao_condicional": [
+        {
+          "condicao": "Não consegue mais entrar na conta",
+          "acao": "SEN-C04"
+        }
+      ],
+      "pre_requisitos": [
+        {
+          "dado": "De qual conta é a senha (e-mail, banco, rede social, sistema)?",
+          "por_que": "Define onde trocar a senha e o que revisar.",
+          "se_faltar": "Perguntar."
+        },
+        {
+          "dado": "A senha foi de fato digitada, ou só houve o clique?",
+          "por_que": "Só clique é E2: basta SEN-V01.",
+          "se_faltar": "Perguntar."
+        },
+        {
+          "dado": "A mesma senha é usada em outros serviços?",
+          "por_que": "Aciona SEN-C03.",
+          "se_faltar": "Assumir que sim."
+        },
+        {
+          "dado": "Ainda consegue entrar na conta?",
+          "por_que": "Se não, a primeira ação passa a ser SEN-C04.",
+          "se_faltar": "Perguntar."
+        },
+        {
+          "dado": "A conta guarda dados de clientes ou funcionários?",
+          "por_que": "Define o fator D e aciona SEN-I03.",
+          "se_faltar": "Tratar como 'não sei'."
+        }
+      ],
+      "acoes": {
+        "contingencia": [
+          "SEN-C01",
+          "SEN-C02",
+          "SEN-C03",
+          "SEN-C04",
+          "SEN-C05"
+        ],
+        "intervencao": [
+          "SEN-I01",
+          "SEN-I02",
+          "SEN-I03",
+          "SEN-I04"
+        ],
+        "depois": [
+          "SEN-I05",
+          "SEN-I06"
+        ]
+      },
+      "variantes": [
+        {
+          "id": "so-clique",
+          "condicao": "Clicou no link, mas não digitou senha nem abriu arquivo (E2).",
+          "estagios": [
+            "E2"
+          ],
+          "acoes": [
+            "SEN-V01"
+          ],
+          "prevencao": [
+            "PV-13"
+          ]
+        }
+      ],
+      "prevencao": [
+        "PV-10",
+        "PV-13",
+        "PV-11",
+        "PV-19"
+      ],
+      "nao_faca": [
+        "SEN-N01",
+        "SEN-N02",
+        "SEN-N03",
+        "SEN-N04",
+        "SEN-N05",
+        "GER-N01",
+        "GER-N02",
+        "GER-N03"
+      ],
+      "encaminhamentos": [
+        {
+          "situacao": "Não consegue entrar na conta",
+          "destino": "Canal oficial de recuperação da plataforma",
+          "observacao": "Ver SEN-C04."
+        },
+        {
+          "situacao": "Senha bancária ou transação feita",
+          "destino": "Banco, pelo canal oficial; seguir também o PB-PIX-BOLETO",
+          "observacao": "—"
+        },
+        {
+          "situacao": "Acesso indevido confirmado",
+          "destino": "Boletim de ocorrência",
+          "observacao": "Ver SEN-I05."
+        },
+        {
+          "situacao": "Dados pessoais envolvidos e score a partir de 55",
+          "destino": "Encarregado (DPO) ou assessoria jurídica",
+          "observacao": "Regra do protótipo (seção 4.1)."
+        },
+        {
+          "situacao": "O chip do celular parou de funcionar de repente",
+          "destino": "Operadora de celular (suspeita de troca de chip)",
+          "observacao": "—"
+        }
+      ],
+      "limites": [
+        "A ferramenta orienta; quem executa é o usuário. Nenhuma ação é feita no ambiente ou na conta dele.",
+        "Nenhuma ação pede que o usuário informe senha, código ou dados bancários à ferramenta.",
+        "A ferramenta não emite parecer jurídico."
+      ],
+      "caso_referencia": "S-ROADMAP-02",
+      "versao": "1.0.0",
+      "atualizado_em": "2026-11-24",
+      "fonte": "Rascunho Catálogo de Playbooks e Prevenção (16/11/2026), seção 2"
+    },
+    {
+      "id": "PB-RAN",
+      "nome": "Ransomware",
+      "descricao": "Arquivos cifrados ou nota de resgate em equipamento da empresa (F2, tipo ransomware). No nível Crítico o Cartão mostra 'Pare e faça isto primeiro' e oferece apoio humano.",
+      "gatilho": {
+        "descricao": "Família F2, tipo ransomware, estágio E3 ou E4. RAN-C01 e RAN-C03 valem também para outros programas maliciosos de F2.",
+        "dimensoes": [
+          "disponibilidade"
+        ],
+        "estagios": [
+          "E3",
+          "E4"
+        ],
+        "familias": [
+          "F2"
+        ]
+      },
+      "familias": [
+        "F2"
+      ],
+      "primeira_acao": "RAN-C01",
+      "pre_requisitos": [
+        {
+          "dado": "Quantos equipamentos estão afetados? Algum servidor?",
+          "por_que": "Fator A; o que isolar primeiro.",
+          "se_faltar": "Assumir que pode se espalhar: isolar tudo o que mostrar sinal."
+        },
+        {
+          "dado": "Os equipamentos guardam dados de clientes, pacientes ou funcionários?",
+          "por_que": "Fator D; aciona RAN-I04.",
+          "se_faltar": "Tratar como 'não sei' e manter RAN-I04."
+        },
+        {
+          "dado": "Existe backup? Onde fica?",
+          "por_que": "Define RAN-C02 e RAN-I05.",
+          "se_faltar": "Perguntar."
+        },
+        {
+          "dado": "Há nota de resgate ou extensão estranha nos arquivos?",
+          "por_que": "Evidência para identificar a variante (RAN-I02).",
+          "se_faltar": "Seguir sem."
+        }
+      ],
+      "acoes": {
+        "contingencia": [
+          "RAN-C01",
+          "RAN-C02",
+          "RAN-C03",
+          "RAN-C04"
+        ],
+        "intervencao": [
+          "RAN-I01",
+          "RAN-I02",
+          "RAN-I03",
+          "RAN-I04"
+        ],
+        "depois": [
+          "RAN-I05",
+          "RAN-I06",
+          "RAN-I07"
+        ]
+      },
+      "variantes": [],
+      "prevencao": [
+        "PV-15",
+        "PV-16",
+        "PV-22",
+        "PV-14",
+        "PV-26",
+        "PV-18"
+      ],
+      "nao_faca": [
+        "RAN-N01",
+        "RAN-N02",
+        "RAN-N03",
+        "RAN-N04",
+        "RAN-N05",
+        "RAN-N06",
+        "GER-N01",
+        "GER-N02",
+        "GER-N03"
+      ],
+      "encaminhamentos": [
+        {
+          "situacao": "Sempre (nível Crítico)",
+          "destino": "Suporte de TI ou especialista em resposta a incidentes",
+          "observacao": "O Cartão oferece o escalonamento."
+        },
+        {
+          "situacao": "Sempre",
+          "destino": "Boletim de ocorrência",
+          "observacao": "Ver RAN-I03."
+        },
+        {
+          "situacao": "Risco ou dano relevante a titulares",
+          "destino": "ANPD e titulares, com encarregado ou assessoria jurídica",
+          "observacao": "Ver RAN-I04."
+        },
+        {
+          "situacao": "Identificar a variante",
+          "destino": "No More Ransom",
+          "observacao": "Conferir o caminho exato da ferramenta antes de pôr link no Cartão [verificar].",
+          "verificar": true
+        }
+      ],
+      "limites": [
+        "A ferramenta orienta; quem executa é o usuário. Nenhuma ação é feita no ambiente ou na conta dele.",
+        "Nenhuma ação pede que o usuário informe senha, código ou dados bancários à ferramenta.",
+        "A ferramenta não emite parecer jurídico."
+      ],
+      "caso_referencia": "S-ROADMAP-04",
+      "versao": "1.0.0",
+      "atualizado_em": "2026-11-24",
+      "fonte": "Rascunho Catálogo de Playbooks e Prevenção (16/11/2026), seção 3"
+    },
+    {
+      "id": "PB-VAZ",
+      "nome": "Vazamento de dados pessoais",
+      "descricao": "Dados de clientes, funcionários ou da empresa expostos a quem não deveria (F4), ou qualquer família com dados pessoais e exposição confirmada.",
+      "gatilho": {
+        "descricao": "Família F4 em E3 ou E4, ou qualquer família com a dimensão 'dados pessoais' e exposição confirmada.",
+        "dimensoes": [
+          "dados_pessoais"
+        ],
+        "estagios": [
+          "E3",
+          "E4"
+        ],
+        "familias": [
+          "F4"
+        ]
+      },
+      "familias": [
+        "F4"
+      ],
+      "primeira_acao": "VAZ-C01",
+      "pre_requisitos": [
+        {
+          "dado": "Como os dados ficaram expostos (link público, e-mail errado, invasão, pessoa interna)?",
+          "por_que": "Define como fechar a exposição.",
+          "se_faltar": "Perguntar."
+        },
+        {
+          "dado": "Que tipo de dado (cadastro, saúde, financeiro, senhas, de crianças ou idosos)?",
+          "por_que": "Fator D e critérios de risco relevante.",
+          "se_faltar": "Tratar como 'pode ser sensível'."
+        },
+        {
+          "dado": "De quantas pessoas, aproximadamente?",
+          "por_que": "Larga escala é critério de risco relevante.",
+          "se_faltar": "Selo 'Pode se aplicar'."
+        },
+        {
+          "dado": "A exposição ainda está aberta?",
+          "por_que": "Se sim, VAZ-C01 é imediato.",
+          "se_faltar": "Assumir que sim."
+        },
+        {
+          "dado": "A empresa é agente de pequeno porte?",
+          "por_que": "Muda o prazo de comunicação [verificar].",
+          "se_faltar": "Mostrar os dois prazos."
+        }
+      ],
+      "acoes": {
+        "contingencia": [
+          "VAZ-C01",
+          "VAZ-C02",
+          "VAZ-C03"
+        ],
+        "intervencao": [
+          "VAZ-I01",
+          "VAZ-I02"
+        ],
+        "depois": [
+          "VAZ-I03",
+          "VAZ-I04",
+          "VAZ-I05",
+          "VAZ-I06",
+          "VAZ-I07"
+        ]
+      },
+      "variantes": [],
+      "prevencao": [
+        "PV-08",
+        "PV-12",
+        "PV-07",
+        "PV-02",
+        "PV-24"
+      ],
+      "nao_faca": [
+        "VAZ-N01",
+        "VAZ-N02",
+        "VAZ-N03",
+        "VAZ-N04",
+        "VAZ-N05",
+        "GER-N01",
+        "GER-N02",
+        "GER-N03"
+      ],
+      "encaminhamentos": [
+        {
+          "situacao": "Dados pessoais e score a partir de 55",
+          "destino": "Encarregado (DPO) ou assessoria jurídica",
+          "observacao": "Regra do protótipo (seção 4.1)."
+        },
+        {
+          "situacao": "Risco ou dano relevante",
+          "destino": "ANPD e titulares",
+          "observacao": "Ver VAZ-I03 e VAZ-I04."
+        },
+        {
+          "situacao": "Acesso indevido por terceiro",
+          "destino": "Boletim de ocorrência",
+          "observacao": "Ver VAZ-I06."
+        },
+        {
+          "situacao": "Dados publicados em site, rede social ou grupo",
+          "destino": "Plataforma onde os dados apareceram",
+          "observacao": "Ver VAZ-I07."
+        }
+      ],
+      "limites": [
+        "A ferramenta orienta; quem executa é o usuário. Nenhuma ação é feita no ambiente ou na conta dele.",
+        "Nenhuma ação pede que o usuário informe senha, código ou dados bancários à ferramenta.",
+        "A ferramenta não emite parecer jurídico."
+      ],
+      "versao": "1.0.0",
+      "atualizado_em": "2026-11-24",
+      "fonte": "Rascunho Catálogo de Playbooks e Prevenção (16/11/2026), seção 4"
+    }
+  ]
+}
