@@ -37,6 +37,7 @@ ARQUIVOS: dict[str, str] = {
     "score/casos-teste.json": "casos-teste.schema.json",
     "playbooks/catalogo.json": "catalogo.schema.json",
     "assess/questionario.json": "questionario.schema.json",
+    "conjunto-ouro/relatos.json": "relatos.schema.json",
 }
 
 # Padrões de id procurados dentro de qualquer texto. Um id citado em texto
@@ -529,12 +530,151 @@ def checar_casos(docs: dict[str, Any], motor: Any = ref) -> Erros:
 
 
 def checar_score(docs: dict[str, Any]) -> Erros:
-    return checar_regra(docs) + checar_casos(docs)
+    return checar_regra(docs) + checar_casos(docs) + checar_conjunto_ouro(docs)
+
+
+# ---------------------------------------------------------------- conjunto-ouro
+
+def checar_conjunto_ouro(docs: dict[str, Any], motor: Any = ref) -> Erros:
+    ouro = docs.get("conjunto-ouro/relatos.json")
+    regra_doc = docs.get("score/regra-score.json")
+    if not ouro or not regra_doc:
+        return []
+    rel = "conjunto-ouro/relatos.json"
+    erros: Erros = []
+    regra = motor.carregar_regra(regra_doc)
+    relatos = ouro["relatos"]
+    ids = [r["id"] for r in relatos]
+    if ids != [f"R{i:02d}" for i in range(1, len(relatos) + 1)]:
+        erros.append(f"{rel}: ids devem ser R01..R{len(relatos):02d}, em ordem")
+
+    # divisão estratificada declarada = divisão real
+    real: dict[str, dict[str, int]] = {}
+    for r in relatos:
+        real.setdefault(r["estrato"], {"dev": 0, "teste": 0})[r["conjunto"]] += 1
+    div = ouro["divisao"]
+    if real != div["por_estrato"]:
+        erros.append(f"{rel}: divisao.por_estrato não bate com os relatos ({real})")
+    for conj in ("dev", "teste"):
+        n = sum(1 for r in relatos if r["conjunto"] == conj)
+        if n != div[conj]:
+            erros.append(f"{rel}: divisao.{conj} = {div[conj]}, mas há {n} relatos")
+    # cobertura mínima
+    if real.get("F0", {}) and sum(real["F0"].values()) < 4:
+        erros.append(f"{rel}: são precisos pelo menos 4 relatos F0")
+    abaixo = [r for r in relatos if r["rotulos"]["estado"] == "inconclusivo" and r["rotulos"]["deteccao"] == "abaixo_do_limiar"]
+    if len(abaixo) < 2:
+        erros.append(f"{rel}: são precisos pelo menos 2 inconclusivos abaixo do limiar de detecção")
+    for f in [f"F{i}" for i in range(9)]:
+        c = real.get(f, {"dev": 0, "teste": 0})
+        if sum(c.values()) < 2 or c["teste"] < 1 or c["dev"] < 1:
+            erros.append(f"{rel}: família {f} precisa de ao menos 2 relatos, com 1 no dev e 1 no teste ({c})")
+
+    tax = docs.get("taxonomia/taxonomia.json", {})
+    condicoes_abst = {c["id"] for c in tax.get("abstencao", {}).get("condicoes", [])}
+    permitidas = set(tax.get("abstencao", {}).get("acoes_permitidas", []))
+    cat = docs.get("playbooks/catalogo.json", {})
+    tipo_acao = {a["catalogo_id"]: a["tipo"] for a in cat.get("acoes", [])}
+    for r in relatos:
+        onde = f"{rel}: {r['id']}"
+        rot = r["rotulos"]
+        if rot["estado"] == "classificado" and r["estrato"] != rot["familia"]:
+            erros.append(f"{onde}: estrato {r['estrato']} diferente da família {rot['familia']}")
+        if rot["estado"] == "inconclusivo" and r["estrato"] != "inconclusivo":
+            erros.append(f"{onde}: inconclusivo precisa do estrato 'inconclusivo'")
+        for aid in [rot["primeira_acao"]] + rot["primeiras_acoes_aceitas"]:
+            if aid in tipo_acao and tipo_acao[aid] in ("nao_faca", "prevencao"):
+                erros.append(f"{onde}: {aid} é do tipo {tipo_acao[aid]} e não pode ser primeira ação")
+            elif cat and aid not in tipo_acao:
+                erros.append(f"{onde}: ação {aid} não existe no catálogo")
+        for n in rot["normas"]:
+            if n not in {x["id"] for x in docs.get("normas/normas.json", {}).get("normas", [])}:
+                erros.append(f"{onde}: norma {n} não existe")
+        if rot["estado"] == "inconclusivo":
+            for c in rot["condicoes_abstencao"]:
+                if c not in condicoes_abst:
+                    erros.append(f"{onde}: condição de abstenção {c} não existe na taxonomia")
+            for aid in [rot["primeira_acao"]] + rot["primeiras_acoes_aceitas"]:
+                if aid not in permitidas:
+                    erros.append(f"{onde}: {aid} não está entre as ações permitidas na abstenção")
+            if r["esperado"] is not None:
+                erros.append(f"{onde}: inconclusivo não tem score esperado")
+            continue
+        fat = rot["fatores"]
+        if fat["E"] != int(rot["estagio"][1]):
+            erros.append(f"{onde}: fator E ({fat['E']}) diferente do estágio {rot['estagio']}")
+        if (rot["familia"] == "F0") != (fat["I"] == 0):
+            erros.append(f"{onde}: I = 0 é exclusivo de F0 (família {rot['familia']}, I = {fat['I']})")
+        if rot["familia"] == "F0":
+            if rot["normas"]:
+                erros.append(f"{onde}: F0 não cita norma")
+            if rot["deteccao"] != "abaixo_do_limiar":
+                erros.append(f"{onde}: F0 é rotulado com detecção abaixo do limiar")
+        elif rot["deteccao"] != "acima_do_limiar":
+            erros.append(f"{onde}: ameaça classificada precisa de detecção acima do limiar")
+        if rot["M"] != "1.00" and not r["contexto_assess"]:
+            erros.append(f"{onde}: M diferente de 1,00 exige contexto_assess")
+        try:
+            calc = motor.calcular_score(regra, familia=rot["familia"], fatores=fat, M=rot["M"],
+                                        condicoes=rot["condicoes_piso"])
+        except (ref.EntradaInvalida, ArithmeticError, TypeError) as exc:
+            erros.append(f"{onde}: rótulos recusados pela regra ({exc})")
+            continue
+        esperado = r["esperado"] or {}
+        faixa_aceita = ref.faixa_aceita(regra, rot["familia"], calc["final"], rot["condicoes_piso"],
+                                        int(ouro["tolerancia_score"]))
+        obtido = {"score": calc["final"], "faixa": calc["faixa"], "faixa_aceita": faixa_aceita,
+                  "bruto": calc["bruto"], "piso_efetivo": calc["piso_efetivo"],
+                  "teto_familia_aplicado": calc["teto_familia_aplicado"]}
+        if obtido != esperado:
+            erros.append(f"{onde}: esperado {esperado.get('score')} ({esperado.get('faixa')}), "
+                         f"a regra dá {calc['final']} ({calc['faixa']}); rode referencia_score.py --regenerar")
+    return erros
+
+
+# ---------------------------------------------------------------- privacidade
+
+# Repositório tratado como público: nenhum dado pessoal nem empresa real.
+PADROES_PRIVACIDADE = {
+    "CPF": re.compile(r"\b\d{3}\.\d{3}\.\d{3}-\d{2}\b|\b\d{11}\b"),
+    "CNPJ": re.compile(r"\b\d{2}\.\d{3}\.\d{3}/\d{4}-\d{2}\b"),
+    "telefone": re.compile(r"\(?\b\d{2}\)?\s?9?\d{4}-\d{4}\b"),
+    "e-mail": re.compile(r"\b[\w.+-]+@[\w-]+\.[\w.]+\b"),
+    "marca real": re.compile(
+        r"\b(whats ?app|zap|instagram|facebook|wordpress|iphone|nubank|ita[uú]|bradesco|santander|"
+        r"google|gmail|outlook|hotmail|apple|microsoft|amazon|shopee|mercado ?livre|telegram|tiktok)\b",
+        re.IGNORECASE),
+}
+
+
+def checar_privacidade(docs: dict[str, Any]) -> Erros:
+    erros: Erros = []
+    for rel, doc in docs.items():
+        for caminho, texto in textos_com_relato(doc):
+            for nome, padrao in PADROES_PRIVACIDADE.items():
+                achado = padrao.search(texto)
+                if achado:
+                    erros.append(f"{rel}:{caminho}: possível {nome} ('{achado.group(0)}'); use dado fictício e genérico")
+    return erros
+
+
+def textos_com_relato(no: Any, caminho: str = "") -> Iterator[tuple[str, str]]:
+    """Como textos(), mas inclui o campo 'relato'."""
+    if isinstance(no, dict):
+        for chave, valor in no.items():
+            yield from textos_com_relato(valor, f"{caminho}/{chave}")
+    elif isinstance(no, list):
+        for i, valor in enumerate(no):
+            yield from textos_com_relato(valor, f"{caminho}/{i}")
+    elif isinstance(no, str):
+        yield caminho, no
 
 
 # ---------------------------------------------------------------- execução
 
-CHECAGENS: list[Callable[[dict[str, Any]], Erros]] = [checar_schemas, checar_referencias, checar_score]
+CHECAGENS: list[Callable[[dict[str, Any]], Erros]] = [
+    checar_schemas, checar_referencias, checar_score, checar_privacidade,
+]
 
 
 def validar(docs: dict[str, Any]) -> Erros:
@@ -668,7 +808,19 @@ def _defeitos() -> list[tuple[str, Callable[[dict[str, Any]], Erros]]]:
     def pergunta_com_acao_inexistente(d: dict[str, Any]) -> None:
         d["assess/questionario.json"]["perguntas"][8]["acoes"] = ["PV-99"]
 
+    def score_do_ouro_editado(d: dict[str, Any]) -> None:
+        d["conjunto-ouro/relatos.json"]["relatos"][2]["esperado"]["score"] = 75
+
+    def cpf_no_relato(d: dict[str, Any]) -> None:
+        d["conjunto-ouro/relatos.json"]["relatos"][0]["relato"] += " meu cpf é 123.456.789-09"
+
+    def divisao_declarada_errada(d: dict[str, Any]) -> None:
+        d["conjunto-ouro/relatos.json"]["relatos"][0]["conjunto"] = "teste"
+
     defeitos: list[tuple[str, Callable[[dict[str, Any]], Erros]]] = [
+        ("score do conjunto-ouro editado à mão (R03 = 75)", _mutacao(score_do_ouro_editado)),
+        ("CPF dentro de um relato", _mutacao(cpf_no_relato)),
+        ("relato trocado de conjunto sem atualizar a divisão declarada", _mutacao(divisao_declarada_errada)),
         ("pergunta Q09 apontando ação inexistente (PV-99)", _mutacao(pergunta_com_acao_inexistente)),
         ("id de ação inexistente (PIX-C99) no playbook", _mutacao(acao_inexistente_no_playbook)),
         ("MED citado na ação de boleto", _mutacao(med_no_boleto)),

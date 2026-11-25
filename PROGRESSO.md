@@ -72,7 +72,7 @@ Legenda: ☐ a fazer · ◐ em andamento · ☑ feito · ⚠ depende de decisão
 | ☑ | Regra do score e do fator M em JSON + casos de teste para o back | 25/11 | `conteudo/score/` |
 | ☑ | Playbook Pix/boleto | 25/11 | `conteudo/playbooks/` |
 | ☑ | Catálogo completo de playbooks e ações de prevenção (com `catalogo_id`) | 27/11 | `conteudo/playbooks/` |
-| ☐ | Conjunto-ouro de 30 relatos (inclui casos sem ataque e inconclusivos) | 30/11 | `conteudo/conjunto-ouro/` |
+| ☑ | Conjunto-ouro de 30 relatos (inclui casos sem ataque e inconclusivos) | 30/11 | `conteudo/conjunto-ouro/` |
 | ☐ | Conteúdo do chat guiado: perguntas fixas, orientações por família, textos de consentimento | 01–02/12 | `conteudo/chatbot/` |
 | ☐ | Texto de limites (orienta, não é parecer jurídico) | 03/12 | `conteudo/chatbot/` |
 | ☐ | Design visual (tokens + página de referência do resultado) | até 02/12 | `design/` |

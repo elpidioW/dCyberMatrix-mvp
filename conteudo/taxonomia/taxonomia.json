@@ -360,10 +360,10 @@
     "comportamento": [
       "No máximo uma rodada de perguntas; se a dúvida continuar, o Cartão mostra a pergunta pendente ou as duas hipóteses.",
       "Sem score de gravidade e sem norma citada.",
-      "Só as ações gerais do catálogo (GER-01 a GER-04).",
+      "Só as ações gerais do catálogo que valem para qualquer hipótese (GER-01 a GER-04) e, quando uma das hipóteses é site, domínio ou rede, GER-07 (acionar o provedor sem alterar nada).",
       "A confiança do modelo não é tratada como probabilidade calibrada: o limiar de 0,60 vale até a medição com o conjunto-ouro."
     ],
-    "acoes_permitidas": ["GER-01", "GER-02", "GER-03", "GER-04"],
+    "acoes_permitidas": ["GER-01", "GER-02", "GER-03", "GER-04", "GER-07"],
     "fonte": "Entrega 17/11, seção 4 (caso inconclusivo); Rascunho 16/11, seção 5; Proposta 24/11, seção 7"
   }
 }

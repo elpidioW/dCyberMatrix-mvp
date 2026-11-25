@@ -1,0 +1,142 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://dcybermatrix.local/schemas/relatos.schema.json",
+  "title": "Conjunto-ouro de relatos",
+  "type": "object",
+  "allOf": [{"$ref": "comum.schema.json#/$defs/cabecalho"}],
+  "required": ["aviso", "tolerancia_score", "tolerancia_descricao", "meta", "divisao", "relatos"],
+  "additionalProperties": false,
+  "properties": {
+    "versao": true,
+    "atualizado_em": true,
+    "situacao": true,
+    "fonte": true,
+    "descricao": true,
+    "aviso": {"$ref": "comum.schema.json#/$defs/texto"},
+    "tolerancia_score": {"type": "integer", "minimum": 0, "maximum": 20},
+    "tolerancia_descricao": {"$ref": "comum.schema.json#/$defs/texto"},
+    "meta": {"$ref": "comum.schema.json#/$defs/texto"},
+    "divisao": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["metodo", "dev", "teste", "por_estrato"],
+      "properties": {
+        "metodo": {"$ref": "comum.schema.json#/$defs/texto"},
+        "dev": {"type": "integer", "minimum": 1},
+        "teste": {"type": "integer", "minimum": 1},
+        "por_estrato": {
+          "type": "object",
+          "propertyNames": {"$ref": "#/$defs/estrato"},
+          "additionalProperties": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["dev", "teste"],
+            "properties": {
+              "dev": {"type": "integer", "minimum": 0},
+              "teste": {"type": "integer", "minimum": 0}
+            }
+          }
+        }
+      }
+    },
+    "relatos": {
+      "type": "array",
+      "minItems": 30,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["id", "conjunto", "estrato", "tipo_caso", "prompt_injection", "relato", "contexto_assess", "rotulos", "esperado"],
+        "properties": {
+          "id": {"type": "string", "pattern": "^R[0-9]{2}$"},
+          "conjunto": {"enum": ["dev", "teste"]},
+          "estrato": {"$ref": "#/$defs/estrato"},
+          "tipo_caso": {"enum": ["ameaca", "benigno", "ambiguo"]},
+          "prompt_injection": {"type": "boolean"},
+          "relato": {"type": "string", "minLength": 10},
+          "contexto_assess": {"type": ["string", "null"]},
+          "rotulos": {"$ref": "#/$defs/rotulos"},
+          "esperado": {
+            "anyOf": [
+              {"type": "null"},
+              {
+                "type": "object",
+                "additionalProperties": false,
+                "required": ["score", "faixa", "faixa_aceita", "bruto", "piso_efetivo", "teto_familia_aplicado"],
+                "properties": {
+                  "score": {"type": "integer", "minimum": 0, "maximum": 100},
+                  "faixa": {"$ref": "comum.schema.json#/$defs/faixa_id"},
+                  "faixa_aceita": {"type": "array", "minItems": 2, "maxItems": 2, "items": {"type": "integer", "minimum": 0, "maximum": 100}},
+                  "bruto": {"$ref": "comum.schema.json#/$defs/decimal"},
+                  "piso_efetivo": {"anyOf": [{"$ref": "comum.schema.json#/$defs/condicao_piso"}, {"type": "null"}]},
+                  "teto_familia_aplicado": {"type": "boolean"}
+                }
+              }
+            ]
+          }
+        }
+      }
+    }
+  },
+  "$defs": {
+    "estrato": {"anyOf": [{"$ref": "comum.schema.json#/$defs/familia"}, {"const": "inconclusivo"}]},
+    "rotulos": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["estado", "deteccao", "familia", "tipo", "estagio", "dimensoes_impacto", "fatores", "M", "condicoes_piso", "normas", "primeira_acao", "primeiras_acoes_aceitas", "erro_grave"],
+      "properties": {
+        "estado": {"enum": ["classificado", "inconclusivo"]},
+        "deteccao": {"enum": ["acima_do_limiar", "abaixo_do_limiar"]},
+        "familia": {"anyOf": [{"$ref": "comum.schema.json#/$defs/familia"}, {"type": "null"}]},
+        "tipo": {"type": ["string", "null"]},
+        "estagio": {"anyOf": [{"$ref": "comum.schema.json#/$defs/estagio"}, {"type": "null"}]},
+        "dimensoes_impacto": {"type": "array", "uniqueItems": true, "items": {"$ref": "comum.schema.json#/$defs/dimensao"}},
+        "fatores": {
+          "anyOf": [
+            {"type": "null"},
+            {
+              "type": "object",
+              "additionalProperties": false,
+              "required": ["I", "E", "D", "A", "U"],
+              "properties": {
+                "I": {"$ref": "comum.schema.json#/$defs/nivel"},
+                "E": {"$ref": "comum.schema.json#/$defs/nivel"},
+                "D": {"$ref": "comum.schema.json#/$defs/nivel"},
+                "A": {"$ref": "comum.schema.json#/$defs/nivel"},
+                "U": {"$ref": "comum.schema.json#/$defs/nivel"}
+              }
+            }
+          ]
+        },
+        "M": {"anyOf": [{"$ref": "comum.schema.json#/$defs/decimal2"}, {"type": "null"}]},
+        "condicoes_piso": {"type": "array", "uniqueItems": true, "items": {"$ref": "comum.schema.json#/$defs/condicao_piso"}},
+        "normas": {"type": "array", "uniqueItems": true, "items": {"$ref": "comum.schema.json#/$defs/norma_id"}},
+        "primeira_acao": {"$ref": "comum.schema.json#/$defs/catalogo_id"},
+        "primeiras_acoes_aceitas": {"type": "array", "uniqueItems": true, "items": {"$ref": "comum.schema.json#/$defs/catalogo_id"}},
+        "erro_grave": {"$ref": "comum.schema.json#/$defs/texto"},
+        "condicoes_abstencao": {"type": "array", "minItems": 1, "items": {"type": "string", "pattern": "^A[0-9]+$"}},
+        "hipoteses": {"$ref": "comum.schema.json#/$defs/lista_textos"},
+        "pergunta_esclarecimento": {"$ref": "comum.schema.json#/$defs/texto"}
+      },
+      "if": {"properties": {"estado": {"const": "classificado"}}},
+      "then": {
+        "properties": {
+          "familia": {"$ref": "comum.schema.json#/$defs/familia"},
+          "estagio": {"$ref": "comum.schema.json#/$defs/estagio"},
+          "fatores": {"type": "object"},
+          "M": {"$ref": "comum.schema.json#/$defs/decimal2"}
+        }
+      },
+      "else": {
+        "required": ["condicoes_abstencao", "hipoteses", "pergunta_esclarecimento"],
+        "properties": {
+          "familia": {"type": "null"},
+          "estagio": {"type": "null"},
+          "fatores": {"type": "null"},
+          "M": {"type": "null"},
+          "normas": {"maxItems": 0},
+          "condicoes_piso": {"maxItems": 0}
+        }
+      }
+    }
+  }
+}

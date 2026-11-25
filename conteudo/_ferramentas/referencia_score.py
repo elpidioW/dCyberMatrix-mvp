@@ -299,11 +299,14 @@ def esperado_caso_m(regra: Regra, perguntas: list[Mapping[str, Any]], entrada: M
 
 
 def faixa_aceita(regra: Regra, familia: str, score: int, condicoes: Iterable[str], tolerancia: int) -> list[int]:
-    """Faixa aceita do conjunto-ouro: score ± tolerância, respeitando pisos, teto e limites."""
+    """Faixa aceita do conjunto-ouro: score ± tolerância, respeitando pisos e limites.
+
+    Na família com teto (F0) qualquer valor até o teto é aceito, como no rascunho de 16/11.
+    """
     baixo = max([0, score - tolerancia] + [regra.pisos[c] for c in condicoes])
     alto = min(regra.limite, score + tolerancia)
     if familia == regra.teto_familia:
-        alto = min(alto, regra.teto_maximo)
+        alto = regra.teto_maximo
     return [min(baixo, score), max(alto, score)]
 
 
