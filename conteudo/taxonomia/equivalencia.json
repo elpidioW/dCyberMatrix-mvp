@@ -1,0 +1,10 @@
+{
+  "versao": "0.1.0",
+  "atualizado_em": "2026-11-24",
+  "situacao": "pendente",
+  "fonte": "PROGRESSO.md, seção 6, item 2 (duas taxonomias); demanda do Wallace de 26/11",
+  "descricao": "Tabela de equivalência entre a taxonomia F0–F8 (score, conjunto-ouro, protótipo) e a taxonomia do padrão Diego (Wiki). Vazia até a equipe decidir qual vale no MVP. TODO(wallace): preencher os mapeamentos.",
+  "taxonomia_origem": "F0-F8",
+  "taxonomia_destino": "padrao-diego-wiki",
+  "mapeamentos": []
+}

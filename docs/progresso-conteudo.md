@@ -8,6 +8,7 @@
 | Épico | Status | Commits | Como verificar | Pendências |
 |---|---|---|---|---|
 | E0 — Reconhecimento e estrutura | ☑ | `chore: estrutura inicial do repositório` | `ls conteudo/`; ler a seção "Divergências entre fontes" | respostas às dúvidas abaixo |
+| E1 — Taxonomia + schema | ☑ | `feat(conteudo): taxonomia v1` | `python conteudo/_ferramentas/validar.py` e `python -m pytest conteudo/_ferramentas/tests` | equivalência com o padrão Diego (Wallace); playbooks citados só são conferidos a partir do E3 |
 
 ## Decisões
 
@@ -18,6 +19,11 @@ Cada decisão foi tomada pela opção mais simples e conservadora quando as font
 | D01 | A proposta de 24/11 prevalece sobre 16/11 e 17/11 no que trata do M; a entrega de 17/11 prevalece sobre o rascunho de 16/11 no resto. | Ordem de precedência dada na abertura da sessão. |
 | D02 | Os ids das famílias são os códigos F0–F8 (nunca o nome por extenso). | O nome muda com a redação; o código não. A arquitetura já usa `familia_provavel: "F1"`. |
 | D03 | Criada a pasta `conteudo/normas/` com um índice das normas citadas (`normas.json`), cada uma com id estável. | Sem id, norma citada em ação, família ou relato não pode ser conferida. É um índice mínimo; o corpus completo com `registro_id` é do Jaime. |
+| D04 | Norma ausente dos Referenciais entra no índice com `nos_referenciais: false` e `verificar: true` (o schema obriga). Artigo cujo número não aparece nos Referenciais, mesmo com a lei citada lá (ex.: CP art. 154-A, pela Lei 12.737/2012), também fica com `verificar: true`. | Regra "norma só se estiver nos Referenciais" sem perder o rastro do que o protótipo cita. O back filtra pelo campo. |
+| D05 | Dimensão "dados pessoais" tem id `dados_pessoais`. | Id sem espaço e sem acento, estável para o contrato. |
+| D06 | Técnicas ATT&CK guardam a origem (`prototipo` ou `proposta`). | O rascunho de 16/11 separa o que veio do protótipo do que foi conferido depois; a distinção não pode se perder. |
+| D07 | Todo id citado dentro de texto (família, playbook, ação, pergunta, lacuna) é conferido pelo validador, não só os campos de referência. | Um "siga o PB-SEN" num texto quebra igual a um campo errado. O campo `relato` (fala simulada do usuário) fica fora da varredura. |
+| D08 | Referência a um tipo cujo arquivo ainda não está registrado no validador gera aviso, não erro; depois de registrado, vira erro. | Permite fechar um épico de cada vez sem desligar a checagem. No fim do E3 todos os tipos estão registrados. |
 
 ## Dúvidas para o Brunno
 

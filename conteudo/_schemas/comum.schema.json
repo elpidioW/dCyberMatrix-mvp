@@ -1,0 +1,45 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://dcybermatrix.local/schemas/comum.schema.json",
+  "title": "Definições comuns",
+  "$defs": {
+    "versao": {"type": "string", "pattern": "^[0-9]+[.][0-9]+[.][0-9]+$"},
+    "data": {"type": "string", "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$"},
+    "fonte": {"type": "string", "minLength": 5},
+    "situacao": {"enum": ["proposta", "validado", "pendente"]},
+    "texto": {"type": "string", "minLength": 1},
+    "lista_textos": {"type": "array", "items": {"$ref": "#/$defs/texto"}},
+    "familia": {"type": "string", "pattern": "^F[0-8]$"},
+    "estagio": {"type": "string", "pattern": "^E[0-4]$"},
+    "nivel": {"type": "integer", "minimum": 0, "maximum": 4},
+    "decimal2": {
+      "type": "string",
+      "pattern": "^[0-9]+[.][0-9]{2}$",
+      "description": "Número decimal com duas casas, escrito como texto para não ser lido como ponto flutuante."
+    },
+    "decimal": {
+      "type": "string",
+      "pattern": "^-?[0-9]+([.][0-9]+)?$",
+      "description": "Número decimal exato escrito como texto."
+    },
+    "norma_id": {"type": "string", "pattern": "^[A-Z0-9]+(-[A-Z0-9]+)*$"},
+    "catalogo_id": {"type": "string", "pattern": "^((PIX|SEN|RAN|VAZ)-[CIVN][0-9]{2}|GER-N?[0-9]{2}|PV-[0-9]{2})$"},
+    "playbook_id": {"type": "string", "pattern": "^PB-[A-Z]+(-[A-Z]+)*$"},
+    "pergunta_id": {"type": "string", "pattern": "^Q[0-9]{2}$"},
+    "lacuna_id": {"type": "string", "pattern": "^L[0-9]{2}$"},
+    "faixa_id": {"enum": ["baixo", "moderado", "alto", "critico"]},
+    "dimensao": {"enum": ["confidencialidade", "integridade", "disponibilidade", "financeiro", "dados_pessoais"]},
+    "condicao_piso": {"enum": ["ransomware_ativo", "vazamento_sensivel_confirmado", "perda_financeira_em_andamento"]},
+    "cabecalho": {
+      "type": "object",
+      "required": ["versao", "atualizado_em", "situacao", "fonte"],
+      "properties": {
+        "versao": {"$ref": "#/$defs/versao"},
+        "atualizado_em": {"$ref": "#/$defs/data"},
+        "situacao": {"$ref": "#/$defs/situacao"},
+        "fonte": {"$ref": "#/$defs/fonte"},
+        "descricao": {"$ref": "#/$defs/texto"}
+      }
+    }
+  }
+}
