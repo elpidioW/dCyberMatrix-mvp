@@ -11,7 +11,7 @@ Branch `feat/design-v1`. Responsável: Brunno. Entrega em `design/`; nada em `fr
 | E2 — Componentes | ☑ | `feat(design): componentes` | Abrir `design/componentes.html` no navegador; botão "Tema escuro" no topo | — |
 | E3 — Telas | ☑ | `feat(design): telas de referência` | Abrir `design/telas/chat.html` e seguir os links do rodapé (incidente, acompanhamento, Assess) | Textos de consentimento e de limites definitivos (`conteudo/chatbot/`, demanda de 01–03/12) |
 | E4 — Validação | ☑ | `test(design): validação` | `cd design/_ferramentas && npm run verificar` (contraste + autoteste com defeitos injetados + 20 combinações página × tema × largura); capturas em `design/capturas/depois/` | — |
-| E5 — Fechamento | ☐ | — | — | — |
+| E5 — Fechamento | ☑ | `docs: guia de design` | Ler `docs/design.md` e `design/README.md` | Decisões da equipe (seção "Dúvidas para o Brunno") |
 
 ## Decisões
 
@@ -19,9 +19,9 @@ Branch `feat/design-v1`. Responsável: Brunno. Entrega em `design/`; nada em `fr
 |---|---|---|
 | D1 | A branch `feat/design-v1` foi avançada por fast-forward até `origin/main` antes do E0 | Ela não tinha commits próprios e estava antes do merge do conteúdo; sem isso, `conteudo/` e `PROGRESSO.md` não existiam na branch |
 | D2 | Capturas das referências não entram no repositório | São imagens de sites de terceiros; a análise em texto basta e evita redistribuir marca alheia |
+| D3 | Ferramentas em Node com Playwright 1.65.1 fixado (`design/_ferramentas/package.json` + lock) | É a versão cujo Chromium (rev. 1255) já está instalado na máquina; sem download extra |
 | D4 | Cores declaradas uma vez com `light-dark(claro, escuro)` | O protótipo repete o bloco escuro duas vezes; com uma declaração por token não há como os temas divergirem. Suporte: Chrome/Edge 123+, Firefox 120+, Safari 17.5+ |
 | D5 | Régua decorativa (`--cor-regua`) separada da borda de controle (`--cor-borda-controle`) | WCAG 1.4.11 exige 3:1 só para o limite de controles; réguas de tabela a 3:1 ficariam pesadas. O script confere só a borda de controle |
-| D3 | Ferramentas em Node com Playwright 1.65.1 fixado (`design/_ferramentas/package.json` + lock) | É a versão cujo Chromium (rev. 1255) já está instalado na máquina; sem download extra |
 | D6 | Classes com prefixo `dc-` e nomes em português | O front importa `componentes.css` como está; o prefixo evita colisão com o CSS da equipe |
 | D7 | Selo de faixa com 4 segmentos crescentes (1 aceso = baixo … 4 = crítico); inconclusivo com segmentos tracejados | Forma ordinal: a ordem se lê sem cor, em escala de cinza e por quem tem daltonismo |
 | D8 | "Feito" é risco + cor secundária, nunca verde | No protótipo o verde era ao mesmo tempo "risco baixo" e "concluído" |
