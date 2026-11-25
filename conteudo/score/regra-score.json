@@ -1,0 +1,131 @@
+{
+  "versao": "1.0.0",
+  "atualizado_em": "2026-11-24",
+  "situacao": "proposta",
+  "fonte": "Entrega Taxonomia v1.0 e Score (17/11/2026), seção 5; Rascunho Taxonomia v1 (16/11/2026), seção 6; Proposta Score e Fator M (24/11/2026), seções 2, 3 e 8",
+  "descricao": "Regra determinística do score de risco (0 a 100) e do fator M. Todos os números decimais estão escritos como texto e devem ser lidos como decimal exato, nunca como ponto flutuante.",
+  "formula": "score = min(100; 25 × (0,30·I + 0,25·E + 0,20·D + 0,15·A + 0,10·U) × M)",
+  "multiplicador_escala": "25",
+  "fatores": [
+    {
+      "id": "I",
+      "nome": "Impacto potencial",
+      "peso": "0.30",
+      "mede": "Pior dano plausível para o tipo de ameaça.",
+      "niveis": [
+        {"valor": 0, "criterio": "Sem ameaça (F0).", "origem": "prototipo"},
+        {"valor": 1, "criterio": "Incômodo sem dano direto: ameaça genérica sem prova, alerta de vulnerabilidade sem exploração.", "origem": "proposta"},
+        {"valor": 2, "criterio": "Phishing genérico, spam malicioso.", "origem": "prototipo"},
+        {"valor": 3, "criterio": "Conta ou credencial comprometida; fraude de pagamento de valor limitado (inclui BEC com pagamento que não compromete a operação); site alterado; vazamento de dados comuns.", "origem": "proposta"},
+        {"valor": 4, "criterio": "Ransomware, wiper, BEC com pagamento que compromete a operação da empresa.", "origem": "prototipo"}
+      ],
+      "fonte": "Rascunho 16/11, seção 6.3; Proposta 24/11, seção 6, decisão 10 (I do BEC)"
+    },
+    {
+      "id": "E",
+      "nome": "Estágio",
+      "peso": "0.25",
+      "mede": "Quanto do dano já ocorreu. É o número do estágio da taxonomia (E0 = 0 … E4 = 4).",
+      "niveis": [
+        {"valor": 0, "criterio": "E0 — sem interação.", "origem": "prototipo"},
+        {"valor": 1, "criterio": "E1 — tentativa recebida.", "origem": "proposta"},
+        {"valor": 2, "criterio": "E2 — clique ou download.", "origem": "prototipo"},
+        {"valor": 3, "criterio": "E3 — comprometimento confirmado.", "origem": "proposta"},
+        {"valor": 4, "criterio": "E4 — impacto materializado.", "origem": "prototipo"}
+      ],
+      "fonte": "Rascunho 16/11, seção 6.3; Entrega 17/11, seção 5.3"
+    },
+    {
+      "id": "D",
+      "nome": "Dados pessoais",
+      "peso": "0.20",
+      "mede": "Volume e sensibilidade dos dados de titulares expostos. Mede os dados expostos, não a credencial em si: senha digitada de uma caixa de e-mail com dados comuns vale 2.",
+      "niveis": [
+        {"valor": 0, "criterio": "Nenhum dado pessoal.", "origem": "prototipo"},
+        {"valor": 1, "criterio": "Dado pessoal mínimo e de baixo risco (nome e contato comercial de poucas pessoas).", "origem": "proposta"},
+        {"valor": 2, "criterio": "Dados pessoais comuns.", "origem": "prototipo"},
+        {"valor": 3, "criterio": "Dados comuns de muitos titulares, ou acesso provável e não confirmado a dados do nível 4.", "origem": "proposta"},
+        {"valor": 4, "criterio": "Dados sensíveis, de crianças, adolescentes ou idosos, financeiros, de autenticação ou em larga escala.", "origem": "prototipo"}
+      ],
+      "fonte": "Rascunho 16/11, seção 6.3; Proposta 24/11, seção 6, decisão 10 (D da senha)"
+    },
+    {
+      "id": "A",
+      "nome": "Alcance",
+      "peso": "0.15",
+      "mede": "Quantas pessoas, contas ou sistemas foram afetados.",
+      "niveis": [
+        {"valor": 0, "criterio": "Nenhum ativo afetado.", "origem": "prototipo"},
+        {"valor": 1, "criterio": "Uma pessoa, uma conta ou um equipamento.", "origem": "proposta"},
+        {"valor": 2, "criterio": "Um setor ou alguns equipamentos.", "origem": "prototipo"},
+        {"valor": 3, "criterio": "Servidor ou sistema central, ou vários setores.", "origem": "proposta"},
+        {"valor": 4, "criterio": "Organização inteira, clientes ou terceiros.", "origem": "prototipo"}
+      ],
+      "fonte": "Rascunho 16/11, seção 6.3"
+    },
+    {
+      "id": "U",
+      "nome": "Urgência",
+      "peso": "0.10",
+      "mede": "Janela de tempo para agir.",
+      "niveis": [
+        {"valor": 0, "criterio": "Fato antigo e encerrado.", "origem": "prototipo"},
+        {"valor": 1, "criterio": "Sem prazo; orientação.", "origem": "proposta"},
+        {"valor": 2, "criterio": "Ação recomendada em até 72 h.", "origem": "prototipo"},
+        {"valor": 3, "criterio": "Ação recomendada em até 24 h.", "origem": "proposta"},
+        {"valor": 4, "criterio": "Janela de horas (Pix recém-enviado, cifragem em curso).", "origem": "prototipo"}
+      ],
+      "fonte": "Rascunho 16/11, seção 6.3"
+    }
+  ],
+  "pisos": [
+    {"condicao": "ransomware_ativo", "descricao": "Ransomware ativo", "minimo": 80, "fonte": "Entrega 17/11, seção 5.4"},
+    {"condicao": "vazamento_sensivel_confirmado", "descricao": "Vazamento confirmado de dados sensíveis", "minimo": 70, "fonte": "Entrega 17/11, seção 5.4"},
+    {"condicao": "perda_financeira_em_andamento", "descricao": "Perda financeira em andamento", "minimo": 60, "fonte": "Entrega 17/11, seção 5.4"}
+  ],
+  "teto_familia": {"familia": "F0", "maximo": 15, "fonte": "Entrega 17/11, seção 5.4"},
+  "limite_maximo": 100,
+  "faixas": [
+    {"id": "baixo", "nome": "Baixo", "minimo": 0, "maximo": 29, "comportamento": "Orientação e prevenção; sem prazo.", "fonte": "Entrega 17/11, seção 5.4"},
+    {"id": "moderado", "nome": "Moderado", "minimo": 30, "maximo": 54, "comportamento": "Plano de ação em até 72 h.", "fonte": "Entrega 17/11, seção 5.4"},
+    {"id": "alto", "nome": "Alto", "minimo": 55, "maximo": 79, "comportamento": "\"Faça agora\" em destaque e prazos legais.", "fonte": "Entrega 17/11, seção 5.4"},
+    {"id": "critico", "nome": "Crítico", "minimo": 80, "maximo": 100, "comportamento": "Alerta no topo e oferta de apoio humano.", "fonte": "Entrega 17/11, seção 5.4"}
+  ],
+  "ordem_calculo": ["formula", "arredondamento", "pisos", "teto_familia", "limite_maximo"],
+  "ordem_calculo_fonte": "Proposta 24/11, seção 2",
+  "arredondamento": {
+    "score": {"casas": 0, "modo": "ROUND_HALF_UP"},
+    "fator_m": {"casas": 2, "modo": "ROUND_HALF_UP"},
+    "aritmetica": "decimal exata",
+    "proibido": ["ponto flutuante (float, double, Number do JavaScript)", "round() do Python (arredonda meio para o par: 62,5 vira 62)", "toFixed() do JavaScript (erra em valores como 0,915)"],
+    "fonte": "Rascunho 16/11, seção 6.4; Proposta 24/11, seção 8"
+  },
+  "fator_m": {
+    "formula": "M = 1,15 − 0,25 × m",
+    "base": "1.15",
+    "coeficiente": "0.25",
+    "minimo": "0.90",
+    "maximo": "1.15",
+    "sem_formulario": "1.00",
+    "nota_por_nivel": "nível ÷ 4; \"Não sei\" vale 0 e conta como respondida; \"Não se aplica\" sai da conta",
+    "m": "soma(peso × nota) ÷ soma(peso), sobre as perguntas respondidas; m não é arredondado antes de calcular M",
+    "cobertura_minima_percentual": 80,
+    "cobertura_descricao": "respondidas ÷ aplicáveis, em que aplicáveis = perguntas apresentadas menos \"Não se aplica\". Abaixo de 80%, M = 1,00.",
+    "validade_dias": 180,
+    "validade_descricao": "Formulário com mais de 180 dias: M = 1,00 até refazer. Com exatamente 180 dias ainda vale.",
+    "piso_lacuna_critica": "1.05",
+    "lacuna_critica": "Pergunta crítica respondida com nível 0, nível 1 ou \"Não sei\".",
+    "piso_so_nas_familias_ligadas": true,
+    "piso_descricao": "O piso de 1,05 vale só quando a família do incidente está entre as famílias da pergunta crítica com lacuna.",
+    "limiar_camada_2": "0.40",
+    "camadas_descricao": "Com m ≥ 0,40 na triagem (camada 1), o formulário oferece a camada 2 e o M é recalculado com todas as perguntas apresentadas.",
+    "quem_tem_m": "O M é da organização. Pessoa física ou usuário sem empresa: M = 1,00.",
+    "fonte": "Proposta 24/11, seção 3 (passos 1 a 7), seção 6 (decisões 2, 4, 5, 6 e 7) e seção 8"
+  },
+  "confianca_deteccao": {
+    "limiar": "0.60",
+    "provisorio": true,
+    "regra": "A confiança da detecção (classificador) e o score de risco são números separados e nunca se multiplicam. Abaixo do limiar, o caso não recebe score de gravidade: sai F0 ou inconclusivo, conforme a taxonomia (abstenção).",
+    "fonte": "Proposta 24/11, seção 7; Entrega 17/11, seção 4"
+  }
+}

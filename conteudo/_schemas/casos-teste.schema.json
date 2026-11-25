@@ -1,0 +1,157 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://dcybermatrix.local/schemas/casos-teste.schema.json",
+  "title": "Casos de teste do score e do fator M",
+  "type": "object",
+  "allOf": [{"$ref": "comum.schema.json#/$defs/cabecalho"}],
+  "required": ["regra", "casos_score", "casos_m"],
+  "additionalProperties": false,
+  "properties": {
+    "versao": true,
+    "atualizado_em": true,
+    "situacao": true,
+    "fonte": true,
+    "descricao": true,
+    "regra": {"const": "score/regra-score.json"},
+    "casos_score": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["id", "descricao", "origem", "entrada", "esperado"],
+        "properties": {
+          "id": {"type": "string", "pattern": "^S-[A-Z0-9-]+$"},
+          "descricao": {"$ref": "comum.schema.json#/$defs/texto"},
+          "origem": {"$ref": "comum.schema.json#/$defs/texto"},
+          "entrada": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["familia", "fatores", "M", "condicoes"],
+            "properties": {
+              "familia": {"$ref": "comum.schema.json#/$defs/familia"},
+              "fatores": {"$ref": "#/$defs/fatores"},
+              "M": {"$ref": "comum.schema.json#/$defs/decimal2"},
+              "condicoes": {"type": "array", "uniqueItems": true, "items": {"$ref": "comum.schema.json#/$defs/condicao_piso"}}
+            }
+          },
+          "esperado": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["soma_ponderada", "bruto", "arredondado", "pisos_acionados", "piso_efetivo", "teto_familia_aplicado", "limite_aplicado", "final", "faixa"],
+            "properties": {
+              "soma_ponderada": {"$ref": "comum.schema.json#/$defs/decimal"},
+              "bruto": {"$ref": "comum.schema.json#/$defs/decimal"},
+              "arredondado": {"type": "integer", "minimum": 0},
+              "pisos_acionados": {"type": "array", "items": {"$ref": "comum.schema.json#/$defs/condicao_piso"}},
+              "piso_efetivo": {"anyOf": [{"$ref": "comum.schema.json#/$defs/condicao_piso"}, {"type": "null"}]},
+              "teto_familia_aplicado": {"type": "boolean"},
+              "limite_aplicado": {"type": "boolean"},
+              "final": {"type": "integer", "minimum": 0, "maximum": 100},
+              "faixa": {"$ref": "comum.schema.json#/$defs/faixa_id"}
+            }
+          },
+          "valor_da_fonte": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["final", "faixa"],
+            "properties": {
+              "final": {"type": "integer", "minimum": 0, "maximum": 100},
+              "faixa": {"$ref": "comum.schema.json#/$defs/faixa_id"}
+            }
+          }
+        }
+      }
+    },
+    "casos_m": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["id", "descricao", "origem", "entrada"],
+        "properties": {
+          "id": {"type": "string", "pattern": "^M-[A-Za-z0-9-]+$"},
+          "descricao": {"$ref": "comum.schema.json#/$defs/texto"},
+          "origem": {"$ref": "comum.schema.json#/$defs/texto"},
+          "entrada": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["familia", "formulario"],
+            "properties": {
+              "familia": {"$ref": "comum.schema.json#/$defs/familia"},
+              "formulario": {
+                "anyOf": [
+                  {"type": "null"},
+                  {
+                    "type": "object",
+                    "additionalProperties": false,
+                    "required": ["idade_dias", "respostas"],
+                    "properties": {
+                      "idade_dias": {"type": "integer", "minimum": 0},
+                      "apresentadas": {"type": "array", "uniqueItems": true, "items": {"$ref": "comum.schema.json#/$defs/pergunta_id"}},
+                      "respostas": {
+                        "type": "object",
+                        "propertyNames": {"$ref": "comum.schema.json#/$defs/pergunta_id"},
+                        "additionalProperties": {"anyOf": [{"$ref": "comum.schema.json#/$defs/nivel"}, {"enum": ["nao_sei", "nao_se_aplica"]}]}
+                      }
+                    }
+                  }
+                ]
+              }
+            }
+          },
+          "esperado": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["M", "motivo", "m", "aplicaveis", "respondidas", "niveis_funcao", "lacunas_criticas", "piso_aplicado_por", "camada_2_liberada"],
+            "properties": {
+              "M": {"$ref": "comum.schema.json#/$defs/decimal2"},
+              "motivo": {"enum": ["calculado", "sem_formulario", "vencido", "cobertura_insuficiente"]},
+              "m": {"anyOf": [{"$ref": "comum.schema.json#/$defs/decimal2"}, {"type": "null"}]},
+              "aplicaveis": {"type": "integer", "minimum": 0},
+              "respondidas": {"type": "integer", "minimum": 0},
+              "niveis_funcao": {
+                "anyOf": [
+                  {"type": "null"},
+                  {
+                    "type": "object",
+                    "additionalProperties": false,
+                    "required": ["GV", "ID", "PR", "DE", "RS", "RC"],
+                    "patternProperties": {"^(GV|ID|PR|DE|RS|RC)$": {"anyOf": [{"$ref": "comum.schema.json#/$defs/decimal2"}, {"type": "null"}]}}
+                  }
+                ]
+              },
+              "lacunas_criticas": {"type": "array", "items": {"$ref": "comum.schema.json#/$defs/pergunta_id"}},
+              "piso_aplicado_por": {"type": "array", "items": {"$ref": "comum.schema.json#/$defs/pergunta_id"}},
+              "camada_2_liberada": {"type": "boolean"}
+            }
+          },
+          "valor_da_fonte": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["M"],
+            "properties": {
+              "M": {"$ref": "comum.schema.json#/$defs/decimal2"},
+              "m": {"$ref": "comum.schema.json#/$defs/decimal2"}
+            }
+          }
+        }
+      }
+    }
+  },
+  "$defs": {
+    "fatores": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["I", "E", "D", "A", "U"],
+      "properties": {
+        "I": {"$ref": "comum.schema.json#/$defs/nivel"},
+        "E": {"$ref": "comum.schema.json#/$defs/nivel"},
+        "D": {"$ref": "comum.schema.json#/$defs/nivel"},
+        "A": {"$ref": "comum.schema.json#/$defs/nivel"},
+        "U": {"$ref": "comum.schema.json#/$defs/nivel"}
+      }
+    }
+  }
+}

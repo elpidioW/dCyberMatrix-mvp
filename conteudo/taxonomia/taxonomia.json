@@ -1,0 +1,369 @@
+{
+  "versao": "1.0.0",
+  "atualizado_em": "2026-11-24",
+  "situacao": "proposta",
+  "fonte": "Entrega Taxonomia v1.0 e Score (17/11/2026), seções 2 a 4; Rascunho Taxonomia v1 (16/11/2026), seções 2 a 5",
+  "descricao": "Rótulos de cada relato: uma família principal (F0–F8), um estágio (E0–E4) e uma ou mais dimensões de impacto. Usada pelo classificador de família como conjunto fechado de saídas e pelo back para validar o que a pipeline devolve.",
+  "estagios": [
+    {
+      "codigo": "E0",
+      "valor": 0,
+      "nome": "Sem interação",
+      "como_o_usuario_descreve": ["Vi uma notícia", "Quero saber se é seguro", "Dúvida geral"],
+      "fonte": "Entrega 17/11, seção 2"
+    },
+    {
+      "codigo": "E1",
+      "valor": 1,
+      "nome": "Tentativa recebida",
+      "definicao": "A mensagem, ligação ou cobrança chegou, mas ninguém clicou, respondeu nem pagou.",
+      "como_o_usuario_descreve": ["Recebi", "Me ligaram", "Chegou um e-mail"],
+      "fonte": "Entrega 17/11, seção 2; Rascunho 16/11, seção 2"
+    },
+    {
+      "codigo": "E2",
+      "valor": 2,
+      "nome": "Interação (clique, download)",
+      "definicao": "Alguém clicou, abriu o anexo, baixou ou respondeu, sem senha digitada nem programa executado confirmado.",
+      "como_o_usuario_descreve": ["Cliquei", "Abri o anexo", "Baixei", "Respondi"],
+      "fonte": "Entrega 17/11, seção 2; Rascunho 16/11, seção 2"
+    },
+    {
+      "codigo": "E3",
+      "valor": 3,
+      "nome": "Comprometimento confirmado",
+      "definicao": "Senha digitada, programa malicioso executado ou acesso indevido confirmado.",
+      "como_o_usuario_descreve": ["Digitei a senha", "Instalei o app", "Entraram na conta"],
+      "fonte": "Entrega 17/11, seção 2; Rascunho 16/11, seção 2"
+    },
+    {
+      "codigo": "E4",
+      "valor": 4,
+      "nome": "Impacto materializado",
+      "definicao": "Perda financeira, arquivos cifrados ou dados divulgados.",
+      "como_o_usuario_descreve": ["Paguei", "Sumiu o dinheiro", "Arquivos travados", "Os dados estão num grupo"],
+      "fonte": "Entrega 17/11, seção 2; Rascunho 16/11, seção 2"
+    }
+  ],
+  "dimensoes_impacto": [
+    {"id": "confidencialidade", "nome": "Confidencialidade", "fonte": "Entrega 17/11, seção 2"},
+    {"id": "integridade", "nome": "Integridade", "fonte": "Entrega 17/11, seção 2"},
+    {"id": "disponibilidade", "nome": "Disponibilidade", "fonte": "Entrega 17/11, seção 2"},
+    {"id": "financeiro", "nome": "Financeiro", "aciona": "Playbook PB-PIX-BOLETO quando o estágio é E4", "fonte": "Entrega 17/11, seção 2; Rascunho Pix/Boleto 16/11, seção 1"},
+    {"id": "dados_pessoais", "nome": "Dados pessoais", "aciona": "Análise da LGPD (normas LGPD-ART46 e LGPD-ART48)", "fonte": "Entrega 17/11, seção 2"}
+  ],
+  "familias": [
+    {
+      "codigo": "F1",
+      "nome": "Engenharia social e fraude",
+      "definicao": "Alguém se passa por pessoa, empresa ou órgão de confiança para levar a vítima a clicar, informar dados, pagar ou instalar algo. O ataque é à pessoa, não ao sistema.",
+      "exemplos": ["Phishing", "Smishing", "Vishing", "Quishing", "BEC", "Falso fornecedor", "Falso suporte", "Deepfake"],
+      "sinais_tipicos": [
+        "Urgência para agir",
+        "Remetente parecido com um conhecido",
+        "Pedido de senha ou de código",
+        "Troca de dados bancários",
+        "QR code inesperado",
+        "\"O fornecedor mudou de banco\"",
+        "Ligação do \"suporte\" pedindo código",
+        "Voz ou vídeo de parente pedindo dinheiro"
+      ],
+      "fronteiras": [
+        {"quando": "A conta já foi acessada por terceiro", "familia": "F3"},
+        {"quando": "A vítima instalou um programa e o equipamento mostra efeito de malware", "familia": "F2"},
+        {"quando": "Fraude no meio de pagamento sem personificação identificável", "familia": "F7"},
+        {"quando": "Ameaça ou chantagem (\"pague ou divulgo\")", "familia": "F8"},
+        {"quando": "Propaganda legítima, sem pedido de ação", "familia": "F0"}
+      ],
+      "estagios_tipicos": ["E1", "E2", "E3", "E4"],
+      "attack": {
+        "taticas": ["Initial Access", "Resource Development"],
+        "tecnicas": [
+          {"id": "T1566", "nome": "Phishing", "origem": "prototipo"},
+          {"id": "T1566.001", "nome": "Spearphishing Attachment", "origem": "proposta"},
+          {"id": "T1566.002", "nome": "Spearphishing Link", "origem": "prototipo"},
+          {"id": "T1566.003", "nome": "Spearphishing via Service", "origem": "proposta"},
+          {"id": "T1566.004", "nome": "Spearphishing Voice", "origem": "proposta"},
+          {"id": "T1598", "nome": "Phishing for Information", "origem": "proposta"},
+          {"id": "T1204", "nome": "User Execution", "origem": "proposta"}
+        ]
+      },
+      "normas": ["CP-ART171-P2A", "CP-ART307", "CP-ART154A", "LGPD-ART46", "LGPD-ART47"],
+      "playbooks": ["PB-SEN", "PB-PIX-BOLETO"],
+      "fonte": "Entrega 17/11, seção 3; Rascunho 16/11, seção 3 (F1)"
+    },
+    {
+      "codigo": "F2",
+      "nome": "Código malicioso",
+      "definicao": "Um programa malicioso foi executado ou está ativo em equipamento da organização, causando cifragem, roubo de dados, controle remoto ou uso indevido de recursos.",
+      "exemplos": ["Ransomware", "Infostealer", "Trojan bancário", "Acesso remoto indevido (RAT)", "Cryptojacking", "Wiper"],
+      "sinais_tipicos": [
+        "Arquivos com extensão trocada",
+        "Nota de resgate",
+        "Lentidão",
+        "Antivírus desativado",
+        "App instalado fora da loja oficial",
+        "Tela do banco \"diferente\"",
+        "Mouse se mexendo sozinho"
+      ],
+      "fronteiras": [
+        {"quando": "Anexo ou link malicioso recebido e não aberto", "familia": "F1"},
+        {"quando": "Site da empresa alterado ou com plugin malicioso, sem malware nas máquinas", "familia": "F5"},
+        {"quando": "Senha roubada usada para entrar na conta, sem sinal de malware no equipamento", "familia": "F3"},
+        {"quando": "Ameaça de divulgar dados, sem cifragem nem malware", "familia": "F8"}
+      ],
+      "estagios_tipicos": ["E2", "E3", "E4"],
+      "attack": {
+        "taticas": ["Execution", "Impact"],
+        "tecnicas": [
+          {"id": "T1486", "nome": "Data Encrypted for Impact", "origem": "prototipo"},
+          {"id": "T1204.002", "nome": "Malicious File", "origem": "proposta"},
+          {"id": "T1485", "nome": "Data Destruction", "origem": "proposta"},
+          {"id": "T1496", "nome": "Resource Hijacking", "origem": "proposta"},
+          {"id": "T1219", "nome": "Remote Access Tools", "origem": "proposta"},
+          {"id": "T1056", "nome": "Input Capture", "origem": "proposta"},
+          {"id": "T1555", "nome": "Credentials from Password Stores", "origem": "proposta"}
+        ]
+      },
+      "normas": ["CP-ART154A", "CP-ART158", "LGPD-ART46", "LGPD-ART48", "LGPD-ART49", "ANPD-RES15-2024"],
+      "playbooks": ["PB-RAN"],
+      "fonte": "Entrega 17/11, seção 3; Rascunho 16/11, seção 3 (F2)"
+    },
+    {
+      "codigo": "F3",
+      "nome": "Abuso de contas e credenciais",
+      "definicao": "Um terceiro usa, tenta usar ou tomou o controle de uma conta legítima (e-mail, rede social, banco, sistema) com a senha, a sessão ou o número de telefone da vítima.",
+      "exemplos": ["Invasão de conta", "Credential stuffing", "Força bruta", "MFA fatigue", "SIM swap", "Roubo de sessão"],
+      "sinais_tipicos": [
+        "Login desconhecido",
+        "Senha trocada sem pedido",
+        "Notificações de verificação em série",
+        "Chip do celular sem sinal de repente",
+        "Contatos recebendo pedido de dinheiro em seu nome",
+        "E-mails sumindo ou sendo encaminhados sozinhos"
+      ],
+      "fronteiras": [
+        {"quando": "Página falsa recebida, senha não digitada", "familia": "F1"},
+        {"quando": "Perfil falso criado em nome da empresa, com a conta verdadeira sob controle", "familia": "F8"},
+        {"quando": "Funcionário que abusa do próprio acesso", "familia": "F4"}
+      ],
+      "estagios_tipicos": ["E1", "E3", "E4"],
+      "attack": {
+        "taticas": ["Credential Access", "Persistence"],
+        "tecnicas": [
+          {"id": "T1078", "nome": "Valid Accounts", "origem": "prototipo"},
+          {"id": "T1110", "nome": "Brute Force", "origem": "proposta"},
+          {"id": "T1110.004", "nome": "Credential Stuffing", "origem": "proposta"},
+          {"id": "T1621", "nome": "Multi-Factor Authentication Request Generation", "origem": "proposta"},
+          {"id": "T1539", "nome": "Steal Web Session Cookie", "origem": "proposta"},
+          {"id": "T1111", "nome": "Multi-Factor Authentication Interception", "origem": "proposta"},
+          {"id": "T1114.003", "nome": "Email Forwarding Rule", "origem": "proposta"},
+          {"id": "T1451", "nome": "SIM Card Swap", "origem": "proposta"}
+        ]
+      },
+      "normas": ["CP-ART154A", "LGPD-ART46", "ANPD-RES15-2024"],
+      "playbooks": ["PB-SEN"],
+      "fonte": "Entrega 17/11, seção 3; Rascunho 16/11, seção 3 (F3)"
+    },
+    {
+      "codigo": "F4",
+      "nome": "Vazamento e exposição de dados",
+      "definicao": "Dados da organização, de clientes ou de funcionários ficaram acessíveis a quem não deveria, por ação de terceiro, de pessoa interna ou por erro.",
+      "exemplos": ["Vazamento", "Exfiltração", "Planilha ou pasta exposta", "Envio ao destinatário errado", "Ex-funcionário com cópia de dados"],
+      "sinais_tipicos": [
+        "Dados da empresa em fórum ou grupo",
+        "Cliente avisando",
+        "E-mail enviado ao destinatário errado",
+        "Planilha com \"qualquer pessoa com o link\"",
+        "Ex-funcionário com cópia da base de clientes"
+      ],
+      "fronteiras": [
+        {"quando": "Dados cifrados por ransomware, sem evidência de cópia", "familia": "F2"},
+        {"quando": "Ameaça de expor dados, sem exposição confirmada", "familia": "F8"},
+        {"quando": "Exposição de imagem íntima de pessoa", "familia": "F8"},
+        {"quando": "E-mail da pessoa apareceu em vazamento de outro site e houve tentativa de acesso", "familia": "F3"}
+      ],
+      "estagios_tipicos": ["E3", "E4"],
+      "attack": {
+        "taticas": ["Exfiltration", "Collection"],
+        "tecnicas": [
+          {"id": "T1567", "nome": "Exfiltration Over Web Service", "origem": "proposta"},
+          {"id": "T1048", "nome": "Exfiltration Over Alternative Protocol", "origem": "proposta"},
+          {"id": "T1530", "nome": "Data from Cloud Storage", "origem": "proposta"},
+          {"id": "T1213", "nome": "Data from Information Repositories", "origem": "proposta"}
+        ]
+      },
+      "normas": ["LGPD-ART46", "LGPD-ART48", "LGPD-ART44", "ANPD-RES15-2024", "CP-ART154A", "MARCO-CIVIL", "DEC-8771-2016"],
+      "playbooks": ["PB-VAZ"],
+      "fonte": "Entrega 17/11, seção 3; Rascunho 16/11, seção 3 (F4)"
+    },
+    {
+      "codigo": "F5",
+      "nome": "Exploração de aplicações",
+      "definicao": "Uma falha técnica em site, sistema, plugin ou fornecedor de software foi (ou pode ter sido) explorada para alterar, acessar ou controlar a aplicação.",
+      "exemplos": ["SQL injection", "XSS", "Falha conhecida não corrigida", "Plugin malicioso", "Cadeia de suprimentos"],
+      "sinais_tipicos": [
+        "Site alterado",
+        "Usuários administradores novos",
+        "Alerta de fornecedor",
+        "Loja virtual redirecionando para outro site",
+        "Aviso do provedor de hospedagem"
+      ],
+      "fronteiras": [
+        {"quando": "Site fora do ar por excesso de acessos, sem alteração de conteúdo", "familia": "F6"},
+        {"quando": "Acesso ao painel com senha válida roubada", "familia": "F3"},
+        {"quando": "Aviso de atualização do fabricante, sem sinal de exploração", "familia": "F0"}
+      ],
+      "estagios_tipicos": ["E0", "E3", "E4"],
+      "attack": {
+        "taticas": ["Initial Access", "Persistence"],
+        "tecnicas": [
+          {"id": "T1190", "nome": "Exploit Public-Facing Application", "origem": "prototipo"},
+          {"id": "T1195", "nome": "Supply Chain Compromise", "origem": "proposta"},
+          {"id": "T1505.003", "nome": "Web Shell", "origem": "proposta"}
+        ]
+      },
+      "normas": ["CP-ART154A", "LGPD-ART46", "LGPD-ART49"],
+      "playbooks": [],
+      "fonte": "Entrega 17/11, seção 3; Rascunho 16/11, seção 3 (F5)"
+    },
+    {
+      "codigo": "F6",
+      "nome": "Indisponibilidade e rede",
+      "definicao": "Um serviço, site ou conexão da organização ficou indisponível, foi desviado ou interceptado por ação sobre a rede ou sobre o endereço do site (DNS).",
+      "exemplos": ["DDoS", "Sequestro de DNS", "Desfiguração de site", "Wi-Fi falso", "Interceptação de tráfego"],
+      "sinais_tipicos": [
+        "Site fora do ar",
+        "Endereço do site levando a outro lugar",
+        "Certificado inválido",
+        "Rede Wi-Fi com o nome da empresa que ninguém criou"
+      ],
+      "fronteiras": [
+        {"quando": "Indisponibilidade causada por cifragem", "familia": "F2"},
+        {"quando": "Queda por falha do provedor, domínio vencido ou erro de configuração, sem sinal de ataque", "familia": "F0"},
+        {"quando": "Domínio parecido registrado por terceiro, com o verdadeiro intacto", "familia": "F8"}
+      ],
+      "estagios_tipicos": ["E1", "E3", "E4"],
+      "attack": {
+        "taticas": ["Impact", "Credential Access"],
+        "tecnicas": [
+          {"id": "T1498", "nome": "Network Denial of Service", "origem": "prototipo"},
+          {"id": "T1499", "nome": "Endpoint Denial of Service", "origem": "proposta"},
+          {"id": "T1491.002", "nome": "External Defacement", "origem": "proposta"},
+          {"id": "T1557", "nome": "Adversary-in-the-Middle", "origem": "proposta"},
+          {"id": "T1584.002", "nome": "DNS Server", "origem": "proposta"}
+        ]
+      },
+      "normas": ["CP-ART266-P1", "ANATEL-RES740-2020", "CMN-4893-2021"],
+      "playbooks": [],
+      "fonte": "Entrega 17/11, seção 3; Rascunho 16/11, seção 3 (F6)"
+    },
+    {
+      "codigo": "F7",
+      "nome": "Fraude financeira digital",
+      "definicao": "O dano central é financeiro e ocorre no próprio meio de pagamento (Pix, boleto, cartão, criptoativo), com transação indevida, adulterada ou feita sob coação, sem personificação identificável.",
+      "exemplos": ["Pix sob coação", "Boleto adulterado", "Cartão clonado", "Golpe com criptoativos"],
+      "sinais_tipicos": [
+        "Pagamento feito a conta desconhecida",
+        "Boleto com beneficiário diferente",
+        "Compra no cartão que ninguém reconhece",
+        "\"Investimento\" que não deixa sacar"
+      ],
+      "fronteiras": [
+        {"quando": "Pagamento induzido por personificação identificável (falso fornecedor, falso parente, falso suporte)", "familia": "F1"},
+        {"quando": "Transação feita por malware no aparelho", "familia": "F2"},
+        {"quando": "Transação feita a partir de conta invadida", "familia": "F3"},
+        {"quando": "Desacordo comercial com loja real", "familia": "F0"}
+      ],
+      "estagios_tipicos": ["E1", "E4"],
+      "attack": {
+        "taticas": ["Impact"],
+        "tecnicas": [
+          {"id": "T1657", "nome": "Financial Theft", "origem": "prototipo"}
+        ]
+      },
+      "normas": ["CP-ART171-P2A", "CP-ART155-P4B", "CP-ART171A", "BCB-PIX-MED", "LGPD-ART46"],
+      "observacao": "O MED (BCB-PIX-MED) vale só quando o meio de pagamento é Pix. Boleto, transferência comum e cartão são contestados direto com o banco.",
+      "playbooks": ["PB-PIX-BOLETO"],
+      "fonte": "Entrega 17/11, seção 3; Rascunho 16/11, seção 3 (F7)"
+    },
+    {
+      "codigo": "F8",
+      "nome": "Extorsão, ameaça e abuso de conteúdo",
+      "definicao": "Alguém ameaça, persegue, chantageia ou usa indevidamente a imagem ou o nome de pessoa ou empresa, sem invasão confirmada.",
+      "exemplos": ["Sextorsão", "Chantagem", "Perfil falso da empresa", "Perseguição", "Exposição de imagens"],
+      "sinais_tipicos": [
+        "Mensagem de chantagem",
+        "Perfil se passando pela empresa ou por sócio"
+      ],
+      "fronteiras": [
+        {"quando": "Nota de resgate com arquivos de fato cifrados", "familia": "F2"},
+        {"quando": "Perfil verdadeiro invadido", "familia": "F3"}
+      ],
+      "estagios_tipicos": ["E1", "E4"],
+      "attack": {
+        "taticas": [],
+        "tecnicas": []
+      },
+      "normas": ["CP-ART158", "CP-ART147A", "CP-ART218C", "CP-ART307", "MARCO-CIVIL"],
+      "playbooks": [],
+      "fonte": "Entrega 17/11, seção 3; Rascunho 16/11, seção 3 (F8)"
+    },
+    {
+      "codigo": "F0",
+      "nome": "Sem ameaça ou fora de escopo",
+      "definicao": "O relato não descreve ameaça cibernética: é comunicação legítima, propaganda, falso alarme, dúvida geral ou assunto que a ferramenta não cobre.",
+      "exemplos": ["Propaganda", "Falso alarme", "Dúvida geral de segurança"],
+      "sinais_tipicos": [
+        "Remetente legítimo",
+        "Nenhum indicador malicioso",
+        "Nenhuma ação solicitada",
+        "Aviso dentro do aplicativo oficial, sem link",
+        "Cobrança conferida por canal já conhecido"
+      ],
+      "fronteiras": [
+        {"quando": "Qualquer pedido de senha, código, pagamento, instalação ou clique em link de origem não confirmada (não é F0; na dúvida, inconclusivo)", "familia": null}
+      ],
+      "estagios_tipicos": ["E0", "E1"],
+      "attack": {
+        "taticas": [],
+        "tecnicas": []
+      },
+      "normas": [],
+      "playbooks": [],
+      "fonte": "Entrega 17/11, seção 3; Rascunho 16/11, seção 3 (F0)"
+    }
+  ],
+  "normas_de_contexto": ["DEC-11491-2023", "ANPD-RES4-2023"],
+  "regras_desempate": [
+    {"id": "R1", "ordem": 1, "enunciado": "Indicador listado como malicioso por fonte confiável prevalece sobre a interpretação do modelo.", "justificativa": "Evidência técnica antes da opinião do modelo.", "fonte": "Entrega 17/11, seção 4; Rascunho 16/11, seção 4"},
+    {"id": "R2", "ordem": 2, "enunciado": "A família descreve o mecanismo do ataque, não o dano. O dano entra nas dimensões de impacto.", "justificativa": "Mantém o caso do boleto como F1 com impacto financeiro e evita que todo golpe com dinheiro vire F7.", "fonte": "Entrega 17/11, seção 4; Rascunho 16/11, seção 4"},
+    {"id": "R3", "ordem": 3, "enunciado": "Em cadeias (F1 → F3 → F2/F4), vale o último passo confirmado no relato. Senha digitada sem acesso confirmado: F1 em E3. Acesso de terceiro confirmado: F3. Malware em execução: F2. Dados expostos confirmados: F4.", "justificativa": "Evita afirmar comprometimento que o relato não sustenta.", "fonte": "Entrega 17/11, seção 4; Rascunho 16/11, seção 4"},
+    {"id": "R4", "ordem": 4, "enunciado": "F7 só é a família principal quando não há personificação, malware nem conta invadida.", "justificativa": "Fronteira F1 × F7.", "fonte": "Entrega 17/11, seção 4"},
+    {"id": "R5", "ordem": 5, "enunciado": "Ameaça sem execução é F8; com execução confirmada, segue a família da execução (cifragem → F2; divulgação de dados → F4).", "justificativa": "Fronteira F8 × F2 × F4.", "fonte": "Entrega 17/11, seção 4; Rascunho 16/11, seção 4"},
+    {"id": "R6", "ordem": 6, "enunciado": "Site alterado: F5 se há sinal de exploração da aplicação (administrador novo, plugin, código injetado); F6 se só a página foi trocada ou o domínio foi desviado.", "justificativa": "O protótipo lista desfiguração em F6 e site alterado como sinal de F5.", "fonte": "Entrega 17/11, seção 4; Rascunho 16/11, seção 4"},
+    {"id": "R7", "ordem": 7, "enunciado": "Uma família principal por relato e um único score. Famílias secundárias vão para os sinais.", "justificativa": "O contrato tem um campo de família e um score.", "fonte": "Entrega 17/11, seção 4"},
+    {"id": "R8", "ordem": 8, "enunciado": "Na dúvida entre F0 e outra família, o caso é inconclusivo, nunca F0.", "justificativa": "O erro grave é dizer que é seguro quando não é.", "fonte": "Entrega 17/11, seção 4"}
+  ],
+  "abstencao": {
+    "estado": "inconclusivo",
+    "limiar_confianca": "0.60",
+    "limiar_provisorio": true,
+    "condicoes": [
+      {"id": "A1", "descricao": "A confiança da detecção (chance de o relato ser golpe ou ataque) ficou abaixo do limiar e o caso não pôde ser marcado como F0 (ver regra R8).", "fonte": "Proposta 24/11, seção 7; decisão V16 em docs/progresso-conteudo.md"},
+      {"id": "A2", "descricao": "Regras e classificador divergem de família e a pergunta adicional não resolve.", "fonte": "Rascunho 16/11, seção 5, item 1"},
+      {"id": "A3", "descricao": "O relato não informa se houve interação (clique, senha, pagamento, instalação) e isso muda a família ou o estágio.", "fonte": "Rascunho 16/11, seção 5, item 2"},
+      {"id": "A4", "descricao": "Duas famílias são igualmente compatíveis e levam a primeiras ações diferentes.", "fonte": "Rascunho 16/11, seção 5, item 3"},
+      {"id": "A5", "descricao": "A única evidência é uma fonte externa indisponível. Fonte indisponível não é resultado benigno.", "fonte": "Rascunho 16/11, seção 5, item 4"},
+      {"id": "A6", "descricao": "O relato contém instruções dirigidas ao sistema e, sem elas, não sobra fato suficiente para classificar.", "fonte": "Rascunho 16/11, seção 5, item 5"}
+    ],
+    "comportamento": [
+      "No máximo uma rodada de perguntas; se a dúvida continuar, o Cartão mostra a pergunta pendente ou as duas hipóteses.",
+      "Sem score de gravidade e sem norma citada.",
+      "Só as ações gerais do catálogo que valem para qualquer hipótese (GER-01 a GER-04) e, quando uma das hipóteses é site, domínio ou rede, GER-07 (acionar o provedor sem alterar nada).",
+      "A confiança do modelo não é tratada como probabilidade calibrada: o limiar de 0,60 vale até a medição com o conjunto-ouro."
+    ],
+    "acoes_permitidas": ["GER-01", "GER-02", "GER-03", "GER-04", "GER-07"],
+    "fonte": "Entrega 17/11, seção 4 (caso inconclusivo); Rascunho 16/11, seção 5; Proposta 24/11, seção 7"
+  }
+}

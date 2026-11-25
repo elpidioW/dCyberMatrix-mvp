@@ -1,0 +1,174 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://dcybermatrix.local/schemas/questionario.schema.json",
+  "title": "Questionário Assess",
+  "type": "object",
+  "allOf": [{"$ref": "comum.schema.json#/$defs/cabecalho"}],
+  "required": ["escala_resposta", "lacuna", "camadas", "funcoes", "niveis_maturidade_por_funcao", "perguntas"],
+  "additionalProperties": false,
+  "properties": {
+    "versao": true,
+    "atualizado_em": true,
+    "situacao": true,
+    "fonte": true,
+    "descricao": true,
+    "pendencias": {"$ref": "comum.schema.json#/$defs/lista_textos"},
+    "escala_resposta": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["niveis", "nao_sei", "nao_se_aplica", "equivalencia_sim_em_parte_nao", "fonte"],
+      "properties": {
+        "niveis": {
+          "type": "array",
+          "minItems": 5,
+          "maxItems": 5,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["nivel", "rotulo", "nota"],
+            "properties": {
+              "nivel": {"$ref": "comum.schema.json#/$defs/nivel"},
+              "rotulo": {"$ref": "comum.schema.json#/$defs/texto"},
+              "nota": {"$ref": "comum.schema.json#/$defs/decimal2"}
+            }
+          }
+        },
+        "nao_sei": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["valor", "rotulo", "nota", "conta_como_respondida", "observacao"],
+          "properties": {
+            "valor": {"const": "nao_sei"},
+            "rotulo": {"$ref": "comum.schema.json#/$defs/texto"},
+            "nota": {"const": "0.00"},
+            "conta_como_respondida": {"const": true},
+            "observacao": {"$ref": "comum.schema.json#/$defs/texto"}
+          }
+        },
+        "nao_se_aplica": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["valor", "rotulo", "observacao"],
+          "properties": {
+            "valor": {"const": "nao_se_aplica"},
+            "rotulo": {"$ref": "comum.schema.json#/$defs/texto"},
+            "observacao": {"$ref": "comum.schema.json#/$defs/texto"}
+          }
+        },
+        "equivalencia_sim_em_parte_nao": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["sim", "em_parte", "nao"],
+          "properties": {
+            "sim": {"const": 4},
+            "em_parte": {"const": 2},
+            "nao": {"const": 0}
+          }
+        },
+        "fonte": {"$ref": "comum.schema.json#/$defs/fonte"}
+      }
+    },
+    "lacuna": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["regra", "nivel_maximo", "lacuna_critica", "fonte"],
+      "properties": {
+        "regra": {"$ref": "comum.schema.json#/$defs/texto"},
+        "nivel_maximo": {"$ref": "comum.schema.json#/$defs/nivel"},
+        "lacuna_critica": {"$ref": "comum.schema.json#/$defs/texto"},
+        "fonte": {"$ref": "comum.schema.json#/$defs/fonte"}
+      }
+    },
+    "camadas": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["id", "nome", "tempo_estimado_min", "perguntas", "regra"],
+        "properties": {
+          "id": {"type": "integer", "minimum": 1},
+          "nome": {"$ref": "comum.schema.json#/$defs/texto"},
+          "tempo_estimado_min": {"type": "integer", "minimum": 1},
+          "perguntas": {"type": "array", "minItems": 1, "uniqueItems": true, "items": {"$ref": "comum.schema.json#/$defs/pergunta_id"}},
+          "regra": {"$ref": "comum.schema.json#/$defs/texto"}
+        }
+      }
+    },
+    "funcoes": {
+      "type": "array",
+      "minItems": 6,
+      "maxItems": 6,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["id", "nome"],
+        "properties": {
+          "id": {"$ref": "#/$defs/funcao"},
+          "nome": {"$ref": "comum.schema.json#/$defs/texto"}
+        }
+      }
+    },
+    "niveis_maturidade_por_funcao": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["nivel", "minimo_percentual", "maximo_percentual"],
+        "properties": {
+          "nivel": {"$ref": "comum.schema.json#/$defs/texto"},
+          "minimo_percentual": {"type": "integer", "minimum": 0, "maximum": 100},
+          "maximo_percentual": {"type": "integer", "minimum": 0, "maximum": 100}
+        }
+      }
+    },
+    "referencias": {"type": "object", "additionalProperties": {"type": "string"}},
+    "perguntas": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["id", "ordem", "camada", "origem", "texto", "funcao", "peso", "critica", "familias", "admite_nao_se_aplica", "lacuna", "acoes", "versao", "atualizado_em", "fonte"],
+        "properties": {
+          "id": {"$ref": "comum.schema.json#/$defs/pergunta_id"},
+          "ordem": {"type": "integer", "minimum": 1},
+          "camada": {"type": "integer", "minimum": 1},
+          "origem": {"enum": ["brunno-2026-11-16", "wallace-tier1"]},
+          "texto": {"$ref": "comum.schema.json#/$defs/texto"},
+          "funcao": {"$ref": "#/$defs/funcao"},
+          "peso": {"type": "integer", "minimum": 1, "maximum": 3},
+          "critica": {"type": "boolean"},
+          "familias": {"type": "array", "minItems": 1, "uniqueItems": true, "items": {"$ref": "comum.schema.json#/$defs/familia"}},
+          "admite_nao_se_aplica": {"type": "boolean"},
+          "eliminatoria": {"type": "boolean", "description": "Reservado para o Tier 1 do Wallace. TODO(wallace)."},
+          "lacuna": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["id", "descricao"],
+            "properties": {
+              "id": {"$ref": "comum.schema.json#/$defs/lacuna_id"},
+              "descricao": {"$ref": "comum.schema.json#/$defs/texto"}
+            }
+          },
+          "acoes": {"type": "array", "minItems": 1, "uniqueItems": true, "items": {"$ref": "comum.schema.json#/$defs/catalogo_id"}},
+          "referencias": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "nist_csf": {"type": "string", "pattern": "^(GV|ID|PR|DE|RS|RC)[.][A-Z]{2}-[0-9]{2}$"},
+              "nist_csf_resumo": {"$ref": "comum.schema.json#/$defs/texto"},
+              "cis": {"$ref": "comum.schema.json#/$defs/texto"}
+            }
+          },
+          "versao": {"$ref": "comum.schema.json#/$defs/versao"},
+          "atualizado_em": {"$ref": "comum.schema.json#/$defs/data"},
+          "fonte": {"$ref": "comum.schema.json#/$defs/fonte"}
+        }
+      }
+    }
+  },
+  "$defs": {
+    "funcao": {"enum": ["GV", "ID", "PR", "DE", "RS", "RC"]}
+  }
+}

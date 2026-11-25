@@ -1,0 +1,42 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://dcybermatrix.local/schemas/normas.schema.json",
+  "title": "Índice das normas citadas",
+  "type": "object",
+  "allOf": [{"$ref": "comum.schema.json#/$defs/cabecalho"}],
+  "required": ["normas"],
+  "additionalProperties": false,
+  "properties": {
+    "versao": true,
+    "atualizado_em": true,
+    "situacao": true,
+    "fonte": true,
+    "descricao": true,
+    "normas": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["id", "nome", "diploma", "resumo", "classe", "nos_referenciais", "verificar", "registro_id", "versao", "atualizado_em", "fonte"],
+        "properties": {
+          "id": {"$ref": "comum.schema.json#/$defs/norma_id"},
+          "nome": {"$ref": "comum.schema.json#/$defs/texto"},
+          "diploma": {"$ref": "comum.schema.json#/$defs/texto"},
+          "resumo": {"$ref": "comum.schema.json#/$defs/texto"},
+          "classe": {"enum": ["nuclear", "condicional", "contextual"]},
+          "nos_referenciais": {"type": "boolean"},
+          "verificar": {"type": "boolean"},
+          "nota": {"$ref": "comum.schema.json#/$defs/texto"},
+          "meios_pagamento": {"type": "array", "items": {"enum": ["pix", "boleto", "transferencia", "cartao", "criptoativo"]}},
+          "registro_id": {"type": ["string", "null"], "description": "Id do dispositivo no corpus normativo da pipeline. TODO(jaime)."},
+          "versao": {"$ref": "comum.schema.json#/$defs/versao"},
+          "atualizado_em": {"$ref": "comum.schema.json#/$defs/data"},
+          "fonte": {"$ref": "comum.schema.json#/$defs/fonte"}
+        },
+        "if": {"properties": {"nos_referenciais": {"const": false}}},
+        "then": {"properties": {"verificar": {"const": true}}}
+      }
+    }
+  }
+}
