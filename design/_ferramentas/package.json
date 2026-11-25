@@ -8,7 +8,8 @@
     "contraste": "node contraste.mjs",
     "capturar:antes": "node capturar-antes.mjs",
     "validar": "node validar.mjs",
-    "verificar": "node contraste.mjs && node validar.mjs"
+    "autoteste": "node validar.mjs --injetar-defeitos",
+    "verificar": "node contraste.mjs && node validar.mjs --injetar-defeitos && node validar.mjs"
   },
   "devDependencies": {
     "playwright": "1.65.1"

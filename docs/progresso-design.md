@@ -10,7 +10,7 @@ Branch `feat/design-v1`. Responsável: Brunno. Entrega em `design/`; nada em `fr
 | E1 — Tokens | ☑ | `feat(design): tokens e verificação de contraste` | `cd design/_ferramentas && npm ci && npm run contraste` (86 pares, sai com 1 se algum falhar) | — |
 | E2 — Componentes | ☑ | `feat(design): componentes` | Abrir `design/componentes.html` no navegador; botão "Tema escuro" no topo | — |
 | E3 — Telas | ☑ | `feat(design): telas de referência` | Abrir `design/telas/chat.html` e seguir os links do rodapé (incidente, acompanhamento, Assess) | Textos de consentimento e de limites definitivos (`conteudo/chatbot/`, demanda de 01–03/12) |
-| E4 — Validação | ☐ | — | — | — |
+| E4 — Validação | ☑ | `test(design): validação` | `cd design/_ferramentas && npm run verificar` (contraste + autoteste com defeitos injetados + 20 combinações página × tema × largura); capturas em `design/capturas/depois/` | — |
 | E5 — Fechamento | ☐ | — | — | — |
 
 ## Decisões
@@ -32,6 +32,9 @@ Branch `feat/design-v1`. Responsável: Brunno. Entrega em `design/`; nada em `fr
 | D13 | Resultado do Assess calculado com `conteudo/_ferramentas/referencia_score.py` a partir de 25 respostas fictícias (m = 0,42, M = 1,05) | O exemplo obedece à regra do M; o front pode conferir os mesmos números |
 | D14 | Radial com anéis tracejados em 40% e 70% | São os limites Inicial/Básico/Gerenciado de `questionario.json`; a tabela ao lado repete os valores (gráfico nunca é a única fonte) |
 | D15 | Os dois estados do Assess (pergunta e resultado) ficam na mesma página, separados por um divisor | Referência estática: o front vê os dois estados sem precisar de JS |
+| D16 | Capturas "depois" em JPEG q85 | Em PNG somavam 7,4 MB; o JPEG mantém o texto legível para comparação |
+| D17 | Validação com autoteste (`--injetar-defeitos`) | Um verificador que nunca reprova não prova nada; o autoteste injeta 6 tipos de defeito e exige que todos sejam detectados, como o `validar.py --inject-defects` do conteúdo |
+| D18 | Na tabela empilhada (celular), rótulo em coluna fixa de 6,5 rem e valor à esquerda | Com rótulo e valor em extremos opostos, textos longos espremiam o rótulo e quebravam códigos como `PV-10` |
 
 ## Dúvidas para o Brunno
 
@@ -46,4 +49,12 @@ Sigo com a opção marcada em cada uma; onde ela aparece no código há um `TODO
 
 ## Antes × depois
 
-(preenchido no E4)
+Capturas em `design/capturas/antes/` (protótipo, PNG) e `design/capturas/depois/` (design v1, JPEG), nomes `<tela>_<tema>_<largura>`.
+
+| Antes (protótipo) | Depois (design v1) | O que mudou |
+|---|---|---|
+| `relatar_*` | `chat_*` | Formulário com texto livre + chips vira chat guiado: uma pergunta por vez, opções numeradas de 44 px, aviso de limites e consentimento no início, resumo curto + protocolo no fim |
+| `cartao_*` | `incidente_*` | Velocímetro vira número + régua linear com as faixas na proporção real + tabela "Por que 70" com os cinco fatores; prazos (30 min, 24 h, 72 h, 30–90 dias) viram a coluna que organiza o plano; norma a conferir nunca aparece como "Aplica-se" |
+| `painel_*` | `acompanhamento_*` | Painel SaaS com quatro cartões iguais e barra lateral de 12 itens vira página de um caso por protocolo: próximo prazo em destaque, linha do tempo e lista marcável por prazo |
+| (Diagnóstico, Maturidade) | `assess_*` | Escala 0–4 com rótulos por extenso, progresso por camada, radial NIST CSF com anéis nos limites de nível e tabela equivalente, lacunas críticas primeiro |
+| tokens soltos | `componentes_*` | 21 tokens + valores soltos viram um conjunto fechado (`tokens.css`) com contraste verificado; pílula "Alto" sobe de 4,41:1 para 5,86:1 e a borda de campo de 1,39:1 para 3,88:1 |

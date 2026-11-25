@@ -520,15 +520,17 @@ textarea.dc-entrada { min-height: 8rem; resize: vertical; line-height: var(--lh-
 .dc-tabela tbody th { font-weight: var(--peso-medio); }
 .dc-tabela tfoot td, .dc-tabela tfoot th { border-top: var(--borda-grossa) solid var(--cor-texto); font-weight: var(--peso-forte); }
 .dc-tabela .dc-n { text-align: right; font-variant-numeric: tabular-nums lining-nums; white-space: nowrap; }
+.dc-tabela .dc-mono { white-space: nowrap; }
 
 /* Em telas estreitas, a tabela empilhada vira lista de pares rótulo/valor */
 @media (max-width: 600px) {
   .dc-tabela--empilha thead { display: none; }
   .dc-tabela--empilha tr { display: block; padding-block: var(--e-2); border-bottom: var(--borda-fina) solid var(--cor-regua); }
-  .dc-tabela--empilha tbody td, .dc-tabela--empilha tbody th { display: flex; justify-content: space-between; gap: var(--e-4); border: 0; padding: 2px 0; text-align: right; }
-  .dc-tabela--empilha tbody th { text-align: left; font-weight: var(--peso-forte); }
-  .dc-tabela--empilha tbody td::before { content: attr(data-rotulo); color: var(--cor-texto-2); text-align: left; }
-  .dc-tabela--empilha .dc-n { text-align: right; }
+  .dc-tabela--empilha tbody th { display: block; border: 0; padding: 2px 0 var(--e-1); font-weight: var(--peso-forte); }
+  /* Rótulo em coluna fixa à esquerda, valor alinhado à esquerda: textos longos não espremem o rótulo */
+  .dc-tabela--empilha tbody td { display: grid; grid-template-columns: 6.5rem minmax(0, 1fr); gap: var(--e-3); border: 0; padding: 2px 0; text-align: left; }
+  .dc-tabela--empilha tbody td::before { content: attr(data-rotulo); color: var(--cor-texto-2); }
+  .dc-tabela--empilha .dc-n { text-align: left; }
   .dc-tabela--empilha tfoot tr { display: flex; justify-content: space-between; }
   .dc-tabela--empilha tfoot td, .dc-tabela--empilha tfoot th { border-top: var(--borda-grossa) solid var(--cor-texto); flex: 1; padding: var(--e-2) 0 0; }
 }
