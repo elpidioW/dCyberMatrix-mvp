@@ -1,0 +1,109 @@
+/*
+ * dCyberMatrix — tokens visuais v1
+ *
+ * Como usar: importe este arquivo antes de qualquer outro CSS
+ *   import "../design/tokens.css";   (Vite, sem framework)
+ * Fontes: carregue Public Sans, Source Serif 4 e IBM Plex Mono pelo Google Fonts
+ * (link em docs/design.md). Sem elas, as pilhas abaixo caem para fontes do sistema.
+ *
+ * Tema: cada cor é declarada uma vez com light-dark(claro, escuro).
+ * O tema segue o sistema; para forçar, use <html data-tema="claro"> ou "escuro".
+ *
+ * Contraste: conferido por design/_ferramentas/contraste.mjs
+ * (texto >= 4,5:1; texto grande, bordas de controle e marcas >= 3:1).
+ */
+
+:root {
+  color-scheme: light dark;
+
+  /* ---------- Neutros (quentes: papel e tinta) ---------- */
+  --cor-papel:          light-dark(#f6f4ef, #141311); /* fundo da página */
+  --cor-superficie:     light-dark(#fdfcf9, #1c1a17); /* blocos, campos */
+  --cor-superficie-2:   light-dark(#eeebe3, #26231f); /* fundo rebaixado, linha de tabela em destaque */
+  --cor-regua:          light-dark(#d9d4c8, #3a362f); /* réguas finas decorativas (não é limite de controle) */
+  --cor-borda-controle: light-dark(#857f73, #8a8478); /* limite de campo, opção, caixa de seleção: >= 3:1 */
+  --cor-texto:          light-dark(#1c1a16, #ece8e0);
+  --cor-texto-2:        light-dark(#59544b, #b3ac9f); /* texto secundário, legendas */
+
+  /* ---------- Acento único: azul-ardósia (ação, link, foco) ----------
+     Nunca usado para severidade: o azul não aparece na escala de risco. */
+  --cor-acento:        light-dark(#1f4f8a, #93b6e8);
+  --cor-acento-forte:  light-dark(#163c6b, #b5cdf0); /* hover e pressionado */
+  --cor-acento-texto:  light-dark(#ffffff, #0f2038); /* texto sobre --cor-acento */
+  --cor-acento-suave:  light-dark(#e4eaf3, #1e2a3a); /* seleção, mensagem do usuário */
+  --cor-foco:          var(--cor-acento);
+
+  /* ---------- Severidade: escala própria, sempre com rótulo e forma ----------
+     tinta = texto e marca (segmentos do selo); fundo = área do aviso.
+     Forma: o selo tem 4 segmentos e acende 1, 2, 3 ou 4 (ordem legível sem cor). */
+  --sev-baixo-tinta:     light-dark(#2e5b38, #9fcca6);
+  --sev-baixo-fundo:     light-dark(#e3ede0, #1d2c20);
+  --sev-moderado-tinta:  light-dark(#6a4f00, #e3c56f);
+  --sev-moderado-fundo:  light-dark(#f4ebcf, #31280f);
+  --sev-alto-tinta:      light-dark(#953a0b, #f2a675);
+  --sev-alto-fundo:      light-dark(#f8e3d4, #3a2318);
+  --sev-critico-tinta:   light-dark(#8c0f24, #f49aa5);
+  --sev-critico-fundo:   light-dark(#f6dbde, #3e1b21);
+  --sev-neutro-tinta:    light-dark(#55504a, #c2bbae); /* sem ameaça (F0) e inconclusivo */
+  --sev-neutro-fundo:    light-dark(#ebe8e1, #2a2723);
+
+  /* Estado de tarefa (feito). Separado da severidade para "baixo" não virar "concluído". */
+  --cor-feito:           var(--cor-texto-2);
+
+  /* ---------- Tipografia ---------- */
+  --fonte-titulo: "Source Serif 4", "Source Serif Pro", Georgia, "Times New Roman", serif;
+  --fonte-texto:  "Public Sans", "Segoe UI", Roboto, system-ui, sans-serif;
+  --fonte-mono:   "IBM Plex Mono", ui-monospace, Consolas, "Liberation Mono", monospace;
+
+  /* Escala modular ~1,25, em rem (base 16 px) */
+  --t-xs:   0.8125rem; /* 13 — legenda, rótulo de tabela */
+  --t-sm:   0.875rem;  /* 14 — texto de apoio */
+  --t-base: 1rem;      /* 16 — texto corrido */
+  --t-md:   1.125rem;  /* 18 — subtítulo, pergunta do chat */
+  --t-lg:   1.375rem;  /* 22 — título de seção */
+  --t-xl:   1.75rem;   /* 28 — título da página (390 px) */
+  --t-2xl:  2.25rem;   /* 36 — título da página (desktop) */
+  --t-dado: 3.5rem;    /* 56 — o número do score */
+
+  --peso-normal: 400;
+  --peso-medio:  500;
+  --peso-forte:  650;
+
+  --lh-texto:  1.55;
+  --lh-titulo: 1.2;
+  --lh-dado:   1;
+
+  --rastreio-rotulo: 0.06em; /* rótulos em caixa alta */
+
+  /* ---------- Espaço (base 4 px) ---------- */
+  --e-1: 0.25rem; /*  4 */
+  --e-2: 0.5rem;  /*  8 */
+  --e-3: 0.75rem; /* 12 */
+  --e-4: 1rem;    /* 16 */
+  --e-5: 1.5rem;  /* 24 */
+  --e-6: 2rem;    /* 32 */
+  --e-7: 3rem;    /* 48 */
+  --e-8: 4rem;    /* 64 */
+
+  /* ---------- Forma ---------- */
+  --raio-1: 2px;   /* selos, campos */
+  --raio-2: 4px;   /* botões, blocos */
+  --borda-fina:     1px;
+  --borda-grossa:   2px;
+  --borda-destaque: 4px; /* filete lateral de aviso */
+
+  /* ---------- Layout e interação ---------- */
+  --largura-leitura: 68ch;
+  --largura-pagina:  72rem;
+  --alvo-min:        44px; /* alvo de toque mínimo */
+  --foco-anel:       2px;
+  --foco-recuo:      2px;
+  --duracao:         150ms;
+}
+
+:root[data-tema="claro"]  { color-scheme: light; }
+:root[data-tema="escuro"] { color-scheme: dark; }
+
+@media (prefers-reduced-motion: reduce) {
+  :root { --duracao: 0ms; }
+}

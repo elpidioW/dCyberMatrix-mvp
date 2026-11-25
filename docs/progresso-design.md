@@ -7,7 +7,7 @@ Branch `feat/design-v1`. Responsável: Brunno. Entrega em `design/`; nada em `fr
 | Épico | Status | Commits | Como verificar | Pendências |
 |---|---|---|---|---|
 | E0 — Diagnóstico | ☑ | `docs: diagnóstico visual` | Ler `docs/diagnostico-visual.md`; abrir `design/capturas/antes/` | — |
-| E1 — Tokens | ☐ | — | — | — |
+| E1 — Tokens | ☑ | `feat(design): tokens e verificação de contraste` | `cd design/_ferramentas && npm ci && npm run contraste` (86 pares, sai com 1 se algum falhar) | — |
 | E2 — Componentes | ☐ | — | — | — |
 | E3 — Telas | ☐ | — | — | — |
 | E4 — Validação | ☐ | — | — | — |
@@ -19,6 +19,8 @@ Branch `feat/design-v1`. Responsável: Brunno. Entrega em `design/`; nada em `fr
 |---|---|---|
 | D1 | A branch `feat/design-v1` foi avançada por fast-forward até `origin/main` antes do E0 | Ela não tinha commits próprios e estava antes do merge do conteúdo; sem isso, `conteudo/` e `PROGRESSO.md` não existiam na branch |
 | D2 | Capturas das referências não entram no repositório | São imagens de sites de terceiros; a análise em texto basta e evita redistribuir marca alheia |
+| D4 | Cores declaradas uma vez com `light-dark(claro, escuro)` | O protótipo repete o bloco escuro duas vezes; com uma declaração por token não há como os temas divergirem. Suporte: Chrome/Edge 123+, Firefox 120+, Safari 17.5+ |
+| D5 | Régua decorativa (`--cor-regua`) separada da borda de controle (`--cor-borda-controle`) | WCAG 1.4.11 exige 3:1 só para o limite de controles; réguas de tabela a 3:1 ficariam pesadas. O script confere só a borda de controle |
 | D3 | Ferramentas em Node com Playwright 1.65.1 fixado (`design/_ferramentas/package.json` + lock) | É a versão cujo Chromium (rev. 1255) já está instalado na máquina; sem download extra |
 
 ## Dúvidas para o Brunno
