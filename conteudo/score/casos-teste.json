@@ -1,0 +1,1536 @@
+{
+  "versao": "1.0.0",
+  "atualizado_em": "2026-11-24",
+  "situacao": "proposta",
+  "fonte": "Entrega Taxonomia e Score 17/11/2026, seção 5.6; Proposta Score e Fator M 24/11/2026, seções 4 e 8; roadmap do MVP (13/11/2026)",
+  "descricao": "Vetores de entrada e saída esperada para o motor de score do back. 'esperado' é gerado por referencia_score.py --regenerar; 'valor_da_fonte' é o número publicado nas fontes e precisa bater com 'esperado'. Os casos de M usam as 25 perguntas de assess/questionario.json.",
+  "regra": "score/regra-score.json",
+  "casos_score": [
+    {
+      "id": "S-ROADMAP-01",
+      "descricao": "Phishing recebido, ninguém clicou",
+      "origem": "Entrega Taxonomia e Score 17/11/2026, seção 5.6 e roadmap",
+      "entrada": {
+        "familia": "F1",
+        "fatores": {
+          "I": 2,
+          "E": 1,
+          "D": 0,
+          "A": 1,
+          "U": 1
+        },
+        "M": "1.00",
+        "condicoes": []
+      },
+      "valor_da_fonte": {
+        "final": 28,
+        "faixa": "baixo"
+      },
+      "esperado": {
+        "soma_ponderada": "1.1",
+        "bruto": "27.5",
+        "arredondado": 28,
+        "pisos_acionados": [],
+        "piso_efetivo": null,
+        "teto_familia_aplicado": false,
+        "limite_aplicado": false,
+        "final": 28,
+        "faixa": "baixo"
+      }
+    },
+    {
+      "id": "S-ROADMAP-02",
+      "descricao": "Senha do e-mail digitada em página falsa, empresa sem verificação em duas etapas",
+      "origem": "Entrega Taxonomia e Score 17/11/2026, seção 5.6 e roadmap",
+      "entrada": {
+        "familia": "F1",
+        "fatores": {
+          "I": 3,
+          "E": 3,
+          "D": 2,
+          "A": 1,
+          "U": 3
+        },
+        "M": "1.15",
+        "condicoes": []
+      },
+      "valor_da_fonte": {
+        "final": 72,
+        "faixa": "alto"
+      },
+      "esperado": {
+        "soma_ponderada": "2.5",
+        "bruto": "71.875",
+        "arredondado": 72,
+        "pisos_acionados": [],
+        "piso_efetivo": null,
+        "teto_familia_aplicado": false,
+        "limite_aplicado": false,
+        "final": 72,
+        "faixa": "alto"
+      }
+    },
+    {
+      "id": "S-ROADMAP-03",
+      "descricao": "Boleto adulterado pago há duas horas (falso fornecedor). Entra com M = 1,00 por decisão de 24/11",
+      "origem": "Entrega Taxonomia e Score 17/11/2026, seção 5.6 e roadmap; Proposta Score e Fator M 24/11/2026, seção 6, decisão 10",
+      "entrada": {
+        "familia": "F1",
+        "fatores": {
+          "I": 3,
+          "E": 4,
+          "D": 1,
+          "A": 2,
+          "U": 4
+        },
+        "M": "1.00",
+        "condicoes": [
+          "perda_financeira_em_andamento"
+        ]
+      },
+      "valor_da_fonte": {
+        "final": 70,
+        "faixa": "alto"
+      },
+      "esperado": {
+        "soma_ponderada": "2.8",
+        "bruto": "70",
+        "arredondado": 70,
+        "pisos_acionados": [
+          "perda_financeira_em_andamento"
+        ],
+        "piso_efetivo": null,
+        "teto_familia_aplicado": false,
+        "limite_aplicado": false,
+        "final": 70,
+        "faixa": "alto"
+      }
+    },
+    {
+      "id": "S-ROADMAP-04",
+      "descricao": "Ransomware no servidor com dados de pacientes",
+      "origem": "Entrega Taxonomia e Score 17/11/2026, seção 5.6 e roadmap",
+      "entrada": {
+        "familia": "F2",
+        "fatores": {
+          "I": 4,
+          "E": 4,
+          "D": 4,
+          "A": 3,
+          "U": 4
+        },
+        "M": "1.00",
+        "condicoes": [
+          "ransomware_ativo"
+        ]
+      },
+      "valor_da_fonte": {
+        "final": 96,
+        "faixa": "critico"
+      },
+      "esperado": {
+        "soma_ponderada": "3.85",
+        "bruto": "96.25",
+        "arredondado": 96,
+        "pisos_acionados": [
+          "ransomware_ativo"
+        ],
+        "piso_efetivo": null,
+        "teto_familia_aplicado": false,
+        "limite_aplicado": false,
+        "final": 96,
+        "faixa": "critico"
+      }
+    },
+    {
+      "id": "S-SENHA-SEM-FORM",
+      "descricao": "Senha digitada sem formulário: 62,5 vira 63. Pega o round() do Python, que daria 62",
+      "origem": "Proposta Score e Fator M 24/11/2026, seção 4",
+      "entrada": {
+        "familia": "F1",
+        "fatores": {
+          "I": 3,
+          "E": 3,
+          "D": 2,
+          "A": 1,
+          "U": 3
+        },
+        "M": "1.00",
+        "condicoes": []
+      },
+      "valor_da_fonte": {
+        "final": 63,
+        "faixa": "alto"
+      },
+      "esperado": {
+        "soma_ponderada": "2.5",
+        "bruto": "62.5",
+        "arredondado": 63,
+        "pisos_acionados": [],
+        "piso_efetivo": null,
+        "teto_familia_aplicado": false,
+        "limite_aplicado": false,
+        "final": 63,
+        "faixa": "alto"
+      }
+    },
+    {
+      "id": "S-SENHA-PADARIA",
+      "descricao": "Senha digitada na padaria (M publicado 1,10)",
+      "origem": "Proposta Score e Fator M 24/11/2026, seção 4",
+      "entrada": {
+        "familia": "F1",
+        "fatores": {
+          "I": 3,
+          "E": 3,
+          "D": 2,
+          "A": 1,
+          "U": 3
+        },
+        "M": "1.10",
+        "condicoes": []
+      },
+      "valor_da_fonte": {
+        "final": 69,
+        "faixa": "alto"
+      },
+      "esperado": {
+        "soma_ponderada": "2.5",
+        "bruto": "68.75",
+        "arredondado": 69,
+        "pisos_acionados": [],
+        "piso_efetivo": null,
+        "teto_familia_aplicado": false,
+        "limite_aplicado": false,
+        "final": 69,
+        "faixa": "alto"
+      }
+    },
+    {
+      "id": "S-SENHA-CONTABIL",
+      "descricao": "Senha digitada no escritório contábil (M publicado 1,01)",
+      "origem": "Proposta Score e Fator M 24/11/2026, seção 4",
+      "entrada": {
+        "familia": "F1",
+        "fatores": {
+          "I": 3,
+          "E": 3,
+          "D": 2,
+          "A": 1,
+          "U": 3
+        },
+        "M": "1.01",
+        "condicoes": []
+      },
+      "valor_da_fonte": {
+        "final": 63,
+        "faixa": "alto"
+      },
+      "esperado": {
+        "soma_ponderada": "2.5",
+        "bruto": "63.125",
+        "arredondado": 63,
+        "pisos_acionados": [],
+        "piso_efetivo": null,
+        "teto_familia_aplicado": false,
+        "limite_aplicado": false,
+        "final": 63,
+        "faixa": "alto"
+      }
+    },
+    {
+      "id": "S-SENHA-CLINICA",
+      "descricao": "Senha digitada na clínica (M publicado 0,97)",
+      "origem": "Proposta Score e Fator M 24/11/2026, seção 4",
+      "entrada": {
+        "familia": "F1",
+        "fatores": {
+          "I": 3,
+          "E": 3,
+          "D": 2,
+          "A": 1,
+          "U": 3
+        },
+        "M": "0.97",
+        "condicoes": []
+      },
+      "valor_da_fonte": {
+        "final": 61,
+        "faixa": "alto"
+      },
+      "esperado": {
+        "soma_ponderada": "2.5",
+        "bruto": "60.625",
+        "arredondado": 61,
+        "pisos_acionados": [],
+        "piso_efetivo": null,
+        "teto_familia_aplicado": false,
+        "limite_aplicado": false,
+        "final": 61,
+        "faixa": "alto"
+      }
+    },
+    {
+      "id": "S-PHISHING-PADARIA",
+      "descricao": "Phishing recebido na padaria: 30,25 vira 30 e muda de Baixo para Moderado",
+      "origem": "Proposta Score e Fator M 24/11/2026, seção 4",
+      "entrada": {
+        "familia": "F1",
+        "fatores": {
+          "I": 2,
+          "E": 1,
+          "D": 0,
+          "A": 1,
+          "U": 1
+        },
+        "M": "1.10",
+        "condicoes": []
+      },
+      "valor_da_fonte": {
+        "final": 30,
+        "faixa": "moderado"
+      },
+      "esperado": {
+        "soma_ponderada": "1.1",
+        "bruto": "30.25",
+        "arredondado": 30,
+        "pisos_acionados": [],
+        "piso_efetivo": null,
+        "teto_familia_aplicado": false,
+        "limite_aplicado": false,
+        "final": 30,
+        "faixa": "moderado"
+      }
+    },
+    {
+      "id": "S-BORDA-29",
+      "descricao": "Borda Baixo/Moderado, lado de baixo (28,75 vira 29)",
+      "origem": "borda de faixa",
+      "entrada": {
+        "familia": "F1",
+        "fatores": {
+          "I": 1,
+          "E": 1,
+          "D": 1,
+          "A": 2,
+          "U": 1
+        },
+        "M": "1.00",
+        "condicoes": []
+      },
+      "esperado": {
+        "soma_ponderada": "1.15",
+        "bruto": "28.75",
+        "arredondado": 29,
+        "pisos_acionados": [],
+        "piso_efetivo": null,
+        "teto_familia_aplicado": false,
+        "limite_aplicado": false,
+        "final": 29,
+        "faixa": "baixo"
+      }
+    },
+    {
+      "id": "S-BORDA-30",
+      "descricao": "Borda Baixo/Moderado, lado de cima (30 exato)",
+      "origem": "borda de faixa",
+      "entrada": {
+        "familia": "F1",
+        "fatores": {
+          "I": 2,
+          "E": 1,
+          "D": 0,
+          "A": 1,
+          "U": 2
+        },
+        "M": "1.00",
+        "condicoes": []
+      },
+      "esperado": {
+        "soma_ponderada": "1.2",
+        "bruto": "30",
+        "arredondado": 30,
+        "pisos_acionados": [],
+        "piso_efetivo": null,
+        "teto_familia_aplicado": false,
+        "limite_aplicado": false,
+        "final": 30,
+        "faixa": "moderado"
+      }
+    },
+    {
+      "id": "S-BORDA-54",
+      "descricao": "Borda Moderado/Alto, lado de baixo (53,75 vira 54)",
+      "origem": "borda de faixa",
+      "entrada": {
+        "familia": "F1",
+        "fatores": {
+          "I": 3,
+          "E": 2,
+          "D": 1,
+          "A": 1,
+          "U": 4
+        },
+        "M": "1.00",
+        "condicoes": []
+      },
+      "esperado": {
+        "soma_ponderada": "2.15",
+        "bruto": "53.75",
+        "arredondado": 54,
+        "pisos_acionados": [],
+        "piso_efetivo": null,
+        "teto_familia_aplicado": false,
+        "limite_aplicado": false,
+        "final": 54,
+        "faixa": "moderado"
+      }
+    },
+    {
+      "id": "S-BORDA-55",
+      "descricao": "Borda Moderado/Alto, lado de cima (55 exato)",
+      "origem": "borda de faixa",
+      "entrada": {
+        "familia": "F3",
+        "fatores": {
+          "I": 3,
+          "E": 2,
+          "D": 1,
+          "A": 2,
+          "U": 3
+        },
+        "M": "1.00",
+        "condicoes": []
+      },
+      "esperado": {
+        "soma_ponderada": "2.2",
+        "bruto": "55",
+        "arredondado": 55,
+        "pisos_acionados": [],
+        "piso_efetivo": null,
+        "teto_familia_aplicado": false,
+        "limite_aplicado": false,
+        "final": 55,
+        "faixa": "alto"
+      }
+    },
+    {
+      "id": "S-BORDA-79",
+      "descricao": "Borda Alto/Crítico, lado de baixo (78,75 vira 79)",
+      "origem": "borda de faixa",
+      "entrada": {
+        "familia": "F4",
+        "fatores": {
+          "I": 3,
+          "E": 4,
+          "D": 3,
+          "A": 3,
+          "U": 2
+        },
+        "M": "1.00",
+        "condicoes": []
+      },
+      "esperado": {
+        "soma_ponderada": "3.15",
+        "bruto": "78.75",
+        "arredondado": 79,
+        "pisos_acionados": [],
+        "piso_efetivo": null,
+        "teto_familia_aplicado": false,
+        "limite_aplicado": false,
+        "final": 79,
+        "faixa": "alto"
+      }
+    },
+    {
+      "id": "S-BORDA-80",
+      "descricao": "Borda Alto/Crítico, lado de cima (80 exato)",
+      "origem": "borda de faixa",
+      "entrada": {
+        "familia": "F3",
+        "fatores": {
+          "I": 3,
+          "E": 4,
+          "D": 2,
+          "A": 4,
+          "U": 3
+        },
+        "M": "1.00",
+        "condicoes": []
+      },
+      "esperado": {
+        "soma_ponderada": "3.2",
+        "bruto": "80",
+        "arredondado": 80,
+        "pisos_acionados": [],
+        "piso_efetivo": null,
+        "teto_familia_aplicado": false,
+        "limite_aplicado": false,
+        "final": 80,
+        "faixa": "critico"
+      }
+    },
+    {
+      "id": "S-PISO-RANSOMWARE",
+      "descricao": "Ransomware ativo com fórmula abaixo de 80: o piso sobe para 80",
+      "origem": "piso",
+      "entrada": {
+        "familia": "F2",
+        "fatores": {
+          "I": 4,
+          "E": 3,
+          "D": 0,
+          "A": 1,
+          "U": 3
+        },
+        "M": "1.00",
+        "condicoes": [
+          "ransomware_ativo"
+        ]
+      },
+      "esperado": {
+        "soma_ponderada": "2.4",
+        "bruto": "60",
+        "arredondado": 60,
+        "pisos_acionados": [
+          "ransomware_ativo"
+        ],
+        "piso_efetivo": "ransomware_ativo",
+        "teto_familia_aplicado": false,
+        "limite_aplicado": false,
+        "final": 80,
+        "faixa": "critico"
+      }
+    },
+    {
+      "id": "S-PISO-VAZAMENTO",
+      "descricao": "Vazamento confirmado de dados sensíveis com fórmula 68: o piso sobe para 70",
+      "origem": "piso",
+      "entrada": {
+        "familia": "F4",
+        "fatores": {
+          "I": 3,
+          "E": 3,
+          "D": 4,
+          "A": 1,
+          "U": 1
+        },
+        "M": "1.00",
+        "condicoes": [
+          "vazamento_sensivel_confirmado"
+        ]
+      },
+      "esperado": {
+        "soma_ponderada": "2.7",
+        "bruto": "67.5",
+        "arredondado": 68,
+        "pisos_acionados": [
+          "vazamento_sensivel_confirmado"
+        ],
+        "piso_efetivo": "vazamento_sensivel_confirmado",
+        "teto_familia_aplicado": false,
+        "limite_aplicado": false,
+        "final": 70,
+        "faixa": "alto"
+      }
+    },
+    {
+      "id": "S-PISO-FINANCEIRO",
+      "descricao": "Perda financeira em andamento com fórmula 54: o piso sobe para 60",
+      "origem": "piso",
+      "entrada": {
+        "familia": "F7",
+        "fatores": {
+          "I": 3,
+          "E": 4,
+          "D": 0,
+          "A": 1,
+          "U": 1
+        },
+        "M": "1.00",
+        "condicoes": [
+          "perda_financeira_em_andamento"
+        ]
+      },
+      "esperado": {
+        "soma_ponderada": "2.15",
+        "bruto": "53.75",
+        "arredondado": 54,
+        "pisos_acionados": [
+          "perda_financeira_em_andamento"
+        ],
+        "piso_efetivo": "perda_financeira_em_andamento",
+        "teto_familia_aplicado": false,
+        "limite_aplicado": false,
+        "final": 60,
+        "faixa": "alto"
+      }
+    },
+    {
+      "id": "S-PISO-DOIS",
+      "descricao": "Dois pisos acionados: vale o maior (80)",
+      "origem": "piso",
+      "entrada": {
+        "familia": "F2",
+        "fatores": {
+          "I": 4,
+          "E": 3,
+          "D": 4,
+          "A": 1,
+          "U": 1
+        },
+        "M": "1.00",
+        "condicoes": [
+          "vazamento_sensivel_confirmado",
+          "ransomware_ativo"
+        ]
+      },
+      "esperado": {
+        "soma_ponderada": "3",
+        "bruto": "75",
+        "arredondado": 75,
+        "pisos_acionados": [
+          "ransomware_ativo",
+          "vazamento_sensivel_confirmado"
+        ],
+        "piso_efetivo": "ransomware_ativo",
+        "teto_familia_aplicado": false,
+        "limite_aplicado": false,
+        "final": 80,
+        "faixa": "critico"
+      }
+    },
+    {
+      "id": "S-TETO-F0",
+      "descricao": "Família F0 com fórmula 29: o teto baixa para 15",
+      "origem": "teto F0",
+      "entrada": {
+        "familia": "F0",
+        "fatores": {
+          "I": 0,
+          "E": 1,
+          "D": 2,
+          "A": 2,
+          "U": 2
+        },
+        "M": "1.00",
+        "condicoes": []
+      },
+      "esperado": {
+        "soma_ponderada": "1.15",
+        "bruto": "28.75",
+        "arredondado": 29,
+        "pisos_acionados": [],
+        "piso_efetivo": null,
+        "teto_familia_aplicado": true,
+        "limite_aplicado": false,
+        "final": 15,
+        "faixa": "baixo"
+      }
+    },
+    {
+      "id": "S-F0-ABAIXO-TETO",
+      "descricao": "Família F0 com fórmula 6: teto sem efeito",
+      "origem": "teto F0",
+      "entrada": {
+        "familia": "F0",
+        "fatores": {
+          "I": 0,
+          "E": 1,
+          "D": 0,
+          "A": 0,
+          "U": 0
+        },
+        "M": "1.00",
+        "condicoes": []
+      },
+      "esperado": {
+        "soma_ponderada": "0.25",
+        "bruto": "6.25",
+        "arredondado": 6,
+        "pisos_acionados": [],
+        "piso_efetivo": null,
+        "teto_familia_aplicado": false,
+        "limite_aplicado": false,
+        "final": 6,
+        "faixa": "baixo"
+      }
+    },
+    {
+      "id": "S-TETO-F0-APOS-PISO",
+      "descricao": "Entrada incoerente (F0 com perda financeira) que documenta a ordem: o teto vem depois do piso",
+      "origem": "ordem de cálculo",
+      "entrada": {
+        "familia": "F0",
+        "fatores": {
+          "I": 0,
+          "E": 1,
+          "D": 0,
+          "A": 0,
+          "U": 0
+        },
+        "M": "1.00",
+        "condicoes": [
+          "perda_financeira_em_andamento"
+        ]
+      },
+      "esperado": {
+        "soma_ponderada": "0.25",
+        "bruto": "6.25",
+        "arredondado": 6,
+        "pisos_acionados": [
+          "perda_financeira_em_andamento"
+        ],
+        "piso_efetivo": "perda_financeira_em_andamento",
+        "teto_familia_aplicado": true,
+        "limite_aplicado": false,
+        "final": 15,
+        "faixa": "baixo"
+      }
+    },
+    {
+      "id": "S-LIMITE-100",
+      "descricao": "Tudo no máximo com M = 1,15: 115 é limitado a 100",
+      "origem": "limite",
+      "entrada": {
+        "familia": "F2",
+        "fatores": {
+          "I": 4,
+          "E": 4,
+          "D": 4,
+          "A": 4,
+          "U": 4
+        },
+        "M": "1.15",
+        "condicoes": [
+          "ransomware_ativo"
+        ]
+      },
+      "esperado": {
+        "soma_ponderada": "4",
+        "bruto": "115",
+        "arredondado": 115,
+        "pisos_acionados": [
+          "ransomware_ativo"
+        ],
+        "piso_efetivo": null,
+        "teto_familia_aplicado": false,
+        "limite_aplicado": true,
+        "final": 100,
+        "faixa": "critico"
+      }
+    },
+    {
+      "id": "S-ZERO",
+      "descricao": "Tudo zero",
+      "origem": "limite",
+      "entrada": {
+        "familia": "F0",
+        "fatores": {
+          "I": 0,
+          "E": 0,
+          "D": 0,
+          "A": 0,
+          "U": 0
+        },
+        "M": "1.00",
+        "condicoes": []
+      },
+      "esperado": {
+        "soma_ponderada": "0",
+        "bruto": "0",
+        "arredondado": 0,
+        "pisos_acionados": [],
+        "piso_efetivo": null,
+        "teto_familia_aplicado": false,
+        "limite_aplicado": false,
+        "final": 0,
+        "faixa": "baixo"
+      }
+    },
+    {
+      "id": "S-M-MINIMO",
+      "descricao": "Mesmo caso da senha com M mínimo (0,90): 56,25 vira 56",
+      "origem": "fator M",
+      "entrada": {
+        "familia": "F1",
+        "fatores": {
+          "I": 3,
+          "E": 3,
+          "D": 2,
+          "A": 1,
+          "U": 3
+        },
+        "M": "0.90",
+        "condicoes": []
+      },
+      "esperado": {
+        "soma_ponderada": "2.5",
+        "bruto": "56.25",
+        "arredondado": 56,
+        "pisos_acionados": [],
+        "piso_efetivo": null,
+        "teto_familia_aplicado": false,
+        "limite_aplicado": false,
+        "final": 56,
+        "faixa": "alto"
+      }
+    },
+    {
+      "id": "S-FLOAT-01",
+      "descricao": "49,5 exato vira 50. Em ponto flutuante a conta dá 49,4999… e arredonda para 49",
+      "origem": "ponto flutuante",
+      "entrada": {
+        "familia": "F3",
+        "fatores": {
+          "I": 3,
+          "E": 1,
+          "D": 2,
+          "A": 1,
+          "U": 1
+        },
+        "M": "1.10",
+        "condicoes": []
+      },
+      "esperado": {
+        "soma_ponderada": "1.8",
+        "bruto": "49.5",
+        "arredondado": 50,
+        "pisos_acionados": [],
+        "piso_efetivo": null,
+        "teto_familia_aplicado": false,
+        "limite_aplicado": false,
+        "final": 50,
+        "faixa": "moderado"
+      }
+    },
+    {
+      "id": "S-FLOAT-02",
+      "descricao": "57,5 exato vira 58. Em ponto flutuante a conta dá 57,4999… e arredonda para 57",
+      "origem": "ponto flutuante",
+      "entrada": {
+        "familia": "F4",
+        "fatores": {
+          "I": 1,
+          "E": 2,
+          "D": 4,
+          "A": 2,
+          "U": 4
+        },
+        "M": "1.00",
+        "condicoes": []
+      },
+      "esperado": {
+        "soma_ponderada": "2.3",
+        "bruto": "57.5",
+        "arredondado": 58,
+        "pisos_acionados": [],
+        "piso_efetivo": null,
+        "teto_familia_aplicado": false,
+        "limite_aplicado": false,
+        "final": 58,
+        "faixa": "alto"
+      }
+    }
+  ],
+  "casos_m": [
+    {
+      "id": "M-TUDO-4",
+      "descricao": "Tudo nível 4",
+      "origem": "Proposta Score e Fator M 24/11/2026, seção 8",
+      "entrada": {
+        "familia": "F3",
+        "formulario": {
+          "idade_dias": 10,
+          "respostas": {
+            "Q01": 4,
+            "Q02": 4,
+            "Q03": 4,
+            "Q04": 4,
+            "Q05": 4,
+            "Q06": 4,
+            "Q07": 4,
+            "Q08": 4,
+            "Q09": 4,
+            "Q10": 4,
+            "Q11": 4,
+            "Q12": 4,
+            "Q13": 4,
+            "Q14": 4,
+            "Q15": 4,
+            "Q16": 4,
+            "Q17": 4,
+            "Q18": 4,
+            "Q19": 4,
+            "Q20": 4,
+            "Q21": 4,
+            "Q22": 4,
+            "Q23": 4,
+            "Q24": 4,
+            "Q25": 4
+          }
+        }
+      },
+      "valor_da_fonte": {
+        "m": "1.00",
+        "M": "0.90"
+      }
+    },
+    {
+      "id": "M-TUDO-3",
+      "descricao": "Tudo nível 3",
+      "origem": "Proposta Score e Fator M 24/11/2026, seção 8",
+      "entrada": {
+        "familia": "F3",
+        "formulario": {
+          "idade_dias": 10,
+          "respostas": {
+            "Q01": 3,
+            "Q02": 3,
+            "Q03": 3,
+            "Q04": 3,
+            "Q05": 3,
+            "Q06": 3,
+            "Q07": 3,
+            "Q08": 3,
+            "Q09": 3,
+            "Q10": 3,
+            "Q11": 3,
+            "Q12": 3,
+            "Q13": 3,
+            "Q14": 3,
+            "Q15": 3,
+            "Q16": 3,
+            "Q17": 3,
+            "Q18": 3,
+            "Q19": 3,
+            "Q20": 3,
+            "Q21": 3,
+            "Q22": 3,
+            "Q23": 3,
+            "Q24": 3,
+            "Q25": 3
+          }
+        }
+      },
+      "valor_da_fonte": {
+        "m": "0.75",
+        "M": "0.96"
+      }
+    },
+    {
+      "id": "M-TUDO-2",
+      "descricao": "Tudo nível 2: 1,15 − 0,125 = 1,025 vira 1,03. Em ponto flutuante dá 1,0249… e vira 1,02",
+      "origem": "Proposta Score e Fator M 24/11/2026, seção 8",
+      "entrada": {
+        "familia": "F3",
+        "formulario": {
+          "idade_dias": 10,
+          "respostas": {
+            "Q01": 2,
+            "Q02": 2,
+            "Q03": 2,
+            "Q04": 2,
+            "Q05": 2,
+            "Q06": 2,
+            "Q07": 2,
+            "Q08": 2,
+            "Q09": 2,
+            "Q10": 2,
+            "Q11": 2,
+            "Q12": 2,
+            "Q13": 2,
+            "Q14": 2,
+            "Q15": 2,
+            "Q16": 2,
+            "Q17": 2,
+            "Q18": 2,
+            "Q19": 2,
+            "Q20": 2,
+            "Q21": 2,
+            "Q22": 2,
+            "Q23": 2,
+            "Q24": 2,
+            "Q25": 2
+          }
+        }
+      },
+      "valor_da_fonte": {
+        "m": "0.50",
+        "M": "1.03"
+      }
+    },
+    {
+      "id": "M-TUDO-0",
+      "descricao": "Tudo nível 0 (piso de lacuna sem efeito: 1,15 já é maior)",
+      "origem": "Proposta Score e Fator M 24/11/2026, seção 8",
+      "entrada": {
+        "familia": "F3",
+        "formulario": {
+          "idade_dias": 10,
+          "respostas": {
+            "Q01": 0,
+            "Q02": 0,
+            "Q03": 0,
+            "Q04": 0,
+            "Q05": 0,
+            "Q06": 0,
+            "Q07": 0,
+            "Q08": 0,
+            "Q09": 0,
+            "Q10": 0,
+            "Q11": 0,
+            "Q12": 0,
+            "Q13": 0,
+            "Q14": 0,
+            "Q15": 0,
+            "Q16": 0,
+            "Q17": 0,
+            "Q18": 0,
+            "Q19": 0,
+            "Q20": 0,
+            "Q21": 0,
+            "Q22": 0,
+            "Q23": 0,
+            "Q24": 0,
+            "Q25": 0
+          }
+        }
+      },
+      "valor_da_fonte": {
+        "m": "0.00",
+        "M": "1.15"
+      }
+    },
+    {
+      "id": "M-Q09-NIVEL1",
+      "descricao": "Tudo nível 4 e Q09 nível 1: lacuna crítica ligada a F3, piso 1,05",
+      "origem": "Proposta Score e Fator M 24/11/2026, seção 8",
+      "entrada": {
+        "familia": "F3",
+        "formulario": {
+          "idade_dias": 10,
+          "respostas": {
+            "Q01": 4,
+            "Q02": 4,
+            "Q03": 4,
+            "Q04": 4,
+            "Q05": 4,
+            "Q06": 4,
+            "Q07": 4,
+            "Q08": 4,
+            "Q09": 1,
+            "Q10": 4,
+            "Q11": 4,
+            "Q12": 4,
+            "Q13": 4,
+            "Q14": 4,
+            "Q15": 4,
+            "Q16": 4,
+            "Q17": 4,
+            "Q18": 4,
+            "Q19": 4,
+            "Q20": 4,
+            "Q21": 4,
+            "Q22": 4,
+            "Q23": 4,
+            "Q24": 4,
+            "Q25": 4
+          }
+        }
+      },
+      "valor_da_fonte": {
+        "m": "0.96",
+        "M": "1.05"
+      }
+    },
+    {
+      "id": "M-Q23-NAO-SEI-F3",
+      "descricao": "Tudo nível 4 e Q23 'Não sei' num incidente F3: Q23 não é ligada a F3, sem piso. 1,15 − 0,235 = 0,915 vira 0,92; em ponto flutuante dá 0,91499… e vira 0,91",
+      "origem": "Proposta Score e Fator M 24/11/2026, seção 8",
+      "entrada": {
+        "familia": "F3",
+        "formulario": {
+          "idade_dias": 10,
+          "respostas": {
+            "Q01": 4,
+            "Q02": 4,
+            "Q03": 4,
+            "Q04": 4,
+            "Q05": 4,
+            "Q06": 4,
+            "Q07": 4,
+            "Q08": 4,
+            "Q09": 4,
+            "Q10": 4,
+            "Q11": 4,
+            "Q12": 4,
+            "Q13": 4,
+            "Q14": 4,
+            "Q15": 4,
+            "Q16": 4,
+            "Q17": 4,
+            "Q18": 4,
+            "Q19": 4,
+            "Q20": 4,
+            "Q21": 4,
+            "Q22": 4,
+            "Q23": "nao_sei",
+            "Q24": 4,
+            "Q25": 4
+          }
+        }
+      },
+      "valor_da_fonte": {
+        "m": "0.94",
+        "M": "0.92"
+      }
+    },
+    {
+      "id": "M-15-DE-25",
+      "descricao": "Só 15 das 25 respondidas: cobertura de 60%, M = 1,00",
+      "origem": "Proposta Score e Fator M 24/11/2026, seção 8",
+      "entrada": {
+        "familia": "F3",
+        "formulario": {
+          "idade_dias": 10,
+          "respostas": {
+            "Q01": 4,
+            "Q02": 4,
+            "Q03": 4,
+            "Q04": 4,
+            "Q05": 4,
+            "Q06": 4,
+            "Q07": 4,
+            "Q08": 4,
+            "Q09": 4,
+            "Q10": 4,
+            "Q11": 4,
+            "Q12": 4,
+            "Q13": 4,
+            "Q14": 4,
+            "Q15": 4
+          }
+        }
+      },
+      "valor_da_fonte": {
+        "M": "1.00"
+      }
+    },
+    {
+      "id": "M-Q23-NAO-SEI-F2",
+      "descricao": "Mesmas respostas num incidente F2 (ransomware): Q23 é ligada a F2, piso 1,05",
+      "origem": "piso por família",
+      "entrada": {
+        "familia": "F2",
+        "formulario": {
+          "idade_dias": 10,
+          "respostas": {
+            "Q01": 4,
+            "Q02": 4,
+            "Q03": 4,
+            "Q04": 4,
+            "Q05": 4,
+            "Q06": 4,
+            "Q07": 4,
+            "Q08": 4,
+            "Q09": 4,
+            "Q10": 4,
+            "Q11": 4,
+            "Q12": 4,
+            "Q13": 4,
+            "Q14": 4,
+            "Q15": 4,
+            "Q16": 4,
+            "Q17": 4,
+            "Q18": 4,
+            "Q19": 4,
+            "Q20": 4,
+            "Q21": 4,
+            "Q22": 4,
+            "Q23": "nao_sei",
+            "Q24": 4,
+            "Q25": 4
+          }
+        }
+      }
+    },
+    {
+      "id": "M-m-040",
+      "descricao": "m = 0,40 exato: M = 1,05",
+      "origem": "fronteira de m",
+      "entrada": {
+        "familia": "F3",
+        "formulario": {
+          "idade_dias": 10,
+          "respostas": {
+            "Q01": 0,
+            "Q02": 0,
+            "Q03": 2,
+            "Q04": 0,
+            "Q05": 2,
+            "Q06": 2,
+            "Q07": 2,
+            "Q08": 2,
+            "Q09": 2,
+            "Q10": 2,
+            "Q11": 2,
+            "Q12": 2,
+            "Q13": 2,
+            "Q14": 0,
+            "Q15": 2,
+            "Q16": 2,
+            "Q17": 2,
+            "Q18": 2,
+            "Q19": 2,
+            "Q20": 2,
+            "Q21": 2,
+            "Q22": 2,
+            "Q23": 2,
+            "Q24": 2,
+            "Q25": 2
+          }
+        }
+      }
+    },
+    {
+      "id": "M-m-060",
+      "descricao": "m = 0,60 exato: ponto neutro, M = 1,00",
+      "origem": "fronteira de m",
+      "entrada": {
+        "familia": "F3",
+        "formulario": {
+          "idade_dias": 10,
+          "respostas": {
+            "Q01": 4,
+            "Q02": 4,
+            "Q03": 2,
+            "Q04": 4,
+            "Q05": 2,
+            "Q06": 2,
+            "Q07": 2,
+            "Q08": 2,
+            "Q09": 2,
+            "Q10": 2,
+            "Q11": 2,
+            "Q12": 2,
+            "Q13": 2,
+            "Q14": 4,
+            "Q15": 2,
+            "Q16": 2,
+            "Q17": 2,
+            "Q18": 2,
+            "Q19": 2,
+            "Q20": 2,
+            "Q21": 2,
+            "Q22": 2,
+            "Q23": 2,
+            "Q24": 2,
+            "Q25": 2
+          }
+        }
+      }
+    },
+    {
+      "id": "M-m-080",
+      "descricao": "m = 0,80 exato: M = 0,95",
+      "origem": "fronteira de m",
+      "entrada": {
+        "familia": "F3",
+        "formulario": {
+          "idade_dias": 10,
+          "respostas": {
+            "Q01": 4,
+            "Q02": 4,
+            "Q03": 3,
+            "Q04": 4,
+            "Q05": 3,
+            "Q06": 3,
+            "Q07": 3,
+            "Q08": 3,
+            "Q09": 3,
+            "Q10": 3,
+            "Q11": 3,
+            "Q12": 3,
+            "Q13": 3,
+            "Q14": 4,
+            "Q15": 3,
+            "Q16": 3,
+            "Q17": 3,
+            "Q18": 3,
+            "Q19": 3,
+            "Q20": 3,
+            "Q21": 3,
+            "Q22": 3,
+            "Q23": 3,
+            "Q24": 3,
+            "Q25": 3
+          }
+        }
+      }
+    },
+    {
+      "id": "M-COBERTURA-80",
+      "descricao": "20 de 25 respondidas: cobertura de 80% exatos, M é calculado",
+      "origem": "cobertura",
+      "entrada": {
+        "familia": "F3",
+        "formulario": {
+          "idade_dias": 10,
+          "respostas": {
+            "Q01": 4,
+            "Q02": 4,
+            "Q03": 4,
+            "Q04": 4,
+            "Q05": 4,
+            "Q06": 4,
+            "Q07": 4,
+            "Q08": 4,
+            "Q09": 4,
+            "Q10": 4,
+            "Q11": 4,
+            "Q12": 4,
+            "Q13": 4,
+            "Q14": 4,
+            "Q15": 4,
+            "Q16": 4,
+            "Q17": 4,
+            "Q18": 4,
+            "Q19": 4,
+            "Q23": 4
+          }
+        }
+      }
+    },
+    {
+      "id": "M-COBERTURA-79",
+      "descricao": "Q03 'Não se aplica' e 19 das 24 aplicáveis respondidas: 79,2%, M = 1,00",
+      "origem": "cobertura",
+      "entrada": {
+        "familia": "F3",
+        "formulario": {
+          "idade_dias": 10,
+          "respostas": {
+            "Q03": "nao_se_aplica",
+            "Q01": 4,
+            "Q02": 4,
+            "Q04": 4,
+            "Q05": 4,
+            "Q06": 4,
+            "Q07": 4,
+            "Q08": 4,
+            "Q09": 4,
+            "Q10": 4,
+            "Q11": 4,
+            "Q12": 4,
+            "Q13": 4,
+            "Q14": 4,
+            "Q15": 4,
+            "Q16": 4,
+            "Q17": 4,
+            "Q18": 4,
+            "Q19": 4,
+            "Q23": 4
+          }
+        }
+      }
+    },
+    {
+      "id": "M-VALIDADE-180",
+      "descricao": "Formulário com 180 dias ainda vale",
+      "origem": "validade",
+      "entrada": {
+        "familia": "F3",
+        "formulario": {
+          "idade_dias": 180,
+          "respostas": {
+            "Q01": 4,
+            "Q02": 4,
+            "Q03": 4,
+            "Q04": 4,
+            "Q05": 4,
+            "Q06": 4,
+            "Q07": 4,
+            "Q08": 4,
+            "Q09": 4,
+            "Q10": 4,
+            "Q11": 4,
+            "Q12": 4,
+            "Q13": 4,
+            "Q14": 4,
+            "Q15": 4,
+            "Q16": 4,
+            "Q17": 4,
+            "Q18": 4,
+            "Q19": 4,
+            "Q20": 4,
+            "Q21": 4,
+            "Q22": 4,
+            "Q23": 4,
+            "Q24": 4,
+            "Q25": 4
+          }
+        }
+      }
+    },
+    {
+      "id": "M-VALIDADE-181",
+      "descricao": "Formulário com 181 dias vence: M = 1,00",
+      "origem": "validade",
+      "entrada": {
+        "familia": "F3",
+        "formulario": {
+          "idade_dias": 181,
+          "respostas": {
+            "Q01": 4,
+            "Q02": 4,
+            "Q03": 4,
+            "Q04": 4,
+            "Q05": 4,
+            "Q06": 4,
+            "Q07": 4,
+            "Q08": 4,
+            "Q09": 4,
+            "Q10": 4,
+            "Q11": 4,
+            "Q12": 4,
+            "Q13": 4,
+            "Q14": 4,
+            "Q15": 4,
+            "Q16": 4,
+            "Q17": 4,
+            "Q18": 4,
+            "Q19": 4,
+            "Q20": 4,
+            "Q21": 4,
+            "Q22": 4,
+            "Q23": 4,
+            "Q24": 4,
+            "Q25": 4
+          }
+        }
+      }
+    },
+    {
+      "id": "M-SEM-FORM",
+      "descricao": "Sem formulário (ou pessoa física): M = 1,00",
+      "origem": "Proposta Score e Fator M 24/11/2026, seção 3, passo 6",
+      "entrada": {
+        "familia": "F1",
+        "formulario": null
+      }
+    },
+    {
+      "id": "M-NAO-SE-APLICA",
+      "descricao": "Q03, Q11 e Q16 'Não se aplica' saem da conta; o resto nível 4",
+      "origem": "não se aplica",
+      "entrada": {
+        "familia": "F3",
+        "formulario": {
+          "idade_dias": 10,
+          "respostas": {
+            "Q01": 4,
+            "Q02": 4,
+            "Q03": "nao_se_aplica",
+            "Q04": 4,
+            "Q05": 4,
+            "Q06": 4,
+            "Q07": 4,
+            "Q08": 4,
+            "Q09": 4,
+            "Q10": 4,
+            "Q11": "nao_se_aplica",
+            "Q12": 4,
+            "Q13": 4,
+            "Q14": 4,
+            "Q15": 4,
+            "Q16": "nao_se_aplica",
+            "Q17": 4,
+            "Q18": 4,
+            "Q19": 4,
+            "Q20": 4,
+            "Q21": 4,
+            "Q22": 4,
+            "Q23": 4,
+            "Q24": 4,
+            "Q25": 4
+          }
+        }
+      }
+    },
+    {
+      "id": "M-TRIAGEM-BAIXA",
+      "descricao": "Só a triagem (11 perguntas), tudo nível 1: m = 0,25, camada 2 não é oferecida",
+      "origem": "camadas",
+      "entrada": {
+        "familia": "F1",
+        "formulario": {
+          "idade_dias": 10,
+          "apresentadas": [
+            "Q01",
+            "Q04",
+            "Q05",
+            "Q09",
+            "Q10",
+            "Q12",
+            "Q13",
+            "Q14",
+            "Q17",
+            "Q21",
+            "Q23"
+          ],
+          "respostas": {
+            "Q01": 1,
+            "Q04": 1,
+            "Q05": 1,
+            "Q09": 1,
+            "Q10": 1,
+            "Q12": 1,
+            "Q13": 1,
+            "Q14": 1,
+            "Q17": 1,
+            "Q21": 1,
+            "Q23": 1
+          }
+        }
+      }
+    },
+    {
+      "id": "M-TRIAGEM-LIBERA",
+      "descricao": "Só a triagem, tudo nível 2: m = 0,50, camada 2 oferecida",
+      "origem": "camadas",
+      "entrada": {
+        "familia": "F1",
+        "formulario": {
+          "idade_dias": 10,
+          "apresentadas": [
+            "Q01",
+            "Q04",
+            "Q05",
+            "Q09",
+            "Q10",
+            "Q12",
+            "Q13",
+            "Q14",
+            "Q17",
+            "Q21",
+            "Q23"
+          ],
+          "respostas": {
+            "Q01": 2,
+            "Q04": 2,
+            "Q05": 2,
+            "Q09": 2,
+            "Q10": 2,
+            "Q12": 2,
+            "Q13": 2,
+            "Q14": 2,
+            "Q17": 2,
+            "Q21": 2,
+            "Q23": 2
+          }
+        }
+      }
+    }
+  ]
+}

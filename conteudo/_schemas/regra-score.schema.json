@@ -1,0 +1,156 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://dcybermatrix.local/schemas/regra-score.schema.json",
+  "title": "Regra do score de risco e do fator M",
+  "type": "object",
+  "allOf": [{"$ref": "comum.schema.json#/$defs/cabecalho"}],
+  "required": ["formula", "multiplicador_escala", "fatores", "pisos", "teto_familia", "limite_maximo", "faixas", "ordem_calculo", "arredondamento", "fator_m", "confianca_deteccao"],
+  "additionalProperties": false,
+  "properties": {
+    "versao": true,
+    "atualizado_em": true,
+    "situacao": true,
+    "fonte": true,
+    "descricao": true,
+    "formula": {"$ref": "comum.schema.json#/$defs/texto"},
+    "multiplicador_escala": {"$ref": "comum.schema.json#/$defs/decimal"},
+    "fatores": {
+      "type": "array",
+      "minItems": 5,
+      "maxItems": 5,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["id", "nome", "peso", "mede", "niveis", "fonte"],
+        "properties": {
+          "id": {"enum": ["I", "E", "D", "A", "U"]},
+          "nome": {"$ref": "comum.schema.json#/$defs/texto"},
+          "peso": {"$ref": "comum.schema.json#/$defs/decimal2"},
+          "mede": {"$ref": "comum.schema.json#/$defs/texto"},
+          "niveis": {
+            "type": "array",
+            "minItems": 5,
+            "maxItems": 5,
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": ["valor", "criterio", "origem"],
+              "properties": {
+                "valor": {"$ref": "comum.schema.json#/$defs/nivel"},
+                "criterio": {"$ref": "comum.schema.json#/$defs/texto"},
+                "origem": {"enum": ["prototipo", "proposta"]}
+              }
+            }
+          },
+          "fonte": {"$ref": "comum.schema.json#/$defs/fonte"}
+        }
+      }
+    },
+    "pisos": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["condicao", "descricao", "minimo", "fonte"],
+        "properties": {
+          "condicao": {"$ref": "comum.schema.json#/$defs/condicao_piso"},
+          "descricao": {"$ref": "comum.schema.json#/$defs/texto"},
+          "minimo": {"type": "integer", "minimum": 0, "maximum": 100},
+          "fonte": {"$ref": "comum.schema.json#/$defs/fonte"}
+        }
+      }
+    },
+    "teto_familia": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["familia", "maximo", "fonte"],
+      "properties": {
+        "familia": {"$ref": "comum.schema.json#/$defs/familia"},
+        "maximo": {"type": "integer", "minimum": 0, "maximum": 100},
+        "fonte": {"$ref": "comum.schema.json#/$defs/fonte"}
+      }
+    },
+    "limite_maximo": {"const": 100},
+    "faixas": {
+      "type": "array",
+      "minItems": 4,
+      "maxItems": 4,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["id", "nome", "minimo", "maximo", "comportamento", "fonte"],
+        "properties": {
+          "id": {"$ref": "comum.schema.json#/$defs/faixa_id"},
+          "nome": {"$ref": "comum.schema.json#/$defs/texto"},
+          "minimo": {"type": "integer", "minimum": 0, "maximum": 100},
+          "maximo": {"type": "integer", "minimum": 0, "maximum": 100},
+          "comportamento": {"$ref": "comum.schema.json#/$defs/texto"},
+          "fonte": {"$ref": "comum.schema.json#/$defs/fonte"}
+        }
+      }
+    },
+    "ordem_calculo": {"const": ["formula", "arredondamento", "pisos", "teto_familia", "limite_maximo"]},
+    "ordem_calculo_fonte": {"$ref": "comum.schema.json#/$defs/fonte"},
+    "arredondamento": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["score", "fator_m", "aritmetica", "proibido", "fonte"],
+      "properties": {
+        "score": {"$ref": "#/$defs/regra_arredondamento"},
+        "fator_m": {"$ref": "#/$defs/regra_arredondamento"},
+        "aritmetica": {"const": "decimal exata"},
+        "proibido": {"$ref": "comum.schema.json#/$defs/lista_textos"},
+        "fonte": {"$ref": "comum.schema.json#/$defs/fonte"}
+      }
+    },
+    "fator_m": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["formula", "base", "coeficiente", "minimo", "maximo", "sem_formulario", "nota_por_nivel", "m", "cobertura_minima_percentual", "cobertura_descricao", "validade_dias", "validade_descricao", "piso_lacuna_critica", "lacuna_critica", "piso_so_nas_familias_ligadas", "piso_descricao", "limiar_camada_2", "camadas_descricao", "quem_tem_m", "fonte"],
+      "properties": {
+        "formula": {"$ref": "comum.schema.json#/$defs/texto"},
+        "base": {"$ref": "comum.schema.json#/$defs/decimal2"},
+        "coeficiente": {"$ref": "comum.schema.json#/$defs/decimal2"},
+        "minimo": {"$ref": "comum.schema.json#/$defs/decimal2"},
+        "maximo": {"$ref": "comum.schema.json#/$defs/decimal2"},
+        "sem_formulario": {"$ref": "comum.schema.json#/$defs/decimal2"},
+        "nota_por_nivel": {"$ref": "comum.schema.json#/$defs/texto"},
+        "m": {"$ref": "comum.schema.json#/$defs/texto"},
+        "cobertura_minima_percentual": {"type": "integer", "minimum": 0, "maximum": 100},
+        "cobertura_descricao": {"$ref": "comum.schema.json#/$defs/texto"},
+        "validade_dias": {"type": "integer", "minimum": 1},
+        "validade_descricao": {"$ref": "comum.schema.json#/$defs/texto"},
+        "piso_lacuna_critica": {"$ref": "comum.schema.json#/$defs/decimal2"},
+        "lacuna_critica": {"$ref": "comum.schema.json#/$defs/texto"},
+        "piso_so_nas_familias_ligadas": {"type": "boolean"},
+        "piso_descricao": {"$ref": "comum.schema.json#/$defs/texto"},
+        "limiar_camada_2": {"$ref": "comum.schema.json#/$defs/decimal2"},
+        "camadas_descricao": {"$ref": "comum.schema.json#/$defs/texto"},
+        "quem_tem_m": {"$ref": "comum.schema.json#/$defs/texto"},
+        "fonte": {"$ref": "comum.schema.json#/$defs/fonte"}
+      }
+    },
+    "confianca_deteccao": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["limiar", "provisorio", "regra", "fonte"],
+      "properties": {
+        "limiar": {"$ref": "comum.schema.json#/$defs/decimal2"},
+        "provisorio": {"type": "boolean"},
+        "regra": {"$ref": "comum.schema.json#/$defs/texto"},
+        "fonte": {"$ref": "comum.schema.json#/$defs/fonte"}
+      }
+    }
+  },
+  "$defs": {
+    "regra_arredondamento": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["casas", "modo"],
+      "properties": {
+        "casas": {"type": "integer", "minimum": 0},
+        "modo": {"const": "ROUND_HALF_UP"}
+      }
+    }
+  }
+}

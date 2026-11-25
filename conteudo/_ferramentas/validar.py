@@ -13,6 +13,7 @@ from __future__ import annotations
 import argparse
 import copy
 import json
+import math
 import re
 import sys
 from pathlib import Path
@@ -20,6 +21,9 @@ from typing import Any, Callable, Iterator
 
 from jsonschema import Draft202012Validator
 from referencing import Registry, Resource
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import referencia_score as ref  # noqa: E402
 
 CONTEUDO = Path(__file__).resolve().parents[1]
 SCHEMAS = CONTEUDO / "_schemas"
@@ -29,6 +33,8 @@ ARQUIVOS: dict[str, str] = {
     "taxonomia/taxonomia.json": "taxonomia.schema.json",
     "taxonomia/equivalencia.json": "equivalencia.schema.json",
     "normas/normas.json": "normas.schema.json",
+    "score/regra-score.json": "regra-score.schema.json",
+    "score/casos-teste.json": "casos-teste.schema.json",
 }
 
 # Padrões de id procurados dentro de qualquer texto. Um id citado em texto
@@ -267,9 +273,109 @@ def checar_referencias(docs: dict[str, Any]) -> Erros:
     return erros
 
 
+# ---------------------------------------------------------------- score
+
+def checar_regra(docs: dict[str, Any]) -> Erros:
+    doc = docs.get("score/regra-score.json")
+    if not doc:
+        return []
+    rel = "score/regra-score.json"
+    erros: Erros = []
+    try:
+        regra = ref.carregar_regra(doc)
+    except (ref.EntradaInvalida, KeyError, ArithmeticError) as exc:
+        return [f"{rel}: regra ilegível ({exc})"]
+    ids = [f["id"] for f in doc["fatores"]]
+    if ids != list(ref.FATORES):
+        erros.append(f"{rel}: fatores devem estar na ordem {ref.FATORES}")
+    soma_pesos = sum(regra.pesos.values(), ref.dec("0"))
+    if soma_pesos != ref.dec("1.00"):
+        erros.append(f"{rel}: pesos somam {soma_pesos}, deveriam somar 1.00")
+    if regra.escala * 4 * soma_pesos != 100:
+        erros.append(f"{rel}: 25 × 4 × soma dos pesos deve dar 100")
+    for f in doc["fatores"]:
+        if [n["valor"] for n in f["niveis"]] != [0, 1, 2, 3, 4]:
+            erros.append(f"{rel}: fator {f['id']} precisa dos níveis 0 a 4, em ordem")
+    faixas = sorted(regra.faixas, key=lambda x: x[1])
+    proximo = 0
+    for nome, minimo, maximo in faixas:
+        if minimo != proximo or maximo < minimo:
+            erros.append(f"{rel}: faixa {nome} quebra a sequência 0–100 (começa em {minimo})")
+        proximo = maximo + 1
+    if proximo != 101:
+        erros.append(f"{rel}: faixas não terminam em 100")
+    if [f[0] for f in faixas] != ["baixo", "moderado", "alto", "critico"]:
+        erros.append(f"{rel}: faixas fora da ordem baixo, moderado, alto, crítico")
+    m = regra.m
+    if m.base - m.coeficiente != m.minimo or m.base != m.maximo:
+        erros.append(f"{rel}: M = base − coeficiente × m precisa ir de {m.minimo} (m = 1) a {m.maximo} (m = 0)")
+    if not m.minimo <= m.sem_formulario <= m.maximo or not m.minimo <= m.piso_lacuna <= m.maximo:
+        erros.append(f"{rel}: valores de M fora da faixa")
+    return erros
+
+
+def checar_casos(docs: dict[str, Any], motor: Any = ref) -> Erros:
+    """Recalcula cada caso pelo motor dado e compara com o esperado e com a fonte."""
+    doc = docs.get("score/casos-teste.json")
+    regra_doc = docs.get("score/regra-score.json")
+    if not doc or not regra_doc:
+        return []
+    rel = "score/casos-teste.json"
+    erros: Erros = []
+    try:
+        regra = motor.carregar_regra(regra_doc)
+    except (ref.EntradaInvalida, KeyError, ArithmeticError, TypeError) as exc:
+        return [f"{rel}: regra ilegível ({exc})"]
+    for d in sorted(duplicados([c["id"] for c in doc["casos_score"] + doc["casos_m"]])):
+        erros.append(f"{rel}: id de caso repetido: {d}")
+    for c in doc["casos_score"]:
+        onde = f"{rel}: {c['id']}"
+        try:
+            calc = motor.esperado_caso_score(regra, c["entrada"])
+        except (ref.EntradaInvalida, ArithmeticError, TypeError) as exc:
+            erros.append(f"{onde}: entrada recusada ({exc})")
+            continue
+        esperado = c.get("esperado") or {}
+        if calc != esperado:
+            erros.append(f"{onde}: esperado {esperado.get('final')} ({esperado.get('faixa')}), "
+                         f"calculado {calc['final']} ({calc['faixa']})")
+        fonte = c.get("valor_da_fonte")
+        if fonte and (fonte["final"], fonte["faixa"]) != (calc["final"], calc["faixa"]):
+            erros.append(f"{onde}: fonte publica {fonte['final']} ({fonte['faixa']}), "
+                         f"regra dá {calc['final']} ({calc['faixa']})")
+    quest = docs.get("assess/questionario.json")
+    if not quest:
+        if "assess/questionario.json" in ARQUIVOS:
+            erros.append(f"{rel}: casos de M precisam de assess/questionario.json")
+        else:
+            AVISOS.add("casos de M: não conferidos (questionário ainda não registrado em ARQUIVOS)")
+        return erros
+    for c in doc["casos_m"]:
+        onde = f"{rel}: {c['id']}"
+        try:
+            calc = motor.esperado_caso_m(regra, quest["perguntas"], c["entrada"])
+        except (ref.EntradaInvalida, ArithmeticError, TypeError, KeyError) as exc:
+            erros.append(f"{onde}: entrada recusada ({exc})")
+            continue
+        esperado = c.get("esperado") or {}
+        if calc != esperado:
+            erros.append(f"{onde}: esperado M {esperado.get('M')}, calculado {calc['M']}")
+        fonte = c.get("valor_da_fonte")
+        if fonte:
+            if fonte["M"] != calc["M"]:
+                erros.append(f"{onde}: fonte publica M {fonte['M']}, regra dá {calc['M']}")
+            if "m" in fonte and fonte["m"] != calc["m"]:
+                erros.append(f"{onde}: fonte publica m {fonte['m']}, regra dá {calc['m']}")
+    return erros
+
+
+def checar_score(docs: dict[str, Any]) -> Erros:
+    return checar_regra(docs) + checar_casos(docs)
+
+
 # ---------------------------------------------------------------- execução
 
-CHECAGENS: list[Callable[[dict[str, Any]], Erros]] = [checar_schemas, checar_referencias]
+CHECAGENS: list[Callable[[dict[str, Any]], Erros]] = [checar_schemas, checar_referencias, checar_score]
 
 
 def validar(docs: dict[str, Any]) -> Erros:
@@ -308,8 +414,74 @@ def main(argv: list[str] | None = None) -> int:
 
 
 # ---------------------------------------------------------------- defeitos injetados
+#
+# Cada defeito é uma função que recebe uma cópia do conteúdo válido e devolve
+# os erros que o validador acusa. O defeito conta como detectado quando a
+# lista não vem vazia.
 
-def _defeitos() -> list[tuple[str, Callable[[dict[str, Any]], None]]]:
+def _mutacao(mutar: Callable[[dict[str, Any]], None]) -> Callable[[dict[str, Any]], Erros]:
+    def verificar(docs: dict[str, Any]) -> Erros:
+        mutar(docs)
+        return validar(docs)
+    return verificar
+
+
+def _score_float(regra_doc: dict[str, Any], e: dict[str, Any]) -> tuple[int, str]:
+    """A mesma regra em ponto flutuante, com o arredondamento ingênuo floor(x + 0,5)."""
+    pesos = {f["id"]: float(f["peso"]) for f in regra_doc["fatores"]}
+    soma = sum(pesos[k] * e["fatores"][k] for k in ref.FATORES)
+    valor = math.floor(float(regra_doc["multiplicador_escala"]) * soma * float(e["M"]) + 0.5)
+    for p in regra_doc["pisos"]:
+        if p["condicao"] in e["condicoes"]:
+            valor = max(valor, p["minimo"])
+    if e["familia"] == regra_doc["teto_familia"]["familia"]:
+        valor = min(valor, regra_doc["teto_familia"]["maximo"])
+    valor = min(valor, regra_doc["limite_maximo"])
+    faixa = next(f["id"] for f in regra_doc["faixas"] if f["minimo"] <= valor <= f["maximo"])
+    return valor, faixa
+
+
+def _m_float(regra_doc: dict[str, Any], perguntas: list[dict[str, Any]], e: dict[str, Any]) -> str:
+    fm = regra_doc["fator_m"]
+    form = e["formulario"]
+    if form is None or form["idade_dias"] > fm["validade_dias"]:
+        return fm["sem_formulario"]
+    por_id = {q["id"]: q for q in perguntas}
+    respostas = form["respostas"]
+    apresentadas = form.get("apresentadas") or list(por_id)
+    aplicaveis = [q for q in apresentadas if respostas.get(q) != "nao_se_aplica"]
+    respondidas = [q for q in aplicaveis if q in respostas]
+    if not aplicaveis or len(respondidas) / len(aplicaveis) < fm["cobertura_minima_percentual"] / 100:
+        return fm["sem_formulario"]
+    nota = {q: 0.0 if respostas[q] == "nao_sei" else respostas[q] / 4 for q in respondidas}
+    m = sum(por_id[q]["peso"] * nota[q] for q in respondidas) / sum(por_id[q]["peso"] for q in respondidas)
+    M = math.floor((float(fm["base"]) - float(fm["coeficiente"]) * m) * 100 + 0.5) / 100
+    lacuna = any(por_id[q]["critica"] and (respostas[q] == "nao_sei" or respostas[q] <= 1)
+                 and e["familia"] in por_id[q]["familias"] for q in respondidas)
+    if lacuna:
+        M = max(M, float(fm["piso_lacuna_critica"]))
+    return f"{M:.2f}"
+
+
+def _motor_float(docs: dict[str, Any]) -> Erros:
+    """Roda os casos num motor em ponto flutuante: algum caso precisa acusar a diferença."""
+    erros: Erros = []
+    regra_doc = docs["score/regra-score.json"]
+    casos = docs["score/casos-teste.json"]
+    for c in casos["casos_score"]:
+        final, faixa = _score_float(regra_doc, c["entrada"])
+        if (final, faixa) != (c["esperado"]["final"], c["esperado"]["faixa"]):
+            erros.append(f"{c['id']}: ponto flutuante dá {final}, o esperado é {c['esperado']['final']}")
+    quest = docs.get("assess/questionario.json")
+    if quest:
+        for c in casos["casos_m"]:
+            M = _m_float(regra_doc, quest["perguntas"], c["entrada"])
+            if M != c["esperado"]["M"]:
+                erros.append(f"{c['id']}: ponto flutuante dá M {M}, o esperado é {c['esperado']['M']}")
+    return erros
+
+
+def _defeitos() -> list[tuple[str, Callable[[dict[str, Any]], Erros]]]:
     def familia_inexistente(d: dict[str, Any]) -> None:
         d["taxonomia/taxonomia.json"]["familias"][0]["fronteiras"][0]["quando"] += " (ver F9)"
 
@@ -317,16 +489,24 @@ def _defeitos() -> list[tuple[str, Callable[[dict[str, Any]], None]]]:
         d["taxonomia/taxonomia.json"]["familias"][0]["normas"].append("LGPD-ART999")
 
     def norma_sem_verificar(d: dict[str, Any]) -> None:
-        for n in d["normas/normas.json"]["normas"]:
-            if not n["nos_referenciais"]:
-                n["verificar"] = False
-                return
+        primeira = next(n for n in d["normas/normas.json"]["normas"] if not n["nos_referenciais"])
+        primeira["verificar"] = False
 
-    return [
-        ("família F9 citada em texto", familia_inexistente),
-        ("norma inexistente citada pela família", norma_inexistente),
-        ("norma fora dos Referenciais sem verificar", norma_sem_verificar),
+    def peso_errado(d: dict[str, Any]) -> None:
+        d["score/regra-score.json"]["fatores"][0]["peso"] = "0.35"
+
+    def float_nos_dados(d: dict[str, Any]) -> None:
+        d["score/casos-teste.json"]["casos_score"][1]["entrada"]["M"] = float("1.15")
+
+    defeitos: list[tuple[str, Callable[[dict[str, Any]], Erros]]] = [
+        ("família F9 citada em texto", _mutacao(familia_inexistente)),
+        ("norma inexistente citada pela família", _mutacao(norma_inexistente)),
+        ("norma fora dos Referenciais sem verificar", _mutacao(norma_sem_verificar)),
+        ("peso do fator I trocado de 0.30 para 0.35", _mutacao(peso_errado)),
+        ("M gravado como float (1.15) em vez de texto decimal", _mutacao(float_nos_dados)),
+        ("motor em ponto flutuante no lugar de Decimal", _motor_float),
     ]
+    return defeitos
 
 
 def injetar_defeitos() -> int:
@@ -338,12 +518,10 @@ def injetar_defeitos() -> int:
             print(f"  - {e}")
         return 1
     falhas = 0
-    for nome, mutar in _defeitos():
-        copia = copy.deepcopy(docs)
-        mutar(copia)
-        achados = validar(copia)
+    for nome, verificar in _defeitos():
+        achados = verificar(copy.deepcopy(docs))
         if achados:
-            print(f"detectado: {nome} -> {achados[0]}")
+            print(f"detectado: {nome} ({len(achados)} erro(s)); primeiro: {achados[0]}")
         else:
             print(f"NÃO DETECTADO: {nome}")
             falhas += 1

@@ -9,6 +9,7 @@
 |---|---|---|---|---|
 | E0 — Reconhecimento e estrutura | ☑ | `chore: estrutura inicial do repositório` | `ls conteudo/`; ler a seção "Divergências entre fontes" | respostas às dúvidas abaixo |
 | E1 — Taxonomia + schema | ☑ | `feat(conteudo): taxonomia v1` | `python conteudo/_ferramentas/validar.py` e `python -m pytest conteudo/_ferramentas/tests` | equivalência com o padrão Diego (Wallace); playbooks citados só são conferidos a partir do E3 |
+| E2 — Regra do score, referência Decimal e casos de teste | ☑ | `feat(conteudo): regra do score e fator M com casos de teste` | `python conteudo/_ferramentas/validar.py --inject-defects`; `python -m pytest conteudo/_ferramentas/tests/test_score.py` | casos de M com as 25 perguntas só são conferidos a partir do E4 (questionário) |
 
 ## Decisões
 
@@ -24,6 +25,14 @@ Cada decisão foi tomada pela opção mais simples e conservadora quando as font
 | D06 | Técnicas ATT&CK guardam a origem (`prototipo` ou `proposta`). | O rascunho de 16/11 separa o que veio do protótipo do que foi conferido depois; a distinção não pode se perder. |
 | D07 | Todo id citado dentro de texto (família, playbook, ação, pergunta, lacuna) é conferido pelo validador, não só os campos de referência. | Um "siga o PB-SEN" num texto quebra igual a um campo errado. O campo `relato` (fala simulada do usuário) fica fora da varredura. |
 | D08 | Referência a um tipo cujo arquivo ainda não está registrado no validador gera aviso, não erro; depois de registrado, vira erro. | Permite fechar um épico de cada vez sem desligar a checagem. No fim do E3 todos os tipos estão registrados. |
+| D09 | Todo número decimal do conteúdo (pesos, M, limiar) é texto (`"1.15"`); a referência recusa float e int. | JSON não tem tipo decimal: um `1.15` vira float em Python e `Number` em JavaScript, e o erro binário entra na conta antes de qualquer arredondamento. Texto força o leitor a converter para decimal. Dúvida 6. |
+| D10 | Nos casos de teste, `esperado` é gerado pela referência (`--regenerar`) e `valor_da_fonte` guarda o número publicado no documento. O validador exige que os dois batam. | Separa o oráculo independente (o documento) do valor gerado. Se a regra mudar e o documento não, o validador acusa. |
+| D11 | m não é arredondado antes de calcular M; aparece com duas casas só na saída. | A pseudo-regra de 24/11 §8 aplica `arredonda_2_casas` só em M. Há caso de teste em que arredondar m antes muda M (m = 0,624). |
+| D12 | Pisos entram como condições da classificação (`ransomware_ativo`, `vazamento_sensivel_confirmado`, `perda_financeira_em_andamento`), não são deduzidos dos fatores. A saída informa as condições acionadas e o piso que de fato mudou o número. | As fontes definem os pisos por situação, não por fator. Quem afirma a situação é a classificação; o score só aplica. |
+| D13 | O teto de F0 vem depois dos pisos (ordem de 24/11). Há um caso de teste que documenta isso com uma entrada incoerente. | Segue a ordem publicada; a incoerência (F0 com perda financeira) deve ser barrada antes, na classificação. |
+| D14 | Cobertura do formulário conferida em inteiros (`respondidas × 100 ≥ 80 × aplicáveis`); formulário com 180 dias ainda vale, com 181 vence. | Evita divisão e arredondamento na fronteira de 80%; "mais de 180 dias" (24/11 §3) exclui o 180. |
+| D15 | O caso "senha digitada em página falsa" usa família F1 (estágio E3), embora a tabela de 24/11 §4 o chame de F3. | Regra R3: sem acesso de terceiro confirmado, fica F1. Nos casos de score o M entra pronto, então a família não muda o número. |
+| D16 | Bordas de faixa testadas com vetores que caem em 28,75/30, 53,75/55 e 78,75/80. Valores x,5 exatos nas bordas não existem com os pesos e Ms das fontes (busca exaustiva). | A busca percorreu os 3.125 vetores de fatores com os Ms das fontes. |
 
 ## Dúvidas para o Brunno
 
