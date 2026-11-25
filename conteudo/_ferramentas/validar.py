@@ -17,6 +17,9 @@ import math
 import re
 import sys
 from pathlib import Path
+
+if sys.version_info < (3, 11):
+    sys.exit("validar.py requer Python 3.11 ou mais recente")
 from typing import Any, Callable, Iterator
 
 from jsonschema import Draft202012Validator
@@ -128,6 +131,9 @@ def checar_schemas(docs: dict[str, Any]) -> Erros:
         for erro in sorted(validador.iter_errors(docs[rel]), key=lambda e: list(e.absolute_path)):
             caminho = "/".join(str(p) for p in erro.absolute_path) or "(raiz)"
             erros.append(f"{rel}: schema: {caminho}: {erro.message}")
+    usados = set(ARQUIVOS.values()) | {"comum.schema.json"}
+    for nome in sorted(set(schemas) - usados):
+        erros.append(f"_schemas/{nome}: schema sem arquivo de conteúdo registrado")
     return erros
 
 
@@ -708,7 +714,12 @@ def main(argv: list[str] | None = None) -> int:
         return 1
     for aviso in sorted(AVISOS):
         print(f"aviso: {aviso}")
-    print(f"OK: {len(ARQUIVOS)} arquivos validados, referências cruzadas conferidas.")
+    docs, _ = carregar_conteudo()
+    casos = docs["score/casos-teste.json"]
+    ouro = [r for r in docs["conjunto-ouro/relatos.json"]["relatos"] if r["esperado"]]
+    print(f"OK: {len(ARQUIVOS)} arquivos validados contra o schema; referências cruzadas conferidas; "
+          f"{len(casos['casos_score'])} casos de score, {len(casos['casos_m'])} casos de M e "
+          f"{len(ouro)} relatos do conjunto-ouro reproduzidos pela referência.")
     return 0
 
 
