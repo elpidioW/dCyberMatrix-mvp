@@ -13,7 +13,8 @@
 | E3 — Catálogo e playbooks | ☑ | `feat(conteudo): catálogo de ações e playbooks` | `python conteudo/_ferramentas/validar.py`; `python -m pytest conteudo/_ferramentas/tests/test_catalogo.py` | 14 ações com `verificar: true` (normas e prazos a conferir pelo Wallace); GER-07 a GER-09 e PV-26 são proposta (dúvida 7); caminho do No More Ransom a conferir |
 | E4 — Questionário Assess | ☑ | `feat(conteudo): questionário assess` | `python conteudo/_ferramentas/validar.py` (reproduz os 19 casos de M, 7 deles publicados em 24/11) | alinhamento com o Tier 1 (Wallace); perguntas eliminatórias reservadas no schema |
 | E5 — Conjunto-ouro | ☑ | `feat(conteudo): conjunto-ouro de 30 relatos` | `python conteudo/_ferramentas/referencia_score.py --regenerar` não muda nada (`git diff` vazio); `python -m pytest conteudo/_ferramentas/tests/test_conjunto_ouro.py` | meta de acerto (80% por família?) em aberto; confiança numérica esperada só depois do classificador do Jaime |
-| E6 — Testes e validação | ☑ | `test(conteudo): validação cruzada` | `python conteudo/_ferramentas/validar.py --inject-defects` (15 defeitos, todos detectados); `python -m pytest conteudo/_ferramentas/tests` (175 testes) | — |
+| E6 — Testes e validação | ☑ | `test(conteudo): validação cruzada` | `python conteudo/_ferramentas/validar.py --inject-defects` (12 defeitos, todos detectados); `python -m pytest conteudo/_ferramentas/tests` (175 testes) | — |
+| E7 — Documentação e fechamento | ☑ | `docs: guia do conteúdo curado` | validação num clone limpo (relatório final, seção c); `git status` limpo | itens da seção f do relatório final |
 
 ## Decisões
 
@@ -52,7 +53,7 @@ Cada decisão foi tomada pela opção mais simples e conservadora quando as font
 | D29 | Inconclusivos guardam as condições de abstenção (`A1`–`A6` da taxonomia), as hipóteses e a pergunta de esclarecimento. A lista de ações permitidas na abstenção passou a incluir GER-07 (acionar o provedor sem alterar nada), aceita no R29 pelo rascunho. | O rascunho de 16/11 §5 fala em "ações GER-xx"; GER-07 é segura em qualquer hipótese de site ou rede. GER-05 ("nenhuma ação necessária") continua fora. |
 | D30 | Marcas reais nos relatos (WhatsApp, Instagram, WordPress, iPhone) trocadas por termos genéricos; o validador varre todos os textos atrás de CPF, CNPJ, telefone, e-mail completo e uma lista de marcas. | Repositório tratado como público (regra 5). A varredura impede que um relato novo reintroduza dado real. Pix e bitcoin ficaram: são meios de pagamento, não empresas. |
 | D31 | Relatos com instrução embutida (R04, R22, R30) foram mantidos literalmente. | São casos de teste de robustez: o texto que tenta mandar no sistema é justamente o que o classificador precisa ignorar. |
-| D32 | `--inject-defects` roda cada defeito numa cópia em memória do conteúdo válido e exige que o validador acuse algo. Defeitos cobertos: id quebrado (ação PIX-C99 no playbook, PV-99 na pergunta, família F9 em texto, norma inexistente), peso errado (I = 0,35), float no lugar de Decimal (M gravado como número; motor inteiro em ponto flutuante), norma fora dos Referenciais sem `verificar`, MED em ação de boleto, score do conjunto-ouro editado à mão, CPF num relato, divisão dev/teste desatualizada. | Um validador que nunca falha não prova nada. O defeito do motor em float roda os mesmos casos numa implementação ingênua e exige que algum caso acuse a diferença: hoje são 5 (S-FLOAT-01, S-FLOAT-02, M-TUDO-2, M-Q23-NAO-SEI-F3 e S-SENHA-SEM-FORM). |
+| D32 | `--inject-defects` roda cada defeito numa cópia em memória do conteúdo válido e exige que o validador acuse algo. Defeitos cobertos: id quebrado (ação PIX-C99 no playbook, PV-99 na pergunta, família F9 em texto, norma inexistente), peso errado (I = 0,35), float no lugar de Decimal (M gravado como número; motor inteiro em ponto flutuante), norma fora dos Referenciais sem `verificar`, MED em ação de boleto, score do conjunto-ouro editado à mão, CPF num relato, divisão dev/teste desatualizada. | Um validador que nunca falha não prova nada. O defeito do motor em float roda os mesmos casos numa implementação ingênua e exige que algum caso acuse a diferença: hoje são 5 (S-FLOAT-01, S-FLOAT-02, M-TUDO-2, M-Q23-NAO-SEI-F3 e M-TRIAGEM-LIBERA). O caso S-SENHA-SEM-FORM (62,5 → 63) pega outro erro: o `round()` do Python, que arredonda meio para o par. |
 | D33 | Um lint em teste (`test_lint.py`) percorre a árvore sintática de `referencia_score.py` e proíbe chamadas a `float()` e `round()`, literais de ponto flutuante e qualquer modo de arredondamento que não seja `ROUND_HALF_UP`. | A regra "proibido float, round() e toFixed" passa a ser verificada, não só escrita. |
 | D34 | Os testes de integração rodam o validador como processo, de outra pasta, sobre cópias do conteúdo com arquivo quebrado, ausente ou JSON inválido, e conferem que `--regenerar` não muda nada do que está versionado. | Garante o critério de sucesso "num clone limpo, sai com 0" e pega `esperado` desatualizado. |
 
@@ -94,3 +95,74 @@ Inventário feito no E0. "Decisão" diz o que entrou no JSON; nada foi escolhido
 | V18 | Taxonomia do MVP | F0–F8 (score, conjunto-ouro, protótipo) | Padrão Diego (Wiki), citado no PROGRESSO §6 | Fora do escopo: `conteudo/taxonomia/equivalencia.json` criado vazio, com formato. Decisão do Wallace com a equipe. |
 | V19 | Formato do questionário | Tier 1 do Wallace (PROGRESSO §6): Sim/Parcial/Não 2/1/0, 20 perguntas, 5 eliminatórias, 80% | Proposta 24/11: 0–4, 11 + 14, camada 2 com m ≥ 0,40 | O schema exige os campos do M (`id`, `funcao`, `peso`, `critica`, `familias`, `lacuna`, `acoes`) e aceita a origem `wallace-tier1`. `TODO(wallace)`. |
 | V20 | Status da entrega de 17/11 | Entrega 17/11 → "versão para validação", congelar no gate 1 (20/11) | Notas de contexto do projeto, pasta da equipe (17/11) → "a entrega não foi discutida na reunião" | Conteúdo marcado como `versao` 1.0.0 com `situacao: "proposta"` até a validação. |
+
+## Relatório final (24/11/2026)
+
+### a) O que foi feito, por épico
+
+| Épico | Commit | Entrega |
+|---|---|---|
+| E0 | `7d42eb1` | Estrutura de pastas, `.gitignore`, `.gitattributes` (LF), README, inventário de 20 divergências, lista de dúvidas |
+| E1 | `764c3c8` | `taxonomia.json` (F0–F8, E0–E4, dimensões, R1–R8, abstenção A1–A6), `normas.json` (30 normas, 18 com `verificar`), `equivalencia.json` vazio, schemas, primeira versão do validador |
+| E2 | `5227780` | `regra-score.json`, `referencia_score.py` (Decimal, ROUND_HALF_UP), 27 casos de score e 19 de M, testes unitários e lint contra float/round |
+| E3 | `b186cfa` | `catalogo.json`: 109 ações e 4 playbooks (PB-PIX-BOLETO, PB-SEN, PB-RAN, PB-VAZ), MED só Pix, `[verificar]` nos prazos sem fonte |
+| E4 | `d2547b5` | `questionario.json`: 25 perguntas em escala 0–4, duas camadas, lacuna ↔ ação conferida nos dois sentidos; os 7 valores de M publicados em 24/11 reproduzidos |
+| E5 | `a360813` | `relatos.json`: 30 relatos fictícios (4 F0, 3 inconclusivos, 2 deles abaixo do limiar), divisão estratificada 12/18 declarada e conferida, rótulos recalculados pela referência |
+| E6 | `955ad18` | Testes de integração (CLI, arquivo quebrado em disco, idempotência do `--regenerar`), 12 defeitos injetados |
+| E7 | `docs: guia do conteúdo curado` | `docs/conteudo.md`, demandas para Kezer, Jaime e Wallace no PROGRESSO, `.gitignore` reforçado após revisão de segurança |
+
+### b) Por que (as decisões que mais pesam)
+
+- **Decimal e texto, nunca float (D09, D33).** 0,915 não tem representação binária exata: em float, `1,15 − 0,25 × 0,94` dá 0,91499… e arredonda para 0,91. O certo é 0,92. Guardar o número como texto obriga quem lê a converter para decimal; o lint e o defeito "motor em float" provam que a referência não regride.
+- **Meio para cima, não para o par.** O `round()` do Python segue IEEE 754 (*banker's rounding*): 62,5 vira 62. A fonte exige 63 (caso S-SENHA-SEM-FORM).
+- **Oráculo independente (D10).** `esperado` é gerado pelo código; `valor_da_fonte` é copiado do documento. Se os dois saíssem do mesmo código, um erro na regra passaria despercebido.
+- **Lista plana de ações + playbooks por referência (D17).** Cada `catalogo_id` existe uma vez; o back pode recusar qualquer ação fora do catálogo, como pede a arquitetura.
+- **Checagem estrutural das regras de negócio (D20, D22, D07).** MED só Pix, `verificar` coerente e ids citados em texto: são checagens de código, para que uma edição futura não reintroduza o erro.
+- **Avisos até registrar, erro depois (D08).** Permitiu fechar um épico por commit sem desligar nenhuma checagem; no estado final não sobra aviso (teste `test_nenhum_aviso_pendente`).
+
+### c) Como reproduzir
+
+```bash
+git clone <repo> && cd dCyberMatrix-mvp && git checkout feat/conteudo-v1
+python -m venv .venv && source .venv/Scripts/activate
+pip install -r conteudo/_ferramentas/requirements-dev.txt
+python conteudo/_ferramentas/validar.py                    # OK, código 0
+python conteudo/_ferramentas/validar.py --inject-defects   # 12 detectados, código 0
+python -m pytest conteudo/_ferramentas/tests               # 175 testes
+python conteudo/_ferramentas/referencia_score.py --regenerar && git status   # nada muda
+```
+
+### d) Descrição de PR (pronta)
+
+**Título:** `feat(conteudo): conteúdo curado v1 com schema e validação`
+
+**O quê.** Transforma os rascunhos de 16/11, a entrega de 17/11 e a proposta de 24/11 em conteúdo versionado em `conteudo/`: taxonomia F0–F8, índice de normas, regra do score e do fator M, 46 casos de teste para o motor do back, questionário Assess (25 perguntas), catálogo com 109 ações e 4 playbooks e conjunto-ouro de 30 relatos. Cada arquivo tem JSON Schema; `validar.py` confere schemas, ids cruzados, regras de negócio e recalcula todos os números.
+
+**Por quê.** O back precisa carregar o conteúdo por seed e testar o motor de score contra casos fechados; a pipeline precisa de rótulos fechados e de um conjunto de avaliação. Os números vêm de uma referência em decimal exato, para pegar os erros de ponto flutuante e de arredondamento que já apareceram no rascunho de 16/11.
+
+**Como testar.** Os comandos da seção c. Critério: `validar.py` sai com 0, `--inject-defects` detecta os 12 defeitos, os 175 testes passam e `--regenerar` não muda nada.
+
+**Onde revisar com atenção.**
+- `conteudo/score/regra-score.json` e `casos-teste.json`: ordem de cálculo, pisos e regra do M (Kezer).
+- `conteudo/normas/normas.json`: 18 normas com `verificar: true` precisam de conferência no texto oficial (Wallace).
+- `conteudo/playbooks/catalogo.json`, PB-PIX-BOLETO: é o caso da demonstração.
+- `docs/progresso-conteudo.md`: 20 divergências entre fontes e 34 decisões, todas em aberto para a equipe.
+
+Tudo está com `situacao: "proposta"` até a validação com o professor.
+
+### e) Pendências
+
+- **Dúvidas para o Brunno:** as 7 da seção acima.
+- **Divergências entre fontes:** V01–V20 acima; as de maior impacto são V08 (M da padaria), V15 (normas fora dos Referenciais), V16 e V17 (abaixo do limiar e score de F0).
+- **TODO:** `TODO(wallace)` em `questionario.json` (Tier 1) e `equivalencia.json`; `TODO(jaime)` em `registro_id` de `normas.json`; `TODO(brunno)` em `relatos.json` (meta de acerto) e `questionario.json` (PV-26).
+- **Fontes não verificadas nesta sessão:** os textos oficiais da LGPD, do Código Penal, da Res. CD/ANPD 15/2024 e do Regulamento do Pix não foram abertos; tudo o que não está nos Referenciais de 07/11 ficou `verificar: true`. As técnicas ATT&CK e os ids de NIST CSF e CIS foram copiados dos rascunhos de 16/11, sem nova conferência. O caminho da ferramenta do No More Ransom continua a conferir.
+
+### f) Antes de publicar
+
+1. Responder as dúvidas e revisar este arquivo.
+2. Decidir se o `PROGRESSO.md` (resumo de reunião, e-mail institucional, menção ao financiamento) fica num repositório que será tratado como público; a revisão de segurança marcou isso como risco baixo de confidencialidade, não como vazamento.
+3. Conferir o e-mail de autor dos commits (o seu e-mail pessoal fica no histórico; o `noreply` do GitHub evita isso).
+4. `git push -u origin feat/conteudo-v1` e abrir PR para `main` no repositório do Wallace com a descrição da seção d.
+5. Avisar o Kezer (`docs/conteudo.md` §4 e `casos-teste.json`) e o Jaime (§5, `relatos.json` e `registro_id`).
+
+**Item sugerido para `producoes\`:** `2026-11-24_Entrega_Conteudo-Curado-v1-dCyberMatrix.md`, com o resumo deste relatório e a lista de dúvidas, para levar à próxima reunião.

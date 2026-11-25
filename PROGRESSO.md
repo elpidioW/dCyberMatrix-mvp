@@ -2,7 +2,7 @@
 
 > Repositório de trabalho da equipe (não é o repositório oficial da ferramenta). Serve para juntar as produções de cada um e dar corpo ao MVP até o pitch.
 > Atualize este arquivo a cada reunião: marque o que andou, registre decisões com data e mova demandas entre as seções.
-> Última atualização: 24/11/2026, após a reunião de acompanhamento com o Prof. Eliomar.
+> Última atualização: 24/11/2026, após a reunião de acompanhamento com o Prof. Eliomar; conteúdo curado (`conteudo/`) versionado e validado no mesmo dia.
 
 ## 1. Calendário oficial (comunicado da coordenação PIEMP/UFG)
 
@@ -89,6 +89,7 @@ Legenda: ☐ a fazer · ◐ em andamento · ☑ feito · ⚠ depende de decisão
 | ☐ | Cálculo do M a partir das respostas do Assess (mesma regra, mesmos casos de teste) | ⚠ corte |
 | ☐ | Contrato do Cartão do Incidente fechado com o Jaime (`docs/contrato-cartao.json`) | 26/11 |
 | ☐ | Carga do conteúdo de `conteudo/` no banco (seed) e revalidação de `catalogo_id` e `registro_id` | 28/11 |
+| ☐ | Ler os decimais de `conteudo/` como texto (`"1.15"`), nunca como número; não exibir como "Aplica-se" norma com `verificar: true`; MED só quando o meio é Pix (guia em `docs/conteudo.md`, seção 4) | 28/11 |
 | ☐ | Fila para a chamada à pipeline (latência do modelo local de 78–85 s) | 28/11 |
 | ⚠ | Front (telas do chat, cartão e acompanhamento) usando `design/` | definir dono |
 
@@ -102,6 +103,7 @@ Legenda: ☐ a fazer · ◐ em andamento · ☑ feito · ⚠ depende de decisão
 | ☐ | Plano B: classificador por regras/palavra-chave caso o treino não fique pronto até 30/11 | 28/11 |
 | ☐ | Mascaramento de dados pessoais (CPF, cartão, e-mail, telefone, CNPJ, RG) antes do modelo | 30/11 |
 | ☐ | Corpus normativo (1.293 dispositivos, 7.070 itens técnicos) exportado como base normativa com `registro_id` | 30/11 |
+| ☐ | Preencher `registro_id` em `conteudo/normas/normas.json` com os dispositivos do corpus; usar o `dev` do conjunto-ouro para ajustar e o `teste` só para medir (rótulo `deteccao` para o classificador 1) | 30/11 |
 | ⚠ | ISOs sem fonte oficial: não entram no corpus até haver acesso legítimo | — |
 
 ### Wallace — negócio, Assess e roadmap
@@ -110,6 +112,7 @@ Legenda: ☐ a fazer · ◐ em andamento · ☑ feito · ⚠ depende de decisão
 | ◐ | Questionário Tier 1 (20 perguntas, 5 eliminatórias, mínimo 80%) e desenho do Tier 2 (COBIT) | em andamento |
 | ☐ | Subir as perguntas do Tier 1 em `conteudo/assess/` para alinhar com o cálculo do M | 26/11 |
 | ☐ | Decidir com a equipe qual taxonomia vale no MVP (F0–F8 do score ou padrão do Diego/Wiki) e manter uma tabela de equivalência | 26/11 |
+| ☐ | Conferir no texto oficial as normas com `verificar: true` em `conteudo/normas/normas.json` (artigos do CP, LGPD arts. 41, 44, 47 e 49, artigos da Res. CD/ANPD 15/2024, prazo em dobro, MED) e preencher `conteudo/taxonomia/equivalencia.json` | 28/11 |
 | ☐ | Roteiro do pitch de 3 min (04/12) e de 5 min (Demoday) | 02/12 |
 
 ### Equipe (decisões em conjunto)
@@ -133,6 +136,7 @@ Legenda: ☐ a fazer · ◐ em andamento · ☑ feito · ⚠ depende de decisão
 |---|---|---|
 | 24/11 | Criar este repositório de trabalho para juntar as produções e dar corpo ao MVP | equipe |
 | 24/11 | Chat guiado e determinístico, só como interface; classificadores por API atrás dele | Prof. Eliomar |
+| 24/11 | Conteúdo curado em JSON com schema e validador (`python conteudo/_ferramentas/validar.py`); decisões e divergências em `docs/progresso-conteudo.md` (proposta, a validar) | Brunno |
 
 ## 8. Antes de publicar no repositório oficial
 

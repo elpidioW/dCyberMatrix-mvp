@@ -16,3 +16,12 @@ dist/
 *.tfvars
 *.pem
 *.key
+*.pfx
+*.p12
+id_rsa*
+*.tfstate
+*.tfstate.*
+
+# Logs e cobertura
+*.log
+.coverage

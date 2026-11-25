@@ -32,4 +32,4 @@ python conteudo/_ferramentas/validar.py
 python -m pytest conteudo/_ferramentas/tests
 ```
 
-`validar.py` sai com código 0 quando todos os arquivos passam no schema, todas as referências entre arquivos existem e todos os casos de teste do score e do fator M são reproduzidos pelo cálculo de referência. Detalhes em `docs/conteudo.md`.
+`validar.py --inject-defects` prova que as checagens falham quando devem. `validar.py` sai com código 0 quando todos os arquivos passam no schema, todas as referências entre arquivos existem e todos os casos de teste do score e do fator M são reproduzidos pelo cálculo de referência. Detalhes em `docs/conteudo.md`.
