@@ -8,7 +8,7 @@ Branch `feat/design-v1`. Responsável: Brunno. Entrega em `design/`; nada em `fr
 |---|---|---|---|---|
 | E0 — Diagnóstico | ☑ | `docs: diagnóstico visual` | Ler `docs/diagnostico-visual.md`; abrir `design/capturas/antes/` | — |
 | E1 — Tokens | ☑ | `feat(design): tokens e verificação de contraste` | `cd design/_ferramentas && npm ci && npm run contraste` (86 pares, sai com 1 se algum falhar) | — |
-| E2 — Componentes | ☐ | — | — | — |
+| E2 — Componentes | ☑ | `feat(design): componentes` | Abrir `design/componentes.html` no navegador; botão "Tema escuro" no topo | — |
 | E3 — Telas | ☐ | — | — | — |
 | E4 — Validação | ☐ | — | — | — |
 | E5 — Fechamento | ☐ | — | — | — |
@@ -22,6 +22,10 @@ Branch `feat/design-v1`. Responsável: Brunno. Entrega em `design/`; nada em `fr
 | D4 | Cores declaradas uma vez com `light-dark(claro, escuro)` | O protótipo repete o bloco escuro duas vezes; com uma declaração por token não há como os temas divergirem. Suporte: Chrome/Edge 123+, Firefox 120+, Safari 17.5+ |
 | D5 | Régua decorativa (`--cor-regua`) separada da borda de controle (`--cor-borda-controle`) | WCAG 1.4.11 exige 3:1 só para o limite de controles; réguas de tabela a 3:1 ficariam pesadas. O script confere só a borda de controle |
 | D3 | Ferramentas em Node com Playwright 1.65.1 fixado (`design/_ferramentas/package.json` + lock) | É a versão cujo Chromium (rev. 1255) já está instalado na máquina; sem download extra |
+| D6 | Classes com prefixo `dc-` e nomes em português | O front importa `componentes.css` como está; o prefixo evita colisão com o CSS da equipe |
+| D7 | Selo de faixa com 4 segmentos crescentes (1 aceso = baixo … 4 = crítico); inconclusivo com segmentos tracejados | Forma ordinal: a ordem se lê sem cor, em escala de cinza e por quem tem daltonismo |
+| D8 | "Feito" é risco + cor secundária, nunca verde | No protótipo o verde era ao mesmo tempo "risco baixo" e "concluído" |
+| D9 | Score como número + régua linear 0–100 com as faixas na proporção real (30/25/25/21) + tabela de fatores | Substitui o velocímetro: mostra onde o valor cai entre os limites e por quê, sem decoração |
 
 ## Dúvidas para o Brunno
 

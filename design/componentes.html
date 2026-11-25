@@ -1,0 +1,284 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Componentes · dCyberMatrix design v1</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Public+Sans:wght@400..700&family=Source+Serif+4:opsz,wght@8..60,400..700&display=swap">
+<link rel="stylesheet" href="tokens.css">
+<link rel="stylesheet" href="componentes.css">
+<script src="tema.js"></script>
+</head>
+<body>
+<a class="dc-pular" href="#conteudo">Pular para o conteúdo</a>
+<div class="dc-faixa-exemplo"><div class="dc-pagina">Referência do design v1 · todos os dados são fictícios</div></div>
+<header class="dc-cabecalho">
+  <div class="dc-pagina">
+    <a class="dc-marca" href="telas/chat.html">
+      <svg class="dc-marca__simbolo" viewBox="0 0 28 28" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.5"><rect x="1.75" y="1.75" width="6.5" height="6.5"/><rect x="10.75" y="1.75" width="6.5" height="6.5"/><rect x="19.75" y="1.75" width="6.5" height="6.5"/><rect x="1.75" y="10.75" width="6.5" height="6.5"/><rect x="10.75" y="10.75" width="6.5" height="6.5"/><rect x="1.75" y="19.75" width="6.5" height="6.5"/><rect x="10.75" y="19.75" width="6.5" height="6.5"/><rect x="19.75" y="19.75" width="6.5" height="6.5"/></g><rect x="19" y="10" width="8" height="8" style="fill:var(--cor-acento)"/></svg>
+      <span class="dc-marca__nome">dCyberMatrix</span>
+      <span class="dc-marca__servico">Atendimento a golpes e ataques digitais</span>
+    </a>
+    <button class="dc-tema" type="button" data-alternar-tema aria-pressed="false">
+      <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.5" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M8 1.5a6.5 6.5 0 0 1 0 13z" fill="currentColor"/></svg>
+      Tema escuro
+    </button>
+  </div>
+</header>
+
+<main id="conteudo" class="dc-pagina">
+  <div class="dc-pilha dc-pilha--larga" style="padding-top: var(--e-6)">
+    <div class="dc-pilha">
+      <p class="dc-sobretitulo">Design v1 · referência para o front</p>
+      <h1 class="dc-titulo-pagina">Componentes</h1>
+      <p class="dc-lead">Cada bloco abaixo usa só <span class="dc-mono">tokens.css</span> e <span class="dc-mono">componentes.css</span>. O nome da classe aparece acima de cada exemplo. Telas: <a href="telas/chat.html">chat</a>, <a href="telas/incidente.html">incidente</a>, <a href="telas/acompanhamento.html">acompanhamento</a>, <a href="telas/assess.html">Assess</a>.</p>
+    </div>
+
+    <!-- ===================== Tipografia ===================== -->
+    <section class="dc-pilha" aria-labelledby="s-tipo">
+      <h2 class="dc-titulo-secao" id="s-tipo">Tipografia</h2>
+      <div class="dc-amostra">
+        <p class="dc-amostra__nome">.dc-sobretitulo · .dc-titulo-pagina · .dc-lead</p>
+        <p class="dc-sobretitulo">Cartão do incidente</p>
+        <p class="dc-titulo-pagina">Boleto adulterado pago a falso fornecedor</p>
+        <p class="dc-lead">Títulos em Source Serif 4: tom de documento, não de anúncio. Texto em Public Sans, desenhada para serviços públicos digitais. Números sempre tabulares.</p>
+      </div>
+      <div class="dc-amostra">
+        <p class="dc-amostra__nome">.dc-titulo-secao · .dc-titulo-sub · .dc-legenda · .dc-mono</p>
+        <p class="dc-titulo-secao">O que fazer agora</p>
+        <p class="dc-titulo-sub">Primeiros 30 minutos</p>
+        <p class="dc-legenda">Legenda e texto de apoio. Protocolo: <span class="dc-mono">DCM-2026-000123</span> (exemplo)</p>
+        <p class="dc-num">0123456789 · 22,5 + 25 + 5 + 7,5 + 10 = 70</p>
+      </div>
+    </section>
+
+    <!-- ===================== Botões e campos ===================== -->
+    <section class="dc-pilha" aria-labelledby="s-botoes">
+      <h2 class="dc-titulo-secao" id="s-botoes">Botões e campos</h2>
+      <div class="dc-amostra">
+        <p class="dc-amostra__nome">.dc-botao · --secundario · --discreto · [disabled]</p>
+        <div class="dc-linha">
+          <button class="dc-botao" type="button">Ver o cartão do incidente</button>
+          <button class="dc-botao dc-botao--secundario" type="button">Acompanhar um protocolo</button>
+          <button class="dc-botao dc-botao--discreto" type="button">Corrigir resposta</button>
+          <button class="dc-botao" type="button" disabled>Enviando…</button>
+        </div>
+      </div>
+      <div class="dc-amostra">
+        <p class="dc-amostra__nome">.dc-campo · .dc-entrada · --protocolo · .dc-campo--erro</p>
+        <div class="dc-grade dc-grade--metade">
+          <div class="dc-campo">
+            <label class="dc-campo__rotulo" for="c-relato">Conte o que aconteceu</label>
+            <textarea class="dc-entrada" id="c-relato" aria-describedby="c-relato-ajuda">Paguei um boleto de um fornecedor que tinha trocado de banco. Depois o vendedor de sempre ligou cobrando. (exemplo)</textarea>
+            <p class="dc-campo__ajuda" id="c-relato-ajuda">Não escreva senhas nem números de cartão. Nomes, CPF e telefones são mascarados antes da análise.</p>
+          </div>
+          <div class="dc-pilha">
+            <div class="dc-campo">
+              <label class="dc-campo__rotulo" for="c-prot">Número do protocolo</label>
+              <input class="dc-entrada dc-entrada--protocolo" id="c-prot" value="DCM-2026-000123" autocomplete="off">
+            </div>
+            <div class="dc-campo dc-campo--erro">
+              <label class="dc-campo__rotulo" for="c-prot2">Número do protocolo</label>
+              <input class="dc-entrada dc-entrada--protocolo" id="c-prot2" value="DCM-2026" aria-invalid="true" aria-describedby="c-prot2-erro">
+              <p class="dc-campo__erro" id="c-prot2-erro">o protocolo tem o formato DCM-AAAA-NNNNNN.</p>
+            </div>
+            <label class="dc-marcar"><input type="checkbox" checked><span class="dc-marcar__texto">Ação concluída (riscada, sem cor de severidade)</span></label>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== Chat ===================== -->
+    <section class="dc-pilha" aria-labelledby="s-chat">
+      <h2 class="dc-titulo-secao" id="s-chat">Chat guiado</h2>
+      <div class="dc-amostra">
+        <p class="dc-amostra__nome">.dc-chat · .dc-msg--sistema · .dc-msg--usuario · .dc-opcoes · .dc-opcao[aria-pressed]</p>
+        <div class="dc-chat" role="log" aria-label="Conversa de exemplo">
+          <div class="dc-msg dc-msg--sistema">
+            <p class="dc-msg__autor">dCyberMatrix · 14h02</p>
+            <div class="dc-msg__texto"><p>O pagamento já foi feito?</p><p class="dc-legenda">Isso muda a primeira coisa a fazer.</p></div>
+          </div>
+          <fieldset class="dc-opcoes" data-grupo-exemplo>
+            <legend class="dc-visualmente-oculto">O pagamento já foi feito?</legend>
+            <button class="dc-opcao" type="button" data-opcao-exemplo aria-pressed="true"><span class="dc-opcao__tecla">1</span>Sim, já paguei</button>
+            <button class="dc-opcao" type="button" data-opcao-exemplo aria-pressed="false"><span class="dc-opcao__tecla">2</span>Ainda não paguei</button>
+            <button class="dc-opcao" type="button" data-opcao-exemplo aria-pressed="false"><span class="dc-opcao__tecla">3</span>Não sei<span class="dc-opcao__ajuda">Tudo bem: seguimos e perguntamos de outro jeito.</span></button>
+          </fieldset>
+          <div class="dc-msg dc-msg--usuario">
+            <p class="dc-msg__autor">Você · 14h03</p>
+            <div class="dc-msg__texto"><p>Sim, já paguei</p></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== Severidade ===================== -->
+    <section class="dc-pilha" aria-labelledby="s-sev">
+      <h2 class="dc-titulo-secao" id="s-sev">Selo de faixa</h2>
+      <div class="dc-amostra">
+        <p class="dc-amostra__nome">.dc-selo --baixo · --moderado · --alto · --critico · --inconclusivo · (sem modificador = sem ameaça)</p>
+        <p class="dc-legenda">Cor + rótulo + forma: o número de segmentos acesos dá a ordem mesmo em escala de cinza.</p>
+        <div class="dc-linha">
+          <span class="dc-selo dc-selo--baixo"><span class="dc-selo__marca" aria-hidden="true"><i></i><i></i><i></i><i></i></span>Baixo</span>
+          <span class="dc-selo dc-selo--moderado"><span class="dc-selo__marca" aria-hidden="true"><i></i><i></i><i></i><i></i></span>Moderado</span>
+          <span class="dc-selo dc-selo--alto"><span class="dc-selo__marca" aria-hidden="true"><i></i><i></i><i></i><i></i></span>Alto</span>
+          <span class="dc-selo dc-selo--critico"><span class="dc-selo__marca" aria-hidden="true"><i></i><i></i><i></i><i></i></span>Crítico</span>
+          <span class="dc-selo"><span class="dc-selo__marca" aria-hidden="true"><i></i><i></i><i></i><i></i></span>Sem ameaça identificada</span>
+          <span class="dc-selo dc-selo--inconclusivo"><span class="dc-selo__marca" aria-hidden="true"><i></i><i></i><i></i><i></i></span>Inconclusivo</span>
+        </div>
+        <div class="dc-linha">
+          <span class="dc-selo dc-selo--grande dc-selo--alto"><span class="dc-selo__marca" aria-hidden="true"><i></i><i></i><i></i><i></i></span>Risco alto</span>
+          <span class="dc-etiqueta">Em andamento</span>
+          <span class="dc-etiqueta dc-etiqueta--conferir">A conferir na norma</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== Score ===================== -->
+    <section class="dc-pilha" aria-labelledby="s-score">
+      <h2 class="dc-titulo-secao" id="s-score">Bloco de score com fatores</h2>
+      <div class="dc-amostra">
+        <p class="dc-amostra__nome">.dc-score · .dc-escala · .dc-tabela--empilha · .dc-nivel</p>
+        <div class="dc-score">
+          <div class="dc-score__topo">
+            <p class="dc-score__numero" aria-label="Score de risco 70 de 100">70<span class="dc-score__de"> /100</span></p>
+            <div class="dc-score__faixa">
+              <span class="dc-selo dc-selo--grande dc-selo--alto"><span class="dc-selo__marca" aria-hidden="true"><i></i><i></i><i></i><i></i></span>Risco alto</span>
+              <span class="dc-legenda">Faixa de 55 a 79: agir agora e observar os prazos.</span>
+            </div>
+          </div>
+          <div class="dc-escala" aria-hidden="true" style="--valor: 70">
+            <div class="dc-escala__faixas"><span class="f-baixo"></span><span class="f-moderado"></span><span class="f-alto"></span><span class="f-critico"></span></div>
+            <div class="dc-escala__marcador"><span>70</span></div>
+            <div class="dc-escala__marcas"><span style="left:0">0</span><span style="left:30%">30</span><span style="left:55%">55</span><span style="left:80%">80</span><span style="left:100%">100</span></div>
+          </div>
+          <div class="dc-tabela-rolagem">
+            <table class="dc-tabela dc-tabela--empilha">
+              <caption>Por que 70: cada fator vai de 0 a 4 e tem um peso. Pontos = nível × peso × 25.</caption>
+              <thead><tr><th scope="col">Fator</th><th scope="col">Nível</th><th scope="col" class="dc-n">Peso</th><th scope="col" class="dc-n">Pontos</th></tr></thead>
+              <tbody>
+                <tr><th scope="row">Impacto potencial</th><td data-rotulo="Nível"><span><span class="dc-nivel" data-nivel="3" aria-hidden="true"><i></i><i></i><i></i><i></i></span> 3 de 4</span></td><td class="dc-n" data-rotulo="Peso">0,30</td><td class="dc-n" data-rotulo="Pontos">22,5</td></tr>
+                <tr><th scope="row">Estágio</th><td data-rotulo="Nível"><span><span class="dc-nivel" data-nivel="4" aria-hidden="true"><i></i><i></i><i></i><i></i></span> 4 de 4</span></td><td class="dc-n" data-rotulo="Peso">0,25</td><td class="dc-n" data-rotulo="Pontos">25,0</td></tr>
+              </tbody>
+              <tfoot><tr><th scope="row" colspan="3">Score (2 de 5 fatores no exemplo)</th><td class="dc-n">…</td></tr></tfoot>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== Prazo e ações ===================== -->
+    <section class="dc-pilha" aria-labelledby="s-prazo">
+      <h2 class="dc-titulo-secao" id="s-prazo">Prazo e ações por horizonte</h2>
+      <div class="dc-amostra">
+        <p class="dc-amostra__nome">.dc-prazo · --agora · .dc-prazo-curto</p>
+        <div class="dc-linha" style="gap: var(--e-7)">
+          <div class="dc-prazo dc-prazo--agora"><span class="dc-prazo__rotulo">Primeiros</span><span class="dc-prazo__valor">30<small>min</small></span><span class="dc-prazo__quando">até 14h32 de hoje</span></div>
+          <div class="dc-prazo"><span class="dc-prazo__rotulo">Até</span><span class="dc-prazo__valor">24<small>h</small></span><span class="dc-prazo__quando">até 26/11, 14h02</span></div>
+          <div class="dc-prazo"><span class="dc-prazo__rotulo">Até</span><span class="dc-prazo__valor">72<small>h</small></span><span class="dc-prazo__quando">até 28/11, 14h02</span></div>
+          <div class="dc-prazo"><span class="dc-prazo__rotulo">Prevenção</span><span class="dc-prazo__valor">30–90<small>dias</small></span><span class="dc-prazo__quando">sem data fixa</span></div>
+        </div>
+        <p>Registre o boletim de ocorrência <span class="dc-prazo-curto" style="--fatia: 25%">até 24 h</span>.</p>
+      </div>
+      <div class="dc-amostra">
+        <p class="dc-amostra__nome">.dc-horizontes · .dc-horizonte · .dc-acoes · .dc-acao</p>
+        <div class="dc-horizontes">
+          <div class="dc-horizonte">
+            <div class="dc-prazo dc-prazo--agora"><span class="dc-prazo__rotulo">Primeiros</span><span class="dc-prazo__valor">30<small>min</small></span><span class="dc-prazo__quando">até 14h32</span></div>
+            <ol class="dc-acoes">
+              <li class="dc-acao">
+                <p class="dc-acao__texto">Fale com o seu banco pelo canal oficial, diga que foi fraude, peça a contestação e o bloqueio possível, e anote o protocolo.</p>
+                <p class="dc-acao__porque">O banco é quem pode tentar reter ou contestar o valor.</p>
+                <p class="dc-acao__meta"><span><b>Quem:</b> titular da conta que pagou</span><span><b>Pronto quando:</b> protocolo, data e hora anotados</span><span class="dc-mono">PIX-C03</span></p>
+              </li>
+            </ol>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== Avisos ===================== -->
+    <section class="dc-pilha" aria-labelledby="s-avisos">
+      <h2 class="dc-titulo-secao" id="s-avisos">Avisos e limites</h2>
+      <div class="dc-amostra">
+        <p class="dc-amostra__nome">.dc-aviso --alto · --critico · --neutro · --info · .dc-nao-faca</p>
+        <div class="dc-aviso dc-aviso--alto">
+          <p class="dc-aviso__titulo">Não faça</p>
+          <ul class="dc-nao-faca">
+            <li>Negociar com o golpista ou fazer novo pagamento para "liberar" ou "estornar" o anterior.</li>
+            <li>Pagar "taxa de desbloqueio" ou serviço que promete recuperar o dinheiro.</li>
+          </ul>
+        </div>
+        <div class="dc-aviso dc-aviso--critico"><p class="dc-aviso__titulo">Risco crítico</p><p>Exemplo de alerta no topo: oferecer apoio humano.</p></div>
+        <div class="dc-aviso dc-aviso--neutro"><p class="dc-aviso__titulo">Inconclusivo</p><p>Não deu para saber com segurança se é golpe. Veja o que fazer por precaução.</p></div>
+        <div class="dc-aviso dc-aviso--info"><p class="dc-aviso__titulo">Guarde o número do protocolo</p><p>É com ele que você volta para ver o cartão e marcar o que já fez.</p></div>
+      </div>
+      <div class="dc-amostra">
+        <p class="dc-amostra__nome">.dc-limites</p>
+        <div class="dc-limites">
+          <p class="dc-limites__titulo">O que esta ferramenta não faz</p>
+          <ul>
+            <li>Orienta; quem executa é você. Nada é feito na sua conta ou nos seus aparelhos.</li>
+            <li>Nunca pede senha, código ou dados bancários.</li>
+            <li>Não emite parecer jurídico.</li>
+            <li>Não promete recuperar o dinheiro: a devolução depende de haver saldo nas contas alcançadas.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== Tabela e norma ===================== -->
+    <section class="dc-pilha" aria-labelledby="s-tabela">
+      <h2 class="dc-titulo-secao" id="s-tabela">Tabela, norma, protocolo e progresso</h2>
+      <div class="dc-amostra">
+        <p class="dc-amostra__nome">.dc-tabela (densa, réguas finas, números à direita)</p>
+        <div class="dc-tabela-rolagem" tabindex="0" role="region" aria-label="Faixas do score">
+          <table class="dc-tabela">
+            <thead><tr><th scope="col">Faixa</th><th scope="col" class="dc-n">De</th><th scope="col" class="dc-n">Até</th><th scope="col">O que a página mostra</th></tr></thead>
+            <tbody>
+              <tr><th scope="row"><span class="dc-selo dc-selo--baixo"><span class="dc-selo__marca" aria-hidden="true"><i></i><i></i><i></i><i></i></span>Baixo</span></th><td class="dc-n">0</td><td class="dc-n">29</td><td>Orientação e prevenção; sem prazo.</td></tr>
+              <tr><th scope="row"><span class="dc-selo dc-selo--moderado"><span class="dc-selo__marca" aria-hidden="true"><i></i><i></i><i></i><i></i></span>Moderado</span></th><td class="dc-n">30</td><td class="dc-n">54</td><td>Plano de ação em até 72 h.</td></tr>
+              <tr><th scope="row"><span class="dc-selo dc-selo--alto"><span class="dc-selo__marca" aria-hidden="true"><i></i><i></i><i></i><i></i></span>Alto</span></th><td class="dc-n">55</td><td class="dc-n">79</td><td>"Faça agora" em destaque e prazos legais.</td></tr>
+              <tr><th scope="row"><span class="dc-selo dc-selo--critico"><span class="dc-selo__marca" aria-hidden="true"><i></i><i></i><i></i><i></i></span>Crítico</span></th><td class="dc-n">80</td><td class="dc-n">100</td><td>Alerta no topo e oferta de apoio humano.</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="dc-legenda">Fonte das faixas: <span class="dc-mono">conteudo/score/regra-score.json</span>.</p>
+      </div>
+      <div class="dc-amostra">
+        <p class="dc-amostra__nome">.dc-norma · .dc-etiqueta--conferir</p>
+        <div class="dc-norma">
+          <div class="dc-linha"><p class="dc-norma__nome">LGPD, art. 46</p><span class="dc-etiqueta">Pode se aplicar</span></div>
+          <p class="dc-norma__resumo">Exige medidas técnicas e administrativas aptas a proteger dados pessoais.</p>
+          <p class="dc-norma__caso">No seu caso: só se dados de clientes ou funcionários foram usados no golpe.</p>
+        </div>
+      </div>
+      <div class="dc-amostra">
+        <p class="dc-amostra__nome">.dc-protocolo · .dc-progresso · .dc-tempo · .dc-dados</p>
+        <div class="dc-grade dc-grade--metade">
+          <div class="dc-pilha">
+            <div class="dc-protocolo"><span class="dc-sobretitulo">Protocolo</span><span class="dc-protocolo__numero">DCM-2026-000123</span></div>
+            <div class="dc-progresso" aria-label="Progresso do formulário">
+              <div class="dc-progresso__camadas">
+                <div class="dc-progresso__camada"><div class="dc-progresso__barra" style="--feito: 100"><span></span></div><p class="dc-progresso__rotulo"><b>1 · Triagem</b><span>11 de 11</span></p></div>
+                <div class="dc-progresso__camada"><div class="dc-progresso__barra" style="--feito: 21"><span></span></div><p class="dc-progresso__rotulo"><b>2 · Aprofundamento</b><span>3 de 14</span></p></div>
+              </div>
+            </div>
+            <dl class="dc-dados"><dt>Aberto em</dt><dd>25/11/2026, 14h02</dd><dt>Família</dt><dd>F1 · Engenharia social e fraude</dd></dl>
+          </div>
+          <ol class="dc-tempo">
+            <li data-estado="feito"><div><p>Relato recebido</p><p class="dc-tempo__quando">25/11, 14h02</p></div></li>
+            <li data-estado="feito"><div><p>Análise concluída</p><p class="dc-tempo__quando">25/11, 14h04</p></div></li>
+            <li data-estado="agora"><div><p>Ações em andamento: 3 de 8 feitas</p><p class="dc-tempo__quando">agora</p></div></li>
+          </ol>
+        </div>
+      </div>
+    </section>
+  </div>
+</main>
+
+<footer class="dc-rodape"><div class="dc-pagina"><span>dCyberMatrix · design v1 (proposta)</span><span>Símbolo provisório: logo definitiva é decisão da equipe</span></div></footer>
+</body>
+</html>
