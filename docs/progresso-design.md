@@ -9,7 +9,7 @@ Branch `feat/design-v1`. Responsável: Brunno. Entrega em `design/`; nada em `fr
 | E0 — Diagnóstico | ☑ | `docs: diagnóstico visual` | Ler `docs/diagnostico-visual.md`; abrir `design/capturas/antes/` | — |
 | E1 — Tokens | ☑ | `feat(design): tokens e verificação de contraste` | `cd design/_ferramentas && npm ci && npm run contraste` (86 pares, sai com 1 se algum falhar) | — |
 | E2 — Componentes | ☑ | `feat(design): componentes` | Abrir `design/componentes.html` no navegador; botão "Tema escuro" no topo | — |
-| E3 — Telas | ☐ | — | — | — |
+| E3 — Telas | ☑ | `feat(design): telas de referência` | Abrir `design/telas/chat.html` e seguir os links do rodapé (incidente, acompanhamento, Assess) | Textos de consentimento e de limites definitivos (`conteudo/chatbot/`, demanda de 01–03/12) |
 | E4 — Validação | ☐ | — | — | — |
 | E5 — Fechamento | ☐ | — | — | — |
 
@@ -26,6 +26,12 @@ Branch `feat/design-v1`. Responsável: Brunno. Entrega em `design/`; nada em `fr
 | D7 | Selo de faixa com 4 segmentos crescentes (1 aceso = baixo … 4 = crítico); inconclusivo com segmentos tracejados | Forma ordinal: a ordem se lê sem cor, em escala de cinza e por quem tem daltonismo |
 | D8 | "Feito" é risco + cor secundária, nunca verde | No protótipo o verde era ao mesmo tempo "risco baixo" e "concluído" |
 | D9 | Score como número + régua linear 0–100 com as faixas na proporção real (30/25/25/21) + tabela de fatores | Substitui o velocímetro: mostra onde o valor cai entre os limites e por quê, sem decoração |
+| D10 | Caso de exemplo = relato R03 (conjunto `dev`) + caso de teste S-ROADMAP-03: F1, E4, I3 E4 D1 A2 U4, M 1,00, score 70 | Números e ações saem de `conteudo/`, nada inventado; R03 é do conjunto de ajuste, não do de teste |
+| D11 | Prazos contados a partir da abertura do caso | Regra mais simples e verificável pelo back; contar do momento do golpe exige um dado que o usuário nem sempre sabe |
+| D12 | Norma com `verificar: true` aparece como "A conferir na norma" (etiqueta tracejada), nunca "Aplica-se" | Regra de `docs/conteudo.md`, seção 4 |
+| D13 | Resultado do Assess calculado com `conteudo/_ferramentas/referencia_score.py` a partir de 25 respostas fictícias (m = 0,42, M = 1,05) | O exemplo obedece à regra do M; o front pode conferir os mesmos números |
+| D14 | Radial com anéis tracejados em 40% e 70% | São os limites Inicial/Básico/Gerenciado de `questionario.json`; a tabela ao lado repete os valores (gráfico nunca é a única fonte) |
+| D15 | Os dois estados do Assess (pergunta e resultado) ficam na mesma página, separados por um divisor | Referência estática: o front vê os dois estados sem precisar de JS |
 
 ## Dúvidas para o Brunno
 
