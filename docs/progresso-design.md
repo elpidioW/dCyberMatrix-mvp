@@ -12,7 +12,7 @@ Branch `feat/design-v1`. Responsável: Brunno. Entrega em `design/`; nada em `fr
 | E3 — Telas | ☑ | `feat(design): telas de referência` | Abrir `design/telas/chat.html` e seguir os links do rodapé (incidente, acompanhamento, Assess) | Textos de consentimento e de limites definitivos (`conteudo/chatbot/`, demanda de 01–03/12) |
 | E4 — Validação | ☑ | `test(design): validação` | `cd design/_ferramentas && npm run verificar` (contraste + autoteste com defeitos injetados + 20 combinações página × tema × largura); capturas em `design/capturas/depois/` | — |
 | E5 — Fechamento | ☑ | `docs: guia de design` | Ler `docs/design.md` e `design/README.md` | Decisões da equipe (seção "Dúvidas para o Brunno") |
-| E6 — Protótipo repaginado e imagens de apresentação | ☑ | `feat(design): protótipo com a identidade v1 e imagens de apresentação` | Abrir `design/prototipo/prototipo-v1.html`; ver `design/apresentacao/imagens/` (15 PNG 1920×1080); regerar com `npm run apresentacao` | — |
+| E6 — Protótipo repaginado e imagens de apresentação | ☑ | `feat(design): protótipo com a identidade v1 e imagens de apresentação` | Abrir `design/prototipo/prototipo-v1.html`; ver `design/apresentacao/imagens/` (17 PNG 1920×1080, todas do protótipo); regerar com `npm run apresentacao` | — |
 
 ## Decisões
 
@@ -39,8 +39,9 @@ Branch `feat/design-v1`. Responsável: Brunno. Entrega em `design/`; nada em `fr
 | D19 | O protótipo repaginado é uma cópia em `design/prototipo/prototipo-v1.html`; o `.html` da raiz fica intacto | O original é da equipe e serve de "antes"; a cópia mantém o JS e o layout e troca só o bloco de estilo, o símbolo e os ícones |
 | D20 | No protótipo, o velocímetro virou número + régua 0–100, o selo de risco ganhou os 4 segmentos (desenhados só em CSS) e o CP art. 171 passou de "Aplica-se" para "A conferir na norma" | Mesmas regras de D7, D9 e D12; as duas primeiras são troca de componente dentro do mesmo cartão, sem mudar a disposição da página |
 | D21 | No protótipo, `grid-template-columns: 236px minmax(0,1fr)` | O original já passava da largura em 390 px nas telas com tabela (plano, incidentes, normas, organização): a coluna `1fr` não encolhia abaixo da tabela |
-| D22 | Dois casos extras para as imagens: ransomware (R06 + S-ROADMAP-04, 96, crítico, playbook PB-RAN) e phishing sem clique (R01 + S-ROADMAP-01, 28, baixo) | Mostram a escala inteira com números e ações de `conteudo/`; o caso 1 continua sendo o boleto (70) |
-| D23 | Imagens de apresentação geradas por script (`gerar-apresentacao.mjs`), em PNG 1920×1080 com legenda | Regeráveis depois de qualquer mudança no design; captura em densidade 2× para o texto ficar nítido no projetor; 3,9 MB no total |
+| D22 | Dois casos extras no protótipo (`CASOS` no JS), como incidentes do histórico da mesma empresa: ransomware INC-2026-0018 (R06 + S-ROADMAP-04, 96, crítico, playbook PB-RAN) e phishing INC-2026-0035 (R01 + S-ROADMAP-01, 28, baixo) | Mostram a escala inteira com números e ações de `conteudo/`; ficam como resolvidos para o painel continuar com um único caso em andamento (o boleto, 70) |
+| D23 | Imagens de apresentação geradas por script (`gerar-apresentacao.mjs`) a partir do protótipo, em PNG 1920×1080 com legenda | Regeráveis depois de qualquer mudança; captura em densidade 2× para o texto ficar nítido no projetor; 4,7 MB no total |
+| D25 | Produto único: Assess, Guide e Chat são módulos da mesma ferramenta, e o layout de referência para apresentar é o do protótipo | Definição da equipe desde o início. A primeira versão das imagens (layout das telas de referência) foi para `design/_revisar/apresentacao-telas-v1/` |
 | D24 | O marcador da régua do score termina logo abaixo da faixa | Em 96 a linha cortava o número "100" da régua |
 
 ## Dúvidas para o Brunno

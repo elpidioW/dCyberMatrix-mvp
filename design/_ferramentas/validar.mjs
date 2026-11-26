@@ -26,8 +26,6 @@ const PAGINAS = [
   ["incidente", "telas/incidente.html"],
   ["acompanhamento", "telas/acompanhamento.html"],
   ["assess", "telas/assess.html"],
-  ["caso-ransomware", "apresentacao/casos/incidente-ransomware.html"],
-  ["caso-phishing", "apresentacao/casos/incidente-phishing.html"],
 ];
 const TEMAS = [["claro", "light"], ["escuro", "dark"]];
 const LARGURAS = [390, 1440];

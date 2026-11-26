@@ -106,7 +106,7 @@ main{overflow-y:auto;padding:28px clamp(16px,4vw,40px) 56px}
 .pill.sev.s-critico{background:var(--crit-soft);color:var(--crit);--b1:var(--on);--b2:var(--on);--b3:var(--on);--b4:var(--on)}
 .bar{height:6px;background:var(--surface-2);border-radius:var(--r1);overflow:hidden}
 .bar>div{height:100%;background:var(--accent);border-radius:0}
-.bar.ok>div{background:var(--ok)} .bar.warn>div{background:var(--warn)} .bar.high>div{background:var(--high)}
+.bar.ok>div{background:var(--ok)} .bar.warn>div{background:var(--warn)} .bar.high>div{background:var(--high)} .bar.crit>div{background:var(--crit)}
 
 .tw{overflow-x:auto}
 table{width:100%;border-collapse:collapse;font-size:14px}
@@ -127,6 +127,8 @@ textarea{resize:vertical;min-height:120px}
 .alert{border-left:4px solid var(--high);background:var(--high-soft);border-radius:var(--r1);padding:14px 16px;display:flex;flex-direction:column;gap:6px}
 .alert>b:first-child{color:var(--high);font:600 20px/1.2 var(--display)}
 .alert b{color:inherit}
+.alert.crit{border-left-color:var(--crit);background:var(--crit-soft)} .alert.crit>b:first-child{color:var(--crit)}
+.alert.neutro{border-left-color:var(--neutral);background:var(--neutral-soft)} .alert.neutro>b:first-child{color:var(--ink)}
 .note{background:var(--accent-soft);border-left:3px solid var(--accent);border-radius:var(--r1);padding:10px 12px;font-size:13px}
 .steps{display:flex;gap:0;flex-wrap:wrap;border-bottom:1px solid var(--line)}
 .steps a{font-size:13px;text-decoration:none;color:var(--muted);padding:8px 12px;border-bottom:3px solid transparent;margin-bottom:-1px}
@@ -148,7 +150,7 @@ textarea{resize:vertical;min-height:120px}
 .escala .faixas span:nth-child(3){background:var(--high)} .escala .faixas span:nth-child(4){background:var(--crit)}
 .escala .faixas span{opacity:.35} .escala .faixas span.na{opacity:1}
 .escala .marca{position:absolute;top:0;left:calc(var(--v)*1%);transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;font-size:12px;font-weight:650}
-.escala .marca::after{content:"";width:2px;height:20px;background:var(--ink)}
+.escala .marca::after{content:"";width:2px;height:15px;background:var(--ink)} /* termina na faixa, sem cruzar os números */
 .escala .marcas{position:relative;height:16px;font-size:11px;color:var(--muted);margin-top:4px}
 .escala .marcas span{position:absolute;transform:translateX(-50%)}
 .escala .marcas span:first-child{transform:none} .escala .marcas span:last-child{transform:translateX(-100%)}
@@ -202,7 +204,8 @@ const INCS=[
  {id:'INC-2026-0039',data:'03/11/2026',tipo:'Senha do e-mail digitada em página falsa',fam:'F3 · Abuso de contas e credenciais',score:72,st:'Resolvido'},
  {id:'INC-2026-0035',data:'21/10/2026',tipo:'Phishing recebido, ninguém clicou',fam:'F1 · Engenharia social e fraude',score:28,st:'Resolvido'},
  {id:'INC-2026-0031',data:'08/10/2026',tipo:'Spam comercial',fam:'F0 · Sem ameaça',score:8,st:'Encerrado'},
- {id:'INC-2026-0027',data:'19/09/2026',tipo:'Planilha de clientes com link público',fam:'F4 · Vazamento e exposição de dados',score:64,st:'Resolvido'}];
+ {id:'INC-2026-0027',data:'19/09/2026',tipo:'Planilha de clientes com link público',fam:'F4 · Vazamento e exposição de dados',score:64,st:'Resolvido'},
+ {id:'INC-2026-0018',data:'14/07/2026',tipo:'Arquivos cifrados com pedido de resgate',fam:'F2 · Programa malicioso',score:96,st:'Resolvido'}];
 const ACOES=[
  {h:'Contingência',t:'Conteste o pagamento pelo MED no app do banco',pq:'Aciona o bloqueio do valor nas contas por onde o dinheiro passou.',quem:'Rafael (financeiro)',prazo:'Agora',ver:'Protocolo da contestação',ref:'NIST CSF 2.0 · Responder'},
  {h:'Contingência',t:'Avise o banco pelo canal oficial e peça o bloqueio do valor',pq:'Reforça a contestação e registra o horário do aviso.',quem:'Rafael (financeiro)',prazo:'Agora',ver:'Número do atendimento',ref:'NIST CSF 2.0 · Responder'},
@@ -294,7 +297,7 @@ Prazo aplicado: 6 dias úteis (agente de pequeno porte, prazo em dobro).`}];
 const EQUIPE=[['Marina Duarte','Sócia-administradora','Administradora'],['Rafael Nogueira','Financeiro','Membro'],['Lívia Prado','Vendas','Membro'],['Caio Mendes','Suporte de TI externo','Convidado']];
 
 /* ---------- estado ---------- */
-const S={ans:[0,1,1,2,null,null,null,null],qi:4,done:new Set([0,1]),tq:[0,0,null],guideF:'Todos',incF:'Todos',docI:0,rating:0,normQ:'',atalho:4,cad:0,pipe:0,
+const S={caso:'INC-2026-0042',ans:[0,1,1,2,null,null,null,null],qi:4,done:new Set([0,1]),tq:[0,0,null],guideF:'Todos',incF:'Todos',docI:0,rating:0,normQ:'',atalho:4,cad:0,pipe:0,
  chat:[['bot','Estou com o caso INC-2026-0042 aberto. O que você quer saber?'],['me','O banco disse que a contestação pode levar alguns dias. Preciso fazer mais alguma coisa enquanto isso?'],['bot','Sim. Registre o boletim de ocorrência até 19/11 e envie o número ao banco, porque isso reforça o pedido de devolução. Enquanto aguarda, não faça nenhum novo pagamento a esse contato.']]};
 let timer=null;
 
@@ -335,7 +338,7 @@ V.painel=()=>{const dn=S.done.size;return head('Visão geral','Bom dia, Marina',
 <div class="card tile"><span>Maturidade de segurança</span><b class="num">${MATURIDADE}<small class="muted" style="font-size:15px"> /100</small></b><div class="bar warn"><div style="width:${MATURIDADE}%"></div></div><a class="small" href="#maturidade">Ver por área</a></div>
 <div class="card tile"><span>Ações do incidente concluídas</span><b class="num">${dn} de ${ACOES.length}</b><div class="bar"><div style="width:${dn/ACOES.length*100}%"></div></div><a class="small" href="#acompanhamento">Ver checklist</a></div>
 <div class="card tile"><span>Plano de prevenção</span><b class="num">2 de 8</b><div class="bar"><div style="width:25%"></div></div><a class="small" href="#plano">Ver plano</a></div>
-<div class="card tile"><span>Incidentes em 2026</span><b class="num">${INCS.length}</b><span>3 de nível Alto, todos com plano</span><a class="small" href="#incidentes">Ver histórico</a></div></div>
+<div class="card tile"><span>Incidentes em 2026</span><b class="num">${INCS.length}</b><span>1 crítico e 3 altos, todos com plano</span><a class="small" href="#incidentes">Ver histórico</a></div></div>
 <div class="grid split"><div class="card"><div class="row between"><h2>Próximas ações</h2><a class="small" href="#acompanhamento">Todas</a></div><div class="list">${ACOES.map((a,i)=>[a,i]).filter(([a,i])=>!S.done.has(i)).slice(0,4).map(([a])=>`<div class="item"><div><b>${a.t}</b><div class="small muted">${a.quem}</div></div><span class="pill ${a.h==='Prevenção'?'':'high'}">${a.prazo}</span></div>`).join('')}</div></div>
 <div class="card"><h2>Maturidade por área</h2>${bars()}<a class="btn sm" style="align-self:flex-start" href="#diagnostico">Continuar diagnóstico</a></div></div>`};
 const bars=()=>`<div class="stack">${NIST.map(([n,v])=>`<div><div class="row between small"><span>${n}</span><span class="num muted">${v}</span></div><div class="bar ${v<40?'high':v<55?'warn':'ok'}"><div style="width:${v}%"></div></div></div>`).join('')}</div>`;
@@ -386,36 +389,85 @@ V.analise=()=>flow('analise')+head('Chat','Analisando o seu caso','Cada etapa fi
 `<div class="card" style="max-width:720px"><div class="pipe">${PIPE.map((p,i)=>`<div class="${i<S.pipe?'ok':i===S.pipe?'now':''}"><span>${i<S.pipe?OK:i+1}</span>${p}<em>${i<S.pipe?'Concluída':i===S.pipe?'Em andamento':''}</em></div>`).join('')}</div>
 <div class="row between"><span class="small muted">${S.pipe>=PIPE.length?'Resposta validada, sem necessidade de revisão humana.':'Aguarde, você não precisa fazer nada.'}</span><a class="btn ${S.pipe>=PIPE.length?'pri':''}" href="#cartao">Abrir Cartão do Incidente</a></div></div>`;
 
-V.cartao=()=>{const fat=[['Impacto potencial',3,'0,30'],['Estágio do incidente',4,'0,25'],['Dados pessoais',1,'0,20'],['Alcance',2,'0,15'],['Urgência',4,'0,10']];
-return flow('cartao')+head('Cartão do Incidente','Falso fornecedor com pagamento realizado','<span class="mono">INC-2026-0042</span> · aberto em 16/11/2026 às 14h10 · F1 Engenharia social e fraude, com impacto financeiro (F7)','<a class="btn" href="#assistente">Tirar dúvidas no chat</a><a class="btn pri" href="#acompanhamento">Acompanhar ações</a>')+
-`<div class="grid split"><div class="alert"><b>Faça agora</b><ol style="margin:0;padding-left:20px" class="stack">${ACOES.slice(0,3).map((a,i)=>`<li><b style="color:inherit">${a.t}</b>${S.done.has(i)?' <span class="pill ok">Feito</span>':''}<div class="small">${a.pq}</div></li>`).join('')}</ol>
-<span class="small"><b>Não faça:</b> negociar com o golpista ou pagar de novo para liberar o valor anterior.</span></div>
-<div class="card"><div class="score"><span class="eyebrow">Score de risco</span><div class="row between" style="align-items:flex-end"><p class="valor" aria-label="70 de 100">70<small> /100</small></p><div class="row"><span class="pill sev s-alto">Risco alto</span><span class="pill">Confiança 0,86</span></div></div>
-<div class="escala" style="--v:70" aria-hidden="true"><div class="marca">70</div><div class="faixas"><span></span><span></span><span class="na"></span><span></span></div><div class="marcas"><span style="left:0">0</span><span style="left:30%">30</span><span style="left:55%">55</span><span style="left:80%">80</span><span style="left:100%">100</span></div></div>
-<p class="small muted">Faixa Alto: de 55 a 79. O número mede a gravidade para a empresa, não a chance de ser golpe.</p></div></div></div>
-<div class="grid g2"><div class="card"><h2>Por que chegamos a isso</h2><ul style="margin:0;padding-left:20px" class="stack"><li>O favorecido do pagamento não é o fornecedor cadastrado.</li><li>O número de WhatsApp não consta nos contatos da Cimentos Araguaia.</li><li>A mensagem pedia troca de banco com urgência.</li><li>O fornecedor verdadeiro cobrou a mesma nota depois.</li></ul>
-<h3>Fatores do score</h3><div class="tw"><table><tbody>${fat.map(([n,v,p])=>`<tr><td>${n}</td><td class="muted small num">peso ${p}</td><td style="width:38%"><div class="bar high"><div style="width:${v*25}%"></div></div></td><td class="num">${v}/4</td></tr>`).join('')}</tbody></table></div><p class="small muted">Ajuste de maturidade aplicado: 1,00. Técnica MITRE ATT&amp;CK: T1566.</p></div>
-<div class="card"><h2>Fundamentos legais</h2>
-<div class="cite"><div class="row"><b>Código Penal, art. 171, § 2º-A</b><span class="pill">Contextual</span><span class="pill dash">A conferir na norma</span></div><p class="small"><b>O que diz:</b> trata da fraude cometida por meio eletrônico.</p><p class="small"><b>No seu caso:</b> a loja é vítima. É a base para o boletim de ocorrência.</p></div>
-<div class="cite maybe"><div class="row"><b>LGPD, art. 46</b><span class="pill">Nuclear</span><span class="pill dash">Pode se aplicar</span></div><p class="small"><b>O que diz:</b> exige medidas de segurança para proteger dados pessoais.</p><p class="small"><b>No seu caso:</b> só se a conta de e-mail da loja tiver sido invadida. A ação 6 do plano confirma isso.</p></div>
-<p class="small muted">Possíveis enquadramentos, sem valor de parecer jurídico. Base normativa revisada em 20/10/2026. <a href="#normas">Ver base</a></p></div></div>
-<div class="grid g3">${['Intervenção','Prevenção'].map(h=>`<div class="card"><span class="eyebrow">${h==='Intervenção'?'Até 72 horas':'30 a 90 dias'}</span><h3>${h}</h3><ul style="margin:0;padding-left:18px" class="stack small">${ACOES.filter(a=>a.h===h).map(a=>`<li>${a.t}</li>`).join('')}</ul></div>`).join('')}
-<div class="card"><span class="eyebrow">Prontos para revisar</span><h3>Documentos</h3><ul style="margin:0;padding-left:18px" class="stack small">${DOCS.slice(0,4).map(d=>`<li>${d.n}</li>`).join('')}</ul><a class="btn sm" style="align-self:flex-start" href="#documentos">Abrir documentos</a></div></div>`};
+/* ---------- casos com Cartão do Incidente (fictícios; números e ações de conteudo/) ---------- */
+const ATIVO='INC-2026-0042';
+const CASOS={
+ 'INC-2026-0042':{titulo:'Falso fornecedor com pagamento realizado',aberto:'16/11/2026 às 14h10',fam:'F1 Engenharia social e fraude, com impacto financeiro (F7)',score:70,conf:'0,86',
+  alerta:'Faça agora',acoes:ACOES,
+  naoFaca:'negociar com o golpista ou pagar de novo para liberar o valor anterior.',
+  porque:['O favorecido do pagamento não é o fornecedor cadastrado.','O número de WhatsApp não consta nos contatos da Cimentos Araguaia.','A mensagem pedia troca de banco com urgência.','O fornecedor verdadeiro cobrou a mesma nota depois.'],
+  fat:[3,4,1,2,4],nota:'Ajuste de maturidade aplicado: 1,00. Técnica MITRE ATT&amp;CK: T1566.',
+  normas:[{n:'Código Penal, art. 171, § 2º-A',c:'Contextual',conferir:1,diz:'trata da fraude cometida por meio eletrônico.',caso:'a loja é vítima. É a base para o boletim de ocorrência.'},
+   {n:'LGPD, art. 46',c:'Nuclear',talvez:1,diz:'exige medidas de segurança para proteger dados pessoais.',caso:'só se a conta de e-mail da loja tiver sido invadida. A ação 6 do plano confirma isso.'}],
+  docs:DOCS.slice(0,4).map(d=>d.n),
+  prazos:[['Boletim de ocorrência','Recomendado em até 72 horas','3 dias','high'],['Comunicação à ANPD e aos titulares','Só se houver dados pessoais afetados. Prazo em dobro para pequeno porte: 6 dias úteis.','A confirmar','dash'],['Guarda do registro do incidente','Res. CD/ANPD 15/2024, art. 10','5 anos · gerado','ok']]},
+ 'INC-2026-0018':{titulo:'Arquivos cifrados com pedido de resgate',aberto:'14/07/2026 às 08h15',fam:'F2 Programa malicioso (ransomware), estágio E4',score:96,
+  alerta:'Pare e faça isto primeiro',
+  acoes:[
+   {h:'Contingência',t:'Desconecte da rede o servidor e os computadores afetados (tire o cabo e desligue o Wi-Fi), sem desligar nem formatar',pq:'Impede que o programa chegue a outras máquinas e ao backup.',quem:'Caio (suporte externo)',prazo:'Agora',ver:'Cabos retirados e Wi-Fi desligado',ref:'Catálogo · RAN-C01'},
+   {h:'Contingência',t:'Desconecte o HD de backup do servidor e não o ligue em nenhuma máquina suspeita',pq:'Se o backup for cifrado, não há de onde restaurar.',quem:'Caio (suporte externo)',prazo:'Agora',ver:'HD guardado fora da loja',ref:'Catálogo · RAN-C02'},
+   {h:'Contingência',t:'Fotografe a tela e a nota de resgate e copie dois ou três arquivos cifrados para um pendrive vazio',pq:'Evidência para o boletim de ocorrência e para identificar a variante.',quem:'Caio (suporte externo)',prazo:'1ª hora',ver:'Fotos e amostras salvas',ref:'Catálogo · RAN-C03'},
+   {h:'Contingência',t:'Avise a Marina e pare o uso do sistema de vendas',pq:'Evita que alguém religue as máquinas ou apague arquivos.',quem:'Quem percebeu',prazo:'Agora',ver:'Sistema parado',ref:'Catálogo · RAN-C04'},
+   {h:'Intervenção',t:'Verifique os outros equipamentos e contas e troque as senhas a partir de um equipamento limpo',pq:'O invasor pode ter usado uma senha da loja para entrar.',quem:'Caio (suporte externo)',prazo:'Até 15/07',ver:'Lista de equipamentos conferidos',ref:'Catálogo · RAN-I01'},
+   {h:'Intervenção',t:'Registre boletim de ocorrência com as fotos e a nota de resgate',pq:'Formaliza o crime.',quem:'Marina',prazo:'Até 15/07',ver:'Número do BO',ref:'Catálogo · RAN-I03'},
+   {h:'Intervenção',t:'Avalie se há risco ou dano relevante aos titulares e, se houver, comunique a ANPD e os titulares',pq:'O servidor guarda o cadastro de clientes e a folha de pagamento.',quem:'Marina, com assessoria jurídica',prazo:'3 dias úteis [a conferir]',ver:'Avaliação registrada',ref:'Catálogo · RAN-I04'},
+   {h:'Prevenção',t:'Mantenha uma cópia do backup desconectada ou em nuvem com histórico de versões',pq:'O backup ligado ao servidor foi o ponto fraco deste caso.',quem:'Caio (suporte externo)',prazo:'30 dias',ver:'Cópia desconectada semanal',ref:'Catálogo · PV-16'},
+   {h:'Prevenção',t:'Teste a restauração a partir do backup e repita a cada 6 meses',pq:'Backup que nunca foi testado pode não funcionar na hora.',quem:'Caio (suporte externo)',prazo:'90 dias',ver:'Teste registrado',ref:'Catálogo · PV-22'}],
+  naoFaca:'pagar o resgate, formatar antes de guardar as evidências ou ligar o backup numa máquina suspeita.',
+  porque:['Os arquivos do servidor e de dois computadores ganharam uma extensão estranha e não abrem.','Há uma nota em inglês pedindo pagamento em bitcoin em todas as pastas.','O HD de backup estava ligado ao servidor.','O servidor guarda o cadastro de clientes e a folha de pagamento.'],
+  fat:[4,4,4,3,4],nota:'Ajuste de maturidade aplicado: 1,00. Ransomware ativo garante no mínimo 80; o cálculo deu 96,25.',
+  normas:[{n:'LGPD, arts. 46 e 48',c:'Nuclear',talvez:1,diz:'medidas de segurança para dados pessoais e comunicação de incidente com risco ou dano relevante.',caso:'há dados financeiros de clientes e funcionários; a avaliação é a ação 7.'},
+   {n:'Código Penal, arts. 154-A e 158',c:'Contextual',conferir:1,diz:'invasão de dispositivo informático e extorsão.',caso:'a loja é vítima. É a base para o boletim de ocorrência.'}],
+  docs:['Roteiro do boletim de ocorrência','Avaliação de comunicação à ANPD','Registro interno do incidente'],
+  prazos:[['Boletim de ocorrência','Registrado em 14/07/2026','Feito','ok'],['Comunicação à ANPD e aos titulares','3 dias úteis do conhecimento [a conferir]. Avaliada com a assessoria jurídica.','Avaliada','ok'],['Guarda do registro do incidente','Res. CD/ANPD 15/2024, art. 10','5 anos · gerado','ok']]},
+ 'INC-2026-0035':{titulo:'E-mail falso pedindo para "validar" a conta',aberto:'21/10/2026 às 09h40',fam:'F1 Engenharia social e fraude (phishing), estágio E1',score:28,
+  alerta:'Faça agora',
+  acoes:[
+   {h:'Contingência',t:'Não clique, não responda e não digite senha até confirmar a origem',pq:'Até aqui ninguém foi prejudicado.',quem:'Lívia (vendas)',prazo:'Agora',ver:'Ninguém clicou no botão',ref:'Catálogo · GER-01'},
+   {h:'Contingência',t:'Confirme a origem entrando no e-mail pelo endereço do provedor, digitado por você',pq:'O aviso verdadeiro, se existir, aparece lá dentro.',quem:'Caio (suporte externo)',prazo:'Hoje',ver:'Nenhum aviso real na conta',ref:'Catálogo · GER-02'},
+   {h:'Contingência',t:'Guarde a mensagem e o e-mail original',pq:'Mostram o remetente verdadeiro.',quem:'Lívia (vendas)',prazo:'Hoje',ver:'Mensagem salva na pasta do incidente',ref:'Catálogo · GER-03'},
+   {h:'Prevenção',t:'Ative a verificação em duas etapas no e-mail e nos apps bancários',pq:'Mesmo com a senha digitada, o invasor não entra.',quem:'Caio (suporte externo)',prazo:'30 dias',ver:'MFA ativo nas 12 contas',ref:'Catálogo · PV-10'},
+   {h:'Prevenção',t:'Faça uma orientação curta para a equipe sobre os golpes mais comuns',pq:'Quem reconhece o golpe não clica.',quem:'Marina',prazo:'90 dias',ver:'Orientação feita',ref:'Catálogo · PV-13'}],
+  naoFaca:'clicar em "validar agora" para ver o que acontece ou apagar a mensagem antes de guardar uma cópia.',
+  porque:['O remetente é "suporte@", mas o resto do endereço é uma sequência de letras sem sentido.','A mensagem ameaça bloquear a conta no mesmo dia.','O botão "validar agora" leva para fora do provedor de e-mail.','Ninguém clicou nem digitou senha.'],
+  fat:[2,1,0,1,1],nota:'Ajuste de maturidade aplicado: 1,00. A soma deu 27,5, arredondada para 28.',
+  normas:[{n:'Código Penal, art. 171, § 2º-A',c:'Contextual',conferir:1,diz:'trata da fraude cometida por meio eletrônico.',caso:'houve tentativa, sem prejuízo.'}],
+  docs:['Registro interno do incidente'],
+  prazos:[['Comunicação à ANPD e aos titulares','Nenhum dado pessoal foi exposto.','Não se aplica',''],['Registro interno do incidente','Caso guardado no histórico da empresa.','Gerado','ok']]}};
+const FATORES=[['Impacto potencial','0,30'],['Estágio do incidente','0,25'],['Dados pessoais','0,20'],['Alcance','0,15'],['Urgência','0,10']];
+const FAIXAS=[['Baixo',0,29],['Moderado',30,54],['Alto',55,79],['Crítico',80,100]];
+const caso=()=>CASOS[S.caso]||CASOS[ATIVO];
+const feitas=c=>S.caso===ATIVO?S.done:new Set(c.acoes.map((_,i)=>i)); /* casos antigos já estão resolvidos */
+const alertaCls=s=>s>=80?'crit':s>=55?'':'neutro';
 
-V.acompanhamento=()=>{const dn=S.done.size;return flow('acompanhamento')+head('Acompanhamento','Checklist do incidente','<span class="mono">INC-2026-0042</span> · Falso fornecedor com pagamento realizado',`${scorePill(70)}<button class="btn" data-act="toast" data-v="Incidente marcado como resolvido. A maturidade será reavaliada no Assess.">Marcar como resolvido</button>`)+
-`<div class="grid split"><div class="card"><div class="row between"><h2>Ações</h2><span class="small muted num">${dn} de ${ACOES.length} concluídas</span></div><div class="bar"><div style="width:${dn/ACOES.length*100}%"></div></div>
-${['Contingência','Intervenção','Prevenção'].map(h=>`<h3 style="margin-top:6px">${h}</h3><div class="list">${ACOES.map((a,i)=>[a,i]).filter(([a])=>a.h===h).map(([a,i])=>`<div class="item"><button class="check ${S.done.has(i)?'done':''}" data-act="done" data-v="${i}" aria-label="Marcar ação ${i+1} como ${S.done.has(i)?'pendente':'concluída'}">${S.done.has(i)?OK:''}</button><div><b class="${S.done.has(i)?'done-t':''}">${a.t}</b><div class="small muted">${a.quem} · Como verificar: ${a.ver}</div><div class="small muted">${a.ref}</div></div><span class="pill ${S.done.has(i)?'ok':h==='Prevenção'?'':'high'}">${S.done.has(i)?'Concluída':a.prazo}</span></div>`).join('')}</div>`).join('')}</div>
-<div class="stack"><div class="card"><h2>Prazos</h2><div class="list">
-<div class="item"><div><b>Boletim de ocorrência</b><div class="small muted">Recomendado em até 72 horas</div></div><span class="pill high">3 dias</span></div>
-<div class="item"><div><b>Comunicação à ANPD e aos titulares</b><div class="small muted">Só se houver dados pessoais afetados. Prazo em dobro para pequeno porte: 6 dias úteis.</div></div><span class="pill dash">A confirmar</span></div>
-<div class="item"><div><b>Guarda do registro do incidente</b><div class="small muted">Res. CD/ANPD 15/2024, art. 10</div></div><span class="pill ok">5 anos · gerado</span></div></div></div>
+V.cartao=()=>{const c=caso(),id=S.caso,dn=feitas(c),fx=FAIXAS.findIndex(([,a,b])=>c.score>=a&&c.score<=b),[nf]=FAIXAS[fx];
+const fatores=c.fat.map((v,i)=>[FATORES[i][0],v,FATORES[i][1]]);
+return (id===ATIVO?flow('cartao'):'')+head('Cartão do Incidente',c.titulo,`<span class="mono">${id}</span> · aberto em ${c.aberto} · ${c.fam}`,`<a class="btn" href="#${id===ATIVO?'assistente':'incidentes'}">${id===ATIVO?'Tirar dúvidas no chat':'Voltar ao histórico'}</a><a class="btn pri" href="#acompanhamento/${id}">Acompanhar ações</a>`)+
+`<div class="grid split"><div class="alert ${alertaCls(c.score)}"><b>${c.alerta}</b><ol style="margin:0;padding-left:20px" class="stack">${c.acoes.map((a,i)=>[a,i]).filter(([a])=>a.h==='Contingência').map(([a,i])=>`<li><b style="color:inherit">${a.t}</b>${dn.has(i)?' <span class="pill ok">Feito</span>':''}<div class="small">${a.pq}</div></li>`).join('')}</ol>
+<span class="small"><b>Não faça:</b> ${c.naoFaca}</span></div>
+<div class="card"><div class="score"><span class="eyebrow">Score de risco</span><div class="row between" style="align-items:flex-end"><p class="valor" aria-label="${c.score} de 100">${c.score}<small> /100</small></p><div class="row"><span class="pill sev s-${SEV[lvl(c.score)[1]]}">Risco ${nf.toLowerCase()}</span>${c.conf?`<span class="pill">Confiança ${c.conf}</span>`:''}</div></div>
+<div class="escala" style="--v:${c.score}" aria-hidden="true"><div class="marca">${c.score}</div><div class="faixas">${FAIXAS.map((_,i)=>`<span class="${i===fx?'na':''}"></span>`).join('')}</div><div class="marcas"><span style="left:0">0</span><span style="left:30%">30</span><span style="left:55%">55</span><span style="left:80%">80</span><span style="left:100%">100</span></div></div>
+<p class="small muted">Faixa ${nf}: de ${FAIXAS[fx][1]} a ${FAIXAS[fx][2]}. O número mede a gravidade para a empresa, não a chance de ser golpe.</p></div></div></div>
+<div class="grid g2"><div class="card"><h2>Por que chegamos a isso</h2><ul style="margin:0;padding-left:20px" class="stack">${c.porque.map(p=>`<li>${p}</li>`).join('')}</ul>
+<h3>Fatores do score</h3><div class="tw"><table><tbody>${fatores.map(([n,v,p])=>`<tr><td>${n}</td><td class="muted small num">peso ${p}</td><td style="width:38%"><div class="bar ${lvl(c.score)[1]}"><div style="width:${v*25}%"></div></div></td><td class="num">${v}/4</td></tr>`).join('')}</tbody></table></div><p class="small muted">${c.nota}</p></div>
+<div class="card"><h2>Fundamentos legais</h2>
+${c.normas.map(n=>`<div class="cite ${n.talvez?'maybe':''}"><div class="row"><b>${n.n}</b><span class="pill">${n.c}</span>${n.conferir?'<span class="pill dash">A conferir na norma</span>':'<span class="pill dash">Pode se aplicar</span>'}</div><p class="small"><b>O que diz:</b> ${n.diz}</p><p class="small"><b>No seu caso:</b> ${n.caso}</p></div>`).join('')}
+<p class="small muted">Possíveis enquadramentos, sem valor de parecer jurídico. Base normativa revisada em 20/10/2026. <a href="#normas">Ver base</a></p></div></div>
+<div class="grid g3">${['Intervenção','Prevenção'].map(h=>{const l=c.acoes.filter(a=>a.h===h);return `<div class="card"><span class="eyebrow">${h==='Intervenção'?'Até 72 horas':'30 a 90 dias'}</span><h3>${h}</h3>${l.length?`<ul style="margin:0;padding-left:18px" class="stack small">${l.map(a=>`<li>${a.t}</li>`).join('')}</ul>`:'<p class="small muted">Nenhuma ação necessária neste prazo.</p>'}</div>`}).join('')}
+<div class="card"><span class="eyebrow">${id===ATIVO?'Prontos para revisar':'Gerados'}</span><h3>Documentos</h3><ul style="margin:0;padding-left:18px" class="stack small">${c.docs.map(d=>`<li>${d}</li>`).join('')}</ul>${id===ATIVO?'<a class="btn sm" style="align-self:flex-start" href="#documentos">Abrir documentos</a>':''}</div></div>`};
+
+V.acompanhamento=()=>{const c=caso(),id=S.caso,ativo=id===ATIVO,dn=feitas(c),n=c.acoes.length;
+return (ativo?flow('acompanhamento'):'')+head('Acompanhamento','Checklist do incidente',`<span class="mono">${id}</span> · ${c.titulo}`,`${scorePill(c.score)}${ativo?'<button class="btn" data-act="toast" data-v="Incidente marcado como resolvido. A maturidade será reavaliada no Assess.">Marcar como resolvido</button>':`<span class="pill">Resolvido</span><a class="btn" href="#cartao/${id}">Ver Cartão do Incidente</a>`}`)+
+`<div class="grid split"><div class="card"><div class="row between"><h2>Ações</h2><span class="small muted num">${dn.size} de ${n} concluídas</span></div><div class="bar"><div style="width:${dn.size/n*100}%"></div></div>
+${['Contingência','Intervenção','Prevenção'].map(h=>{const l=c.acoes.map((a,i)=>[a,i]).filter(([a])=>a.h===h);return l.length?`<h3 style="margin-top:6px">${h}</h3><div class="list">${l.map(([a,i])=>`<div class="item"><button class="check ${dn.has(i)?'done':''}" ${ativo?`data-act="done" data-v="${i}"`:'disabled'} aria-label="Marcar ação ${i+1} como ${dn.has(i)?'pendente':'concluída'}">${dn.has(i)?OK:''}</button><div><b class="${dn.has(i)?'done-t':''}">${a.t}</b><div class="small muted">${a.quem} · Como verificar: ${a.ver}</div><div class="small muted">${a.ref}</div></div><span class="pill ${dn.has(i)?'ok':h==='Prevenção'?'':'high'}">${dn.has(i)?'Concluída':a.prazo}</span></div>`).join('')}</div>`:''}).join('')}</div>
+<div class="stack"><div class="card"><h2>Prazos</h2><div class="list">${c.prazos.map(([t,s,p,k])=>`<div class="item"><div><b>${t}</b><div class="small muted">${s}</div></div><span class="pill ${k}">${p}</span></div>`).join('')}</div></div>
 <div class="card"><h2>Esta resposta ajudou?</h2><div class="stars" role="group" aria-label="Avaliação de 1 a 5">${[1,2,3,4,5].map(i=>`<button class="${i<=S.rating?'on':''}" data-act="rate" data-v="${i}" aria-label="${i} de 5">${STAR}</button>`).join('')}</div><p class="small muted">${S.rating?'Obrigado. Sua avaliação ajuda a ajustar as próximas respostas.':'Sua avaliação ajuda a ajustar as próximas respostas.'}</p></div>
 <div class="card"><h3>Precisa de ajuda com alguma ação?</h3><a class="btn" style="align-self:flex-start" href="#assistente">Perguntar ao assistente</a></div></div></div>`};
 
 V.incidentes=()=>{const fs=['Todos','Em andamento','Resolvido','Encerrado'];const rows=INCS.filter(i=>S.incF==='Todos'||i.st===S.incF);
 return head('Chat','Histórico de incidentes','Todos os relatos da empresa, com classificação, score e situação.','<a class="btn pri" href="#relatar">Relatar incidente</a>')+
 `<div class="card"><div class="row">${fs.map(f=>`<button class="btn sm ${S.incF===f?'on':''}" data-act="if" data-v="${f}">${f}</button>`).join('')}</div>
-<div class="tw"><table><thead><tr><th>Protocolo</th><th>Data</th><th>O que aconteceu</th><th>Família</th><th>Score</th><th>Situação</th></tr></thead><tbody>${rows.map(i=>`<tr><td class="mono"><a href="#cartao">${i.id}</a></td><td class="num">${i.data}</td><td><b>${i.tipo}</b></td><td class="small">${i.fam}</td><td>${scorePill(i.score)}</td><td><span class="pill ${i.st==='Em andamento'?'acc':''}">${i.st}</span></td></tr>`).join('')||'<tr><td colspan="6" class="muted">Nenhum incidente nesta situação.</td></tr>'}</tbody></table></div></div>`};
+<div class="tw"><table><thead><tr><th>Protocolo</th><th>Data</th><th>O que aconteceu</th><th>Família</th><th>Score</th><th>Situação</th></tr></thead><tbody>${rows.map(i=>`<tr><td class="mono">${CASOS[i.id]?`<a href="#cartao/${i.id}">${i.id}</a>`:i.id}</td><td class="num">${i.data}</td><td><b>${i.tipo}</b></td><td class="small">${i.fam}</td><td>${scorePill(i.score)}</td><td><span class="pill ${i.st==='Em andamento'?'acc':''}">${i.st}</span></td></tr>`).join('')||'<tr><td colspan="6" class="muted">Nenhum incidente nesta situação.</td></tr>'}</tbody></table></div></div>`};
 
 V.assistente=()=>head('Chat','Assistente','Responde com base no caso aberto e nas políticas publicadas da empresa.','<span class="pill acc">Contexto: INC-2026-0042</span>')+
 `<div class="card"><div class="chat" id="chatbox">${S.chat.map(([w,t])=>`<div class="msg ${w==='me'?'me':''}">${t}</div>`).join('')}</div>
@@ -447,7 +499,7 @@ V.assinatura=()=>head('Conta','Assinatura','Plano atual, consumo do mês e fatur
 <div class="card"><h2>Faturas</h2><div class="tw"><table><thead><tr><th>Mês</th><th>Valor</th><th>Situação</th></tr></thead><tbody>${['Novembro','Outubro','Setembro'].map((m,i)=>`<tr><td>${m} de 2026</td><td class="num">R$ 149,00</td><td><span class="pill ${i?'ok':'warn'}">${i?'Paga':'Vence em 25/11'}</span></td></tr>`).join('')}</tbody></table></div></div></div>`;
 
 /* ---------- render ---------- */
-function route(){const h=location.hash.slice(1);return V[h]?h:'painel'}
+function route(){const [h,arg]=location.hash.slice(1).split('/');if(h==='cartao'||h==='acompanhamento')S.caso=CASOS[arg]?arg:ATIVO;return V[h]?h:'painel'}
 function render(keep){clearInterval(timer);const r=route();const root=document.getElementById('root');const sc=keep&&document.querySelector('main')?document.querySelector('main').scrollTop:0;
  if(r==='entrar'||r==='cadastro'){root.innerHTML=V[r]();return}
  const act=PARENT[r]||r;

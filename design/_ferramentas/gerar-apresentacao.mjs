@@ -1,8 +1,8 @@
 // Gera as imagens de apresentação (uso fictício da ferramenta) em design/apresentacao/imagens/.
 // Cada imagem é um quadro 1920×1080 com legenda (caso, passo, o que mostrar) e a captura da tela.
-// As capturas saem das telas de referência e dos casos em design/apresentacao/casos/, com
-// densidade 2× para o texto ficar nítido no projetor.
-// Uso: node gerar-apresentacao.mjs
+// As capturas saem do protótipo web com a identidade v1 (design/prototipo/prototipo-v1.html),
+// com os três casos fictícios definidos em CASOS, em densidade 2× para o texto ficar nítido.
+// Uso: node gerar-apresentacao.mjs [trecho do nome]   (sem argumento, gera todas)
 import { chromium } from "playwright";
 import { mkdir, readFile } from "node:fs/promises";
 import { fileURLToPath, pathToFileURL } from "node:url";
@@ -19,7 +19,8 @@ const AREA_L = L - 2 * MARGEM, AREA_A = A - TOPO - BASE; // 1760 × 834
 
 const browser = await chromium.launch();
 
-// Captura uma tela: viewport com a proporção da área, rolada até o seletor (ou o topo).
+// Captura uma tela: viewport com a proporção da área, rolada até o alvo (ou o topo).
+// rolar: seletor CSS, ou "texto=..." para o primeiro título que contém o texto.
 async function captura({ pagina, largura = 1440, altura, rolar, esquema = "light", elemento, prototipo }) {
   altura ??= Math.round(largura * AREA_A / AREA_L);
   const ctx = await browser.newContext({ viewport: { width: largura, height: altura }, deviceScaleFactor: 2, colorScheme: esquema, reducedMotion: "reduce" });
@@ -35,7 +36,12 @@ async function captura({ pagina, largura = 1440, altura, rolar, esquema = "light
   if (elemento) {
     png = await p.locator(elemento).first().screenshot();
   } else {
-    if (rolar) await p.evaluate((sel) => { const el = document.querySelector(sel); window.scrollTo(0, el.getBoundingClientRect().top + window.scrollY - 28); }, rolar);
+    if (rolar) await p.evaluate((alvo) => {
+      const el = alvo.startsWith("texto=")
+        ? [...document.querySelectorAll("h1,h2,h3")].find((h) => h.textContent.includes(alvo.slice(6)))
+        : document.querySelector(alvo);
+      window.scrollTo(0, el.getBoundingClientRect().top + window.scrollY - 28);
+    }, rolar);
     png = await p.screenshot();
   }
   await ctx.close();
@@ -66,81 +72,86 @@ function quadro({ sobretitulo, titulo, texto, corpo }) {
   <div class="topo"><div><p class="sobre">${sobretitulo}</p><h1>${titulo}</h1><p class="texto">${texto}</p></div>
   <div class="marca"><b><svg width="28" height="28" viewBox="0 0 28 28" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.5"><rect x="1.75" y="1.75" width="6.5" height="6.5"/><rect x="10.75" y="1.75" width="6.5" height="6.5"/><rect x="19.75" y="1.75" width="6.5" height="6.5"/><rect x="1.75" y="10.75" width="6.5" height="6.5"/><rect x="10.75" y="10.75" width="6.5" height="6.5"/><rect x="1.75" y="19.75" width="6.5" height="6.5"/><rect x="10.75" y="19.75" width="6.5" height="6.5"/><rect x="19.75" y="19.75" width="6.5" height="6.5"/></g><rect x="19" y="10" width="8" height="8" fill="#1f4f8a"/></svg>dCyberMatrix</b><span class="ficticio">Uso fictício · dados de exemplo</span></div></div>
   <div class="area">${corpo}</div>
-  <div class="rodape"><span>Design v1 (proposta) · telas estáticas, sem back nem classificadores</span><span>Score e ações vêm de conteudo/ (regra do score e catálogo de playbooks)</span></div>
+  <div class="rodape"><span>Protótipo web com a identidade v1 · sem back nem classificadores</span><span>Score e ações dos casos vêm de conteudo/ (regra do score e catálogo de playbooks)</span></div>
   </body></html>`;
 }
 
 const img = (src, estilo = "") => `<img class="tela" src="${src}" style="${estilo}" alt="">`;
 const col = (rotulo, src, estilo) => `<div class="col"><p>${rotulo}</p>${img(src, estilo)}</div>`;
 
-const T = (f) => url(`telas/${f}`);
-const C = (f) => url(`apresentacao/casos/${f}`);
 const P1 = url("prototipo/prototipo-v1.html");
 const P0 = url("dCyberMatrix Protótipo Web.html", raiz);
+const tela = (rota, extra = {}) => ({ pagina: `${P1}#${rota}`, prototipo: true, ...extra });
+const umaTela = (rota, extra) => async () => img(await captura(tela(rota, extra)));
 const CASO1 = "Caso 1 · Boleto adulterado pago a falso fornecedor";
 
 // Celular: três telas de 390 px lado a lado
 const celular = async (telas) => {
   const imgs = [];
-  for (const [rotulo, pagina, rolar] of telas) imgs.push(col(rotulo, await captura({ pagina, largura: 390, altura: 760, rolar }), "height:760px;width:auto"));
+  for (const [rotulo, rota] of telas) imgs.push(col(rotulo, await captura(tela(rota, { largura: 390, altura: 760 })), "height:760px;width:auto"));
   return imgs.join("");
 };
 
 const CENAS = [
-  { arq: "01_caso1_chat-guiado", sobretitulo: `${CASO1} · 1 de 6`, titulo: "A pessoa conta o que houve e o chat faz perguntas fechadas",
-    texto: "Consentimento, categoria e relato livre; depois só perguntas de sim ou não. Nada de conversa aberta com um modelo.",
-    corpo: async () => img(await captura({ pagina: T("chat.html") })) },
-  { arq: "02_caso1_resumo-e-protocolo", sobretitulo: `${CASO1} · 2 de 6`, titulo: "Em até 2 minutos: risco, a primeira ação e um protocolo",
-    texto: "O fim da conversa é curto. O resultado completo fica no cartão do incidente, que se abre pelo protocolo.",
-    corpo: async () => img(await captura({ pagina: T("chat.html"), rolar: ".dc-msg--aguarde" })) },
-  { arq: "03_caso1_cartao-do-incidente", sobretitulo: `${CASO1} · 3 de 6`, titulo: "O cartão mostra primeiro o que fazer, ao lado do score",
-    texto: "\"Faça agora\" com prazo de 30 minutos e hora-limite. O score aparece como número, faixa e régua de 0 a 100, sem velocímetro.",
-    corpo: async () => img(await captura({ pagina: T("incidente.html"), largura: 1600, rolar: ".dc-sobretitulo" })) },
-  { arq: "04_caso1_por-que-70", sobretitulo: `${CASO1} · 4 de 6`, titulo: "Por que 70: a conta é visível e qualquer um refaz",
-    texto: "Cinco fatores de 0 a 4 com pesos fixos: 22,5 + 25 + 5 + 7,5 + 10 = 70. O modelo nunca decide o número.",
-    corpo: async () => img(await captura({ pagina: T("incidente.html"), rolar: "#por-que" })) },
-  { arq: "05_caso1_acoes-por-prazo", sobretitulo: `${CASO1} · 5 de 6`, titulo: "As ações vêm organizadas por prazo: 30 min, 24 h, 72 h e prevenção",
-    texto: "Cada ação diz quem faz, quando está pronta e de qual playbook veio (PIX-C03, PIX-I01…).",
-    corpo: async () => img(await captura({ pagina: T("incidente.html"), rolar: "#plano-titulo" })) },
-  { arq: "06_caso1_acompanhamento", sobretitulo: `${CASO1} · 6 de 6`, titulo: "Com o protocolo, a pessoa volta e marca o que já fez",
-    texto: "Próximo prazo em destaque, linha do tempo e checklist por horizonte. Sem login, só o protocolo.",
-    corpo: async () => img(await captura({ pagina: T("acompanhamento.html") })) },
-  { arq: "07_caso1_no-celular", sobretitulo: `${CASO1} · no celular`, titulo: "O mesmo fluxo no celular, onde a maioria vai relatar",
-    texto: "390 px de largura, alvos de toque de 44 px, nada cortado nem com rolagem lateral (verificado por script).",
-    corpo: async () => celular([["Resumo no chat", T("chat.html"), "#resumo-titulo"], ["Cartão do incidente", T("incidente.html")], ["Acompanhamento", T("acompanhamento.html")]]) },
-  { arq: "08_caso2_ransomware-critico", sobretitulo: "Caso 2 · Ransomware em escritório de contabilidade", titulo: "Crítico (96): \"Pare e faça isto primeiro\" e apoio especializado",
-    texto: "Isolar da rede sem desligar, desconectar o backup, preservar evidências. A faixa crítica oferece o contato com um especialista.",
-    corpo: async () => img(await captura({ pagina: C("incidente-ransomware.html"), largura: 1600, rolar: ".dc-sobretitulo" })) },
-  { arq: "09_caso2_ransomware-prazos", sobretitulo: "Caso 2 · Ransomware em escritório de contabilidade", titulo: "Prazos legais aparecem com a ressalva de conferir na norma",
-    texto: "A comunicação à ANPD entra como ação com prazo, marcada \"a conferir\" até a equipe validar o texto da resolução.",
-    corpo: async () => img(await captura({ pagina: C("incidente-ransomware.html"), rolar: ".dc-horizonte:nth-child(2)" })) },
-  { arq: "10_caso3_phishing-baixo", sobretitulo: "Caso 3 · E-mail falso, ninguém clicou", titulo: "Baixo (28): é golpe, mas foi barrado a tempo",
-    texto: "O tom muda com a faixa: aviso neutro, prazo de um dia e prevenção. \"Baixo\" nunca é apresentado como \"seguro\".",
-    corpo: async () => img(await captura({ pagina: C("incidente-phishing.html"), largura: 1600, rolar: ".dc-sobretitulo" })) },
-  { arq: "11_tres-casos-tres-faixas", sobretitulo: "Os três casos lado a lado", titulo: "A gravidade se lê pelo número, pelo rótulo e pela forma",
+  { arq: "01_caso1_painel", sobretitulo: `${CASO1} · 1 de 8`, titulo: "A empresa entra e o painel mostra o que está em andamento",
+    texto: "Assess, Guide e Chat na mesma ferramenta: maturidade, plano de prevenção e o incidente aberto, com a próxima ação.",
+    corpo: umaTela("painel") },
+  { arq: "02_caso1_relato", sobretitulo: `${CASO1} · 2 de 8`, titulo: "A pessoa conta o que aconteceu com as próprias palavras",
+    texto: "Relato, prints e o boleto em anexo. Nomes, CPFs e telefones são mascarados antes da análise.",
+    corpo: umaTela("relatar") },
+  { arq: "03_caso1_perguntas", sobretitulo: `${CASO1} · 3 de 8`, titulo: "Só as perguntas que o relato não respondeu",
+    texto: "Respostas fechadas (sim, não, não sei), que alimentam os fatores do score.",
+    corpo: umaTela("perguntas") },
+  { arq: "04_caso1_analise", sobretitulo: `${CASO1} · 4 de 8`, titulo: "Cada etapa da análise fica registrada",
+    texto: "Mascaramento, classificação, cálculo do score, enquadramento legal e plano de ação, em até 30 segundos.",
+    corpo: umaTela("analise") },
+  { arq: "05_caso1_cartao", sobretitulo: `${CASO1} · 5 de 8`, titulo: "O Cartão do Incidente: primeiro o que fazer, ao lado do score",
+    texto: "Score 70, risco alto, como número e régua de 0 a 100. As ações dos primeiros minutos vêm antes de qualquer explicação.",
+    corpo: umaTela("cartao") },
+  { arq: "06_caso1_por-que-70", sobretitulo: `${CASO1} · 6 de 8`, titulo: "Por que 70, e quais leis podem se aplicar",
+    texto: "Cinco fatores de 0 a 4 com pesos fixos; o modelo nunca decide o número. Norma ainda não conferida aparece como \"a conferir\".",
+    corpo: umaTela("cartao", { rolar: "texto=Por que chegamos a isso" }) },
+  { arq: "07_caso1_acompanhamento", sobretitulo: `${CASO1} · 7 de 8`, titulo: "A empresa marca o que já fez e acompanha os prazos",
+    texto: "Checklist por horizonte (contingência, intervenção, prevenção), com responsável e como verificar.",
+    corpo: umaTela("acompanhamento") },
+  { arq: "08_caso1_documentos", sobretitulo: `${CASO1} · 8 de 8`, titulo: "Rascunhos prontos para revisar e enviar",
+    texto: "Contestação ao banco, roteiro do boletim de ocorrência e registro interno, preenchidos com os dados do caso.",
+    corpo: umaTela("documentos") },
+  { arq: "09_caso1_no-celular", sobretitulo: `${CASO1} · no celular`, titulo: "O mesmo produto no celular",
+    texto: "A barra lateral vira uma faixa de navegação no topo; nada fica cortado em 390 px de largura.",
+    corpo: async () => celular([["Relato", "relatar"], ["Cartão do Incidente", "cartao"], ["Acompanhamento", "acompanhamento"]]) },
+  { arq: "10_historico-tres-casos", sobretitulo: "Histórico da empresa", titulo: "Todos os incidentes num lugar só, com score e situação",
+    texto: "Os três casos desta apresentação: boleto (70, alto), e-mail falso (28, baixo) e ransomware (96, crítico).",
+    corpo: umaTela("incidentes") },
+  { arq: "11_caso2_ransomware-critico", sobretitulo: "Caso 2 · Arquivos cifrados com pedido de resgate", titulo: "Crítico (96): \"Pare e faça isto primeiro\"",
+    texto: "Caso do histórico, já resolvido: isolar da rede sem desligar, desconectar o backup e preservar evidências (playbook de ransomware do catálogo).",
+    corpo: umaTela("cartao/INC-2026-0018") },
+  { arq: "12_caso3_phishing-baixo", sobretitulo: "Caso 3 · E-mail falso, ninguém clicou", titulo: "Baixo (28): é golpe, mas foi barrado a tempo",
+    texto: "Caso do histórico, já resolvido. O cartão muda de tom com a faixa, e \"baixo\" nunca aparece como \"seguro\".",
+    corpo: umaTela("cartao/INC-2026-0035") },
+  { arq: "13_tres-casos-tres-faixas", sobretitulo: "Os três casos lado a lado", titulo: "A gravidade se lê pelo número, pelo rótulo e pela forma",
     texto: "O selo acende 1 a 4 segmentos: a ordem continua legível em escala de cinza e para quem não distingue cores.",
     corpo: async () => {
-      const casos = [["Caso 3 · Phishing, ninguém clicou", C("incidente-phishing.html")], ["Caso 1 · Boleto adulterado", T("incidente.html")], ["Caso 2 · Ransomware", C("incidente-ransomware.html")]];
+      const casos = [["Caso 3 · E-mail falso", "cartao/INC-2026-0035"], ["Caso 1 · Boleto adulterado", "cartao"], ["Caso 2 · Ransomware", "cartao/INC-2026-0018"]];
       const out = [];
-      for (const [r, p] of casos) // largura fixa para os três blocos ficarem iguais
-        out.push(col(r, await captura({ pagina: p, largura: 1440, altura: 900, elemento: ".dc-score" }), "width:504px;height:auto;padding:20px 24px;box-sizing:content-box;background:var(--cor-papel)"));
+      for (const [rotulo, rota] of casos) out.push(col(rotulo, await captura(tela(rota, { largura: 1440, altura: 900, elemento: ".card .score" })), "width:500px;height:auto;padding:24px;box-sizing:content-box"));
       return out.join("");
     } },
-  { arq: "12_assess_pergunta", sobretitulo: "Assess · maturidade da empresa", titulo: "Um questionário curto, com escala de 0 a 4 e a opção \"não sei\"",
-    texto: "Cada pergunta diz por que está sendo feita. O resultado ajusta o score dos incidentes futuros (fator M).",
-    corpo: async () => img(await captura({ pagina: T("assess.html") })) },
-  { arq: "13_assess_resultado", sobretitulo: "Assess · maturidade da empresa", titulo: "Resultado por função do NIST CSF 2.0, com as lacunas que mais pesam",
-    texto: "Gráfico e tabela com os mesmos números (42%, nível Básico). Lacunas críticas ligadas às ações de prevenção do catálogo.",
-    corpo: async () => img(await captura({ pagina: T("assess.html"), rolar: "section[aria-labelledby=resultado-titulo]" })) },
-  { arq: "14_prototipo_painel", sobretitulo: "Protótipo web com a identidade v1", titulo: "O protótipo da equipe, com o mesmo layout e a identidade nova",
-    texto: "Mesmas telas e navegação; mudam cores, tipografia, forma dos componentes e ícones.",
-    corpo: async () => img(await captura({ pagina: P1 + "#painel", prototipo: true })) },
-  { arq: "15_prototipo_antes-depois", sobretitulo: "Protótipo web · antes × depois", titulo: "Cartão do incidente: do velocímetro ao score como dado",
+  { arq: "14_assess_diagnostico", sobretitulo: "Assess · diagnóstico de maturidade", titulo: "Perguntas simples, sem termos técnicos",
+    texto: "Cada resposta é ligada a uma função do NIST CSF 2.0; algumas perguntas aparecem conforme as respostas anteriores.",
+    corpo: umaTela("diagnostico") },
+  { arq: "15_assess_maturidade", sobretitulo: "Assess · resultado", titulo: "Maturidade por área e as lacunas que mais pesam",
+    texto: "O resultado também ajusta o score dos incidentes: o mesmo golpe pesa mais numa empresa menos preparada.",
+    corpo: umaTela("maturidade") },
+  { arq: "16_guide_plano", sobretitulo: "Guide · plano de ação", titulo: "Prevenção priorizada por ganho, esforço e custo",
+    texto: "As ações de prevenção dos incidentes entram no plano da empresa, dentro do orçamento informado.",
+    corpo: umaTela("plano") },
+  { arq: "17_antes-depois", sobretitulo: "Protótipo web · antes × depois", titulo: "Mesmo layout, identidade nova",
     texto: "Esquerda: protótipo original. Direita: identidade v1, com o selo de 4 segmentos, régua 0–100 e norma \"a conferir\".",
     corpo: async () => {
-      const a = await captura({ pagina: P0 + "#cartao", largura: 1240, altura: 1150, prototipo: true });
-      const d = await captura({ pagina: P1 + "#cartao", largura: 1240, altura: 1150, prototipo: true });
-      return col("Antes", a, "width:850px;height:auto") + col("Depois", d, "width:850px;height:auto");
+      const antes = await captura({ pagina: P0 + "#cartao", largura: 1240, altura: 1150, prototipo: true });
+      const depois = await captura(tela("cartao", { largura: 1240, altura: 1150 }));
+      return col("Antes", antes, "width:850px;height:auto") + col("Depois", depois, "width:850px;height:auto");
     } },
 ];
 
