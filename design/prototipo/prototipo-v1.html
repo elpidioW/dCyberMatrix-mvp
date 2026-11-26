@@ -196,7 +196,7 @@ const SEV={ok:'baixo',warn:'moderado',high:'alto',crit:'critico'};
 const scorePill=s=>`<span class="pill sev s-${SEV[lvl(s)[1]]} num">${s} · ${lvl(s)[0]}</span>`;
 
 /* ---------- dados fictícios ---------- */
-const ORG={nome:'Construmais Materiais de Construção',cidade:'Goiânia, GO',setor:'Comércio varejista',porte:'Pequeno porte · 12 funcionários'};
+const ORG={nome:'Loja Exemplo Materiais de Construção',cidade:'Goiânia, GO',setor:'Comércio varejista',porte:'Pequeno porte · 12 funcionários'};
 const NIST=[['Governar',35],['Identificar',48],['Proteger',52],['Detectar',30],['Responder',41],['Recuperar',58]];
 const MATURIDADE=Math.round(NIST.reduce((a,b)=>a+b[1],0)/NIST.length);
 const INCS=[
@@ -207,14 +207,14 @@ const INCS=[
  {id:'INC-2026-0027',data:'19/09/2026',tipo:'Planilha de clientes com link público',fam:'F4 · Vazamento e exposição de dados',score:64,st:'Resolvido'},
  {id:'INC-2026-0018',data:'14/07/2026',tipo:'Arquivos cifrados com pedido de resgate',fam:'F2 · Programa malicioso',score:96,st:'Resolvido'}];
 const ACOES=[
- {h:'Contingência',t:'Conteste o pagamento pelo MED no app do banco',pq:'Aciona o bloqueio do valor nas contas por onde o dinheiro passou.',quem:'Rafael (financeiro)',prazo:'Agora',ver:'Protocolo da contestação',ref:'NIST CSF 2.0 · Responder'},
- {h:'Contingência',t:'Avise o banco pelo canal oficial e peça o bloqueio do valor',pq:'Reforça a contestação e registra o horário do aviso.',quem:'Rafael (financeiro)',prazo:'Agora',ver:'Número do atendimento',ref:'NIST CSF 2.0 · Responder'},
- {h:'Contingência',t:'Guarde os prints da conversa, o PDF do boleto e o comprovante',pq:'São as evidências para o banco e para o boletim de ocorrência.',quem:'Marina',prazo:'Hoje',ver:'Arquivos salvos na pasta do incidente',ref:'Convenção de Budapeste · preservação de evidências'},
- {h:'Intervenção',t:'Registre boletim de ocorrência com os comprovantes',pq:'Formaliza a fraude eletrônica e apoia a devolução do valor.',quem:'Marina',prazo:'Até 19/11',ver:'Número do BO',ref:'CP art. 171, § 2º-A'},
- {h:'Intervenção',t:'Confirme com a Cimentos Araguaia por um telefone já conhecido',pq:'Verifica se o fornecedor real mudou de banco e se outros clientes receberam o golpe.',quem:'Lívia (vendas)',prazo:'Até 17/11',ver:'Nome de quem atendeu e horário',ref:'NIST CSF 2.0 · Responder'},
- {h:'Intervenção',t:'Revise a conta de e-mail da loja: acessos recentes e regras de encaminhamento',pq:'Se o e-mail foi invadido, o caso passa a envolver dados pessoais e a LGPD.',quem:'Caio (suporte externo)',prazo:'Até 19/11',ver:'Nenhum acesso ou regra desconhecida',ref:'LGPD art. 46'},
- {h:'Prevenção',t:'Exija dupla confirmação para mudança de dados bancários de fornecedores',pq:'Bloqueia a repetição do mesmo golpe.',quem:'Marina',prazo:'30 dias',ver:'Política publicada e assinada pela equipe',ref:'Guide · política de pagamentos'},
- {h:'Prevenção',t:'Ative a verificação em duas etapas no e-mail e nos apps bancários',pq:'Reduz o risco de invasão de conta mesmo com a senha vazada.',quem:'Caio (suporte externo)',prazo:'30 dias',ver:'MFA ativo nas 12 contas',ref:'CIS Controls 6'}];
+ {h:'Contingência',t:'Conteste o pagamento pelo MED no app do banco',pq:'Aciona o bloqueio do valor nas contas por onde o dinheiro passou.',quem:'Rui (financeiro)',prazo:'Agora',ver:'Protocolo da contestação',ref:'NIST CSF 2.0 · Responder'},
+ {h:'Contingência',t:'Avise o banco pelo canal oficial e peça o bloqueio do valor',pq:'Reforça a contestação e registra o horário do aviso.',quem:'Rui (financeiro)',prazo:'Agora',ver:'Número do atendimento',ref:'NIST CSF 2.0 · Responder'},
+ {h:'Contingência',t:'Guarde os prints da conversa, o PDF do boleto e o comprovante',pq:'São as evidências para o banco e para o boletim de ocorrência.',quem:'Ana',prazo:'Hoje',ver:'Arquivos salvos na pasta do incidente',ref:'Convenção de Budapeste · preservação de evidências'},
+ {h:'Intervenção',t:'Registre boletim de ocorrência com os comprovantes',pq:'Formaliza a fraude eletrônica e apoia a devolução do valor.',quem:'Ana',prazo:'Até 19/11',ver:'Número do BO',ref:'CP art. 171, § 2º-A'},
+ {h:'Intervenção',t:'Confirme com a Cimentos Exemplo por um telefone já conhecido',pq:'Verifica se o fornecedor real mudou de banco e se outros clientes receberam o golpe.',quem:'Bia (vendas)',prazo:'Até 17/11',ver:'Nome de quem atendeu e horário',ref:'NIST CSF 2.0 · Responder'},
+ {h:'Intervenção',t:'Revise a conta de e-mail da loja: acessos recentes e regras de encaminhamento',pq:'Se o e-mail foi invadido, o caso passa a envolver dados pessoais e a LGPD.',quem:'Davi (suporte externo)',prazo:'Até 19/11',ver:'Nenhum acesso ou regra desconhecida',ref:'LGPD art. 46'},
+ {h:'Prevenção',t:'Exija dupla confirmação para mudança de dados bancários de fornecedores',pq:'Bloqueia a repetição do mesmo golpe.',quem:'Ana',prazo:'30 dias',ver:'Política publicada e assinada pela equipe',ref:'Guide · política de pagamentos'},
+ {h:'Prevenção',t:'Ative a verificação em duas etapas no e-mail e nos apps bancários',pq:'Reduz o risco de invasão de conta mesmo com a senha vazada.',quem:'Davi (suporte externo)',prazo:'30 dias',ver:'MFA ativo nas 12 contas',ref:'CIS Controls 6'}];
 const GUIDE=[
  {t:'Ativar verificação em duas etapas no e-mail e nos bancos',ref:'CIS 6',custo:'R$ 0',esf:'Baixo',ganho:'Alto',st:'Em andamento'},
  {t:'Contratar backup isolado e testar a restauração',ref:'CIS 11',custo:'R$ 89/mês',esf:'Médio',ganho:'Alto',st:'A fazer'},
@@ -254,17 +254,17 @@ const NORMAS=[
  ['Res. CMN 4.893/2021','—','Condicional','Segurança cibernética no setor financeiro'],
  ['Dec. 11.491/2023 (Conv. de Budapeste)','—','Contextual','Preservação de evidências eletrônicas']];
 const DOCS=[
- {n:'Contestação ao banco',st:'Pronto para revisar',tx:`Ao Banco Cerrado S.A. — Canal de contestação de transações
+ {n:'Contestação ao banco',st:'Pronto para revisar',tx:`Ao Banco Exemplo S.A. — Canal de contestação de transações
 
 Solicito a abertura de contestação por fraude da transação abaixo.
 
-Titular: Construmais Materiais de Construção Ltda.
+Titular: Loja Exemplo Materiais de Construção Ltda.
 Data e hora: 16/11/2026, 12h05
 Valor: R$ 8.460,00
-Favorecido: J. R. Intermediações (dados no comprovante anexo)
+Favorecido: X. Y. Intermediações (dados no comprovante anexo)
 
 Resumo: recebemos por WhatsApp um boleto em nome do fornecedor
-Cimentos Araguaia informando troca de banco. O favorecido do
+Cimentos Exemplo informando troca de banco. O favorecido do
 pagamento não corresponde ao fornecedor cadastrado.
 
 Anexos: comprovante, PDF do boleto, prints da conversa.`},
@@ -294,7 +294,7 @@ Guarda mínima: 5 anos (Res. CD/ANPD 15/2024, art. 10)`},
 Será necessário apenas se a revisão da conta de e-mail confirmar
 acesso indevido a dados pessoais de clientes.
 Prazo aplicado: 6 dias úteis (agente de pequeno porte, prazo em dobro).`}];
-const EQUIPE=[['Marina Duarte','Sócia-administradora','Administradora'],['Rafael Nogueira','Financeiro','Membro'],['Lívia Prado','Vendas','Membro'],['Caio Mendes','Suporte de TI externo','Convidado']];
+const EQUIPE=[['Ana P.','Sócia-administradora','Administradora'],['Rui T.','Financeiro','Membro'],['Bia L.','Vendas','Membro'],['Davi M.','Suporte de TI externo','Convidado']];
 
 /* ---------- estado ---------- */
 const S={caso:'INC-2026-0042',ans:[0,1,1,2,null,null,null,null],qi:4,done:new Set([0,1]),tq:[0,0,null],guideF:'Todos',incF:'Todos',docI:0,rating:0,normQ:'',atalho:4,cad:0,pipe:0,
@@ -316,7 +316,7 @@ const head=(eye,t,sub,right='')=>`<div class="head"><div><div class="eyebrow">${
 const V={};
 V.entrar=()=>`<div class="auth"><div class="pitch">${LOGO}<h1>Um especialista em segurança ao alcance da sua empresa.</h1><p>Diagnóstico, plano de ação e apoio em incidentes para pequenas e médias empresas.</p><p class="small">Assess · Guide · Chat</p></div>
 <form class="form" data-go="painel"><div class="brand">${LOGO} dCyberMatrix</div><h2>Entrar</h2>
-<label for="lg-email">E-mail<input id="lg-email" type="email" value="marina@construmais.example"></label>
+<label for="lg-email">E-mail<input id="lg-email" type="email" value="ana@lojaexemplo.example"></label>
 <label for="lg-senha">Senha<input id="lg-senha" type="password" value="demonstracao"></label>
 <button class="btn pri" type="submit">Entrar</button><button class="btn" type="button" data-nav="painel">Entrar com carteira digital</button>
 <p class="small muted">Ainda não tem conta? <a href="#cadastro">Cadastre sua empresa</a></p><p class="demo">Protótipo com dados fictícios. Nenhum dado é enviado.</p></form></div>`;
@@ -327,12 +327,12 @@ const body=[`<label for="cd-nome">Nome da empresa<input id="cd-nome" type="text"
 <label for="cd-porte">Número de funcionários<select id="cd-porte"><option>Até 9</option><option selected>10 a 49</option><option>50 a 249</option></select></label>`,
 `<p class="muted small">Essas respostas definem quais leis e prazos se aplicam a você.</p>${['Cadastro de clientes (nome, CPF, telefone)','Dados de pagamento','Dados de saúde ou outros dados sensíveis','Dados de crianças, adolescentes ou idosos'].map((t,i)=>`<label style="flex-direction:row;font-weight:400;align-items:center;gap:8px"><input id="cd-d${i}" type="checkbox" ${i<2?'checked':''}> ${t}</label>`).join('')}`,
 `<label for="cd-resp">Quem cuida da TI hoje?<select id="cd-resp"><option>Ninguém em especial</option><option selected>Suporte externo, quando chamado</option><option>Equipe própria</option></select></label>
-<label for="cd-conv">Convidar colegas por e-mail (opcional)<input id="cd-conv" type="text" value="rafael@construmais.example, livia@construmais.example"></label>`][c];
+<label for="cd-conv">Convidar colegas por e-mail (opcional)<input id="cd-conv" type="text" value="rui@lojaexemplo.example, bia@lojaexemplo.example"></label>`][c];
 return `<div class="auth"><div class="pitch"><h1>Conte um pouco sobre a empresa.</h1><p>Leva cerca de dois minutos. Com o perfil, o diagnóstico e as orientações legais ficam ajustados ao seu porte e setor.</p></div>
 <div class="form"><div class="brand">${LOGO} dCyberMatrix</div><div class="row small muted">Passo ${c+1} de 3 · ${st[c]}</div><div class="bar"><div style="width:${(c+1)/3*100}%"></div></div><h2>${st[c]}</h2>${body}
 <div class="row between">${c?'<button class="btn" data-act="cad" data-v="-1">Voltar</button>':'<a class="btn" href="#entrar">Já tenho conta</a>'}${c<2?'<button class="btn pri" data-act="cad" data-v="1">Continuar</button>':'<button class="btn pri" data-nav="diagnostico">Concluir e iniciar diagnóstico</button>'}</div></div></div>`};
 
-V.painel=()=>{const dn=S.done.size;return head('Visão geral','Bom dia, Marina',`${ORG.nome} · ${ORG.cidade}`,'<a class="btn pri" href="#relatar">Relatar incidente</a>')+
+V.painel=()=>{const dn=S.done.size;return head('Visão geral','Bom dia, Ana',`${ORG.nome} · ${ORG.cidade}`,'<a class="btn pri" href="#relatar">Relatar incidente</a>')+
 `<div class="alert"><b>1 incidente em andamento · score 70, Alto</b><span>Falso fornecedor com pagamento de R$ 8.460,00. Próxima ação: registrar boletim de ocorrência até 19/11.</span><div class="row"><a class="btn sm" href="#acompanhamento">Abrir acompanhamento</a><a class="btn sm" href="#cartao">Ver Cartão do Incidente</a></div></div>
 <div class="grid g4">
 <div class="card tile"><span>Maturidade de segurança</span><b class="num">${MATURIDADE}<small class="muted" style="font-size:15px"> /100</small></b><div class="bar warn"><div style="width:${MATURIDADE}%"></div></div><a class="small" href="#maturidade">Ver por área</a></div>
@@ -372,8 +372,8 @@ V.politicas=()=>head('Guide','Políticas da empresa','Modelos adaptados ao seu p
 V.relatar=()=>{const at=['Recebi uma mensagem suspeita','Cliquei ou baixei algo','Sistemas ou arquivos travados','Conta invadida ou dados vazados','Perdi dinheiro'];
 return flow('relatar')+head('Chat','O que aconteceu?','Conte com suas palavras. Você pode colar a mensagem, anexar um print, um arquivo ou um link.')+
 `<div class="grid split"><div class="card"><div class="row">${at.map((a,i)=>`<button class="btn sm ${S.atalho===i?'on':''}" data-act="at" data-v="${i}">${a}</button>`).join('')}</div>
-<label for="rl-texto">Relato<textarea id="rl-texto">Recebemos no WhatsApp da loja um boleto da Cimentos Araguaia dizendo que eles mudaram de banco. O Rafael pagou hoje perto do meio-dia, R$ 8.460,00. Depois o vendedor de sempre ligou cobrando a mesma nota e disse que não mandou nada.</textarea></label>
-<div class="row"><span class="pill">print-conversa.png · 412 KB</span><span class="pill">boleto-araguaia.pdf · 96 KB</span><button class="btn sm">Anexar arquivo</button><button class="btn sm">Colar link</button></div>
+<label for="rl-texto">Relato<textarea id="rl-texto">Recebemos no WhatsApp da loja um boleto da Cimentos Exemplo dizendo que eles mudaram de banco. O Rui pagou hoje perto do meio-dia, R$ 8.460,00. Depois o vendedor de sempre ligou cobrando a mesma nota e disse que não mandou nada.</textarea></label>
+<div class="row"><span class="pill">print-conversa.png · 412 KB</span><span class="pill">boleto-fornecedor.pdf · 96 KB</span><button class="btn sm">Anexar arquivo</button><button class="btn sm">Colar link</button></div>
 <label style="flex-direction:row;font-weight:400;align-items:flex-start;gap:8px" for="rl-ok"><input id="rl-ok" type="checkbox" checked style="margin-top:3px"> <span>Concordo em guardar este caso no histórico da empresa.</span></label>
 <div class="row"><a class="btn pri" href="#perguntas">Analisar relato</a></div></div>
 <div class="stack"><div class="card"><h3>Sua privacidade</h3><p class="small muted">Nomes, CPFs e telefones são mascarados antes da análise. Os anexos ficam criptografados e são apagados em 90 dias, prazo definido em Organização.</p></div>
@@ -395,7 +395,7 @@ const CASOS={
  'INC-2026-0042':{titulo:'Falso fornecedor com pagamento realizado',aberto:'16/11/2026 às 14h10',fam:'F1 Engenharia social e fraude, com impacto financeiro (F7)',score:70,conf:'0,86',
   alerta:'Faça agora',acoes:ACOES,
   naoFaca:'negociar com o golpista ou pagar de novo para liberar o valor anterior.',
-  porque:['O favorecido do pagamento não é o fornecedor cadastrado.','O número de WhatsApp não consta nos contatos da Cimentos Araguaia.','A mensagem pedia troca de banco com urgência.','O fornecedor verdadeiro cobrou a mesma nota depois.'],
+  porque:['O favorecido do pagamento não é o fornecedor cadastrado.','O número de WhatsApp não consta nos contatos da Cimentos Exemplo.','A mensagem pedia troca de banco com urgência.','O fornecedor verdadeiro cobrou a mesma nota depois.'],
   fat:[3,4,1,2,4],nota:'Ajuste de maturidade aplicado: 1,00. Técnica MITRE ATT&amp;CK: T1566.',
   normas:[{n:'Código Penal, art. 171, § 2º-A',c:'Contextual',conferir:1,diz:'trata da fraude cometida por meio eletrônico.',caso:'a loja é vítima. É a base para o boletim de ocorrência.'},
    {n:'LGPD, art. 46',c:'Nuclear',talvez:1,diz:'exige medidas de segurança para proteger dados pessoais.',caso:'só se a conta de e-mail da loja tiver sido invadida. A ação 6 do plano confirma isso.'}],
@@ -404,15 +404,15 @@ const CASOS={
  'INC-2026-0018':{titulo:'Arquivos cifrados com pedido de resgate',aberto:'14/07/2026 às 08h15',fam:'F2 Programa malicioso (ransomware), estágio E4',score:96,
   alerta:'Pare e faça isto primeiro',
   acoes:[
-   {h:'Contingência',t:'Desconecte da rede o servidor e os computadores afetados (tire o cabo e desligue o Wi-Fi), sem desligar nem formatar',pq:'Impede que o programa chegue a outras máquinas e ao backup.',quem:'Caio (suporte externo)',prazo:'Agora',ver:'Cabos retirados e Wi-Fi desligado',ref:'Catálogo · RAN-C01'},
-   {h:'Contingência',t:'Desconecte o HD de backup do servidor e não o ligue em nenhuma máquina suspeita',pq:'Se o backup for cifrado, não há de onde restaurar.',quem:'Caio (suporte externo)',prazo:'Agora',ver:'HD guardado fora da loja',ref:'Catálogo · RAN-C02'},
-   {h:'Contingência',t:'Fotografe a tela e a nota de resgate e copie dois ou três arquivos cifrados para um pendrive vazio',pq:'Evidência para o boletim de ocorrência e para identificar a variante.',quem:'Caio (suporte externo)',prazo:'1ª hora',ver:'Fotos e amostras salvas',ref:'Catálogo · RAN-C03'},
-   {h:'Contingência',t:'Avise a Marina e pare o uso do sistema de vendas',pq:'Evita que alguém religue as máquinas ou apague arquivos.',quem:'Quem percebeu',prazo:'Agora',ver:'Sistema parado',ref:'Catálogo · RAN-C04'},
-   {h:'Intervenção',t:'Verifique os outros equipamentos e contas e troque as senhas a partir de um equipamento limpo',pq:'O invasor pode ter usado uma senha da loja para entrar.',quem:'Caio (suporte externo)',prazo:'Até 15/07',ver:'Lista de equipamentos conferidos',ref:'Catálogo · RAN-I01'},
-   {h:'Intervenção',t:'Registre boletim de ocorrência com as fotos e a nota de resgate',pq:'Formaliza o crime.',quem:'Marina',prazo:'Até 15/07',ver:'Número do BO',ref:'Catálogo · RAN-I03'},
-   {h:'Intervenção',t:'Avalie se há risco ou dano relevante aos titulares e, se houver, comunique a ANPD e os titulares',pq:'O servidor guarda o cadastro de clientes e a folha de pagamento.',quem:'Marina, com assessoria jurídica',prazo:'3 dias úteis [a conferir]',ver:'Avaliação registrada',ref:'Catálogo · RAN-I04'},
-   {h:'Prevenção',t:'Mantenha uma cópia do backup desconectada ou em nuvem com histórico de versões',pq:'O backup ligado ao servidor foi o ponto fraco deste caso.',quem:'Caio (suporte externo)',prazo:'30 dias',ver:'Cópia desconectada semanal',ref:'Catálogo · PV-16'},
-   {h:'Prevenção',t:'Teste a restauração a partir do backup e repita a cada 6 meses',pq:'Backup que nunca foi testado pode não funcionar na hora.',quem:'Caio (suporte externo)',prazo:'90 dias',ver:'Teste registrado',ref:'Catálogo · PV-22'}],
+   {h:'Contingência',t:'Desconecte da rede o servidor e os computadores afetados (tire o cabo e desligue o Wi-Fi), sem desligar nem formatar',pq:'Impede que o programa chegue a outras máquinas e ao backup.',quem:'Davi (suporte externo)',prazo:'Agora',ver:'Cabos retirados e Wi-Fi desligado',ref:'Catálogo · RAN-C01'},
+   {h:'Contingência',t:'Desconecte o HD de backup do servidor e não o ligue em nenhuma máquina suspeita',pq:'Se o backup for cifrado, não há de onde restaurar.',quem:'Davi (suporte externo)',prazo:'Agora',ver:'HD guardado fora da loja',ref:'Catálogo · RAN-C02'},
+   {h:'Contingência',t:'Fotografe a tela e a nota de resgate e copie dois ou três arquivos cifrados para um pendrive vazio',pq:'Evidência para o boletim de ocorrência e para identificar a variante.',quem:'Davi (suporte externo)',prazo:'1ª hora',ver:'Fotos e amostras salvas',ref:'Catálogo · RAN-C03'},
+   {h:'Contingência',t:'Avise a Ana e pare o uso do sistema de vendas',pq:'Evita que alguém religue as máquinas ou apague arquivos.',quem:'Quem percebeu',prazo:'Agora',ver:'Sistema parado',ref:'Catálogo · RAN-C04'},
+   {h:'Intervenção',t:'Verifique os outros equipamentos e contas e troque as senhas a partir de um equipamento limpo',pq:'O invasor pode ter usado uma senha da loja para entrar.',quem:'Davi (suporte externo)',prazo:'Até 15/07',ver:'Lista de equipamentos conferidos',ref:'Catálogo · RAN-I01'},
+   {h:'Intervenção',t:'Registre boletim de ocorrência com as fotos e a nota de resgate',pq:'Formaliza o crime.',quem:'Ana',prazo:'Até 15/07',ver:'Número do BO',ref:'Catálogo · RAN-I03'},
+   {h:'Intervenção',t:'Avalie se há risco ou dano relevante aos titulares e, se houver, comunique a ANPD e os titulares',pq:'O servidor guarda o cadastro de clientes e a folha de pagamento.',quem:'Ana, com assessoria jurídica',prazo:'3 dias úteis [a conferir]',ver:'Avaliação registrada',ref:'Catálogo · RAN-I04'},
+   {h:'Prevenção',t:'Mantenha uma cópia do backup desconectada ou em nuvem com histórico de versões',pq:'O backup ligado ao servidor foi o ponto fraco deste caso.',quem:'Davi (suporte externo)',prazo:'30 dias',ver:'Cópia desconectada semanal',ref:'Catálogo · PV-16'},
+   {h:'Prevenção',t:'Teste a restauração a partir do backup e repita a cada 6 meses',pq:'Backup que nunca foi testado pode não funcionar na hora.',quem:'Davi (suporte externo)',prazo:'90 dias',ver:'Teste registrado',ref:'Catálogo · PV-22'}],
   naoFaca:'pagar o resgate, formatar antes de guardar as evidências ou ligar o backup numa máquina suspeita.',
   porque:['Os arquivos do servidor e de dois computadores ganharam uma extensão estranha e não abrem.','Há uma nota em inglês pedindo pagamento em bitcoin em todas as pastas.','O HD de backup estava ligado ao servidor.','O servidor guarda o cadastro de clientes e a folha de pagamento.'],
   fat:[4,4,4,3,4],nota:'Ajuste de maturidade aplicado: 1,00. Ransomware ativo garante no mínimo 80; o cálculo deu 96,25.',
@@ -423,11 +423,11 @@ const CASOS={
  'INC-2026-0035':{titulo:'E-mail falso pedindo para "validar" a conta',aberto:'21/10/2026 às 09h40',fam:'F1 Engenharia social e fraude (phishing), estágio E1',score:28,
   alerta:'Faça agora',
   acoes:[
-   {h:'Contingência',t:'Não clique, não responda e não digite senha até confirmar a origem',pq:'Até aqui ninguém foi prejudicado.',quem:'Lívia (vendas)',prazo:'Agora',ver:'Ninguém clicou no botão',ref:'Catálogo · GER-01'},
-   {h:'Contingência',t:'Confirme a origem entrando no e-mail pelo endereço do provedor, digitado por você',pq:'O aviso verdadeiro, se existir, aparece lá dentro.',quem:'Caio (suporte externo)',prazo:'Hoje',ver:'Nenhum aviso real na conta',ref:'Catálogo · GER-02'},
-   {h:'Contingência',t:'Guarde a mensagem e o e-mail original',pq:'Mostram o remetente verdadeiro.',quem:'Lívia (vendas)',prazo:'Hoje',ver:'Mensagem salva na pasta do incidente',ref:'Catálogo · GER-03'},
-   {h:'Prevenção',t:'Ative a verificação em duas etapas no e-mail e nos apps bancários',pq:'Mesmo com a senha digitada, o invasor não entra.',quem:'Caio (suporte externo)',prazo:'30 dias',ver:'MFA ativo nas 12 contas',ref:'Catálogo · PV-10'},
-   {h:'Prevenção',t:'Faça uma orientação curta para a equipe sobre os golpes mais comuns',pq:'Quem reconhece o golpe não clica.',quem:'Marina',prazo:'90 dias',ver:'Orientação feita',ref:'Catálogo · PV-13'}],
+   {h:'Contingência',t:'Não clique, não responda e não digite senha até confirmar a origem',pq:'Até aqui ninguém foi prejudicado.',quem:'Bia (vendas)',prazo:'Agora',ver:'Ninguém clicou no botão',ref:'Catálogo · GER-01'},
+   {h:'Contingência',t:'Confirme a origem entrando no e-mail pelo endereço do provedor, digitado por você',pq:'O aviso verdadeiro, se existir, aparece lá dentro.',quem:'Davi (suporte externo)',prazo:'Hoje',ver:'Nenhum aviso real na conta',ref:'Catálogo · GER-02'},
+   {h:'Contingência',t:'Guarde a mensagem e o e-mail original',pq:'Mostram o remetente verdadeiro.',quem:'Bia (vendas)',prazo:'Hoje',ver:'Mensagem salva na pasta do incidente',ref:'Catálogo · GER-03'},
+   {h:'Prevenção',t:'Ative a verificação em duas etapas no e-mail e nos apps bancários',pq:'Mesmo com a senha digitada, o invasor não entra.',quem:'Davi (suporte externo)',prazo:'30 dias',ver:'MFA ativo nas 12 contas',ref:'Catálogo · PV-10'},
+   {h:'Prevenção',t:'Faça uma orientação curta para a equipe sobre os golpes mais comuns',pq:'Quem reconhece o golpe não clica.',quem:'Ana',prazo:'90 dias',ver:'Orientação feita',ref:'Catálogo · PV-13'}],
   naoFaca:'clicar em "validar agora" para ver o que acontece ou apagar a mensagem antes de guardar uma cópia.',
   porque:['O remetente é "suporte@", mas o resto do endereço é uma sequência de letras sem sentido.','A mensagem ameaça bloquear a conta no mesmo dia.','O botão "validar agora" leva para fora do provedor de e-mail.','Ninguém clicou nem digitou senha.'],
   fat:[2,1,0,1,1],nota:'Ajuste de maturidade aplicado: 1,00. A soma deu 27,5, arredondada para 28.',
@@ -503,14 +503,14 @@ function route(){const [h,arg]=location.hash.slice(1).split('/');if(h==='cartao'
 function render(keep){clearInterval(timer);const r=route();const root=document.getElementById('root');const sc=keep&&document.querySelector('main')?document.querySelector('main').scrollTop:0;
  if(r==='entrar'||r==='cadastro'){root.innerHTML=V[r]();return}
  const act=PARENT[r]||r;
- root.innerHTML=`<div class="app"><aside class="side"><div class="brand">${LOGO} dCyberMatrix</div><div class="orgchip"><b>${ORG.nome}</b><span class="muted">Marina Duarte</span></div>
+ root.innerHTML=`<div class="app"><aside class="side"><div class="brand">${LOGO} dCyberMatrix</div><div class="orgchip"><b>${ORG.nome}</b><span class="muted">Ana P.</span></div>
  ${NAV.map(([g,its])=>`<div class="navgroup"><span>${g}</span>${its.map(([h,t,b])=>`<a class="nav ${h===act?'on':''}" href="#${h}" ${h===act?'aria-current="page"':''}>${t}${b?`<i>${b}</i>`:''}</a>`).join('')}</div>`).join('')}
  <div class="sidefoot"><div class="demo">Protótipo com dados fictícios</div><a class="nav" href="#entrar">Sair</a></div></aside><main><div class="wrap">${V[r]()}<div id="toast" role="status"></div></div></main></div>`;
  document.querySelector('main').scrollTop=sc;
  if(r==='analise'&&S.pipe<PIPE.length){if(matchMedia('(prefers-reduced-motion: reduce)').matches){S.pipe=PIPE.length;render(true)}else timer=setInterval(()=>{S.pipe++;render(true)},650)}
  if(r==='assistente'){const c=document.getElementById('chatbox');c.scrollTop=c.scrollHeight}}
 function toast(t){const e=document.getElementById('toast');if(e)e.innerHTML=`<div class="note">${t}</div>`}
-const REPLY=[[/duas etapas|mfa|código/i,'No painel do seu provedor de e-mail, abra Segurança e ative a verificação em duas etapas para as 12 contas. Prefira aplicativo autenticador a SMS. O Caio pode fazer isso em cerca de uma hora, e a política de senhas da empresa já prevê esse passo.'],[/boletim|bo\b|ocorr/i,'Leve o comprovante do pagamento, o PDF do boleto, os prints da conversa com o número visível e o protocolo da contestação no banco. O roteiro completo está em Documentos.'],[/client|titular|anpd/i,'Por enquanto, não. Não há sinal de que dados de clientes foram acessados. Se a revisão do e-mail da loja mostrar invasão, o prazo para avisar a ANPD e os clientes é de 6 dias úteis no seu porte.']];
+const REPLY=[[/duas etapas|mfa|código/i,'No painel do seu provedor de e-mail, abra Segurança e ative a verificação em duas etapas para as 12 contas. Prefira aplicativo autenticador a SMS. O Davi pode fazer isso em cerca de uma hora, e a política de senhas da empresa já prevê esse passo.'],[/boletim|bo\b|ocorr/i,'Leve o comprovante do pagamento, o PDF do boleto, os prints da conversa com o número visível e o protocolo da contestação no banco. O roteiro completo está em Documentos.'],[/client|titular|anpd/i,'Por enquanto, não. Não há sinal de que dados de clientes foram acessados. Se a revisão do e-mail da loja mostrar invasão, o prazo para avisar a ANPD e os clientes é de 6 dias úteis no seu porte.']];
 function ask(q){S.chat.push(['me',esc(q)]);const r=REPLY.find(([re])=>re.test(q));S.chat.push(['bot',r?r[1]:'Neste protótipo eu respondo a dúvidas sobre o caso aberto: verificação em duas etapas, boletim de ocorrência e aviso a clientes. Na versão final, a resposta virá do modelo com as políticas da empresa como contexto.']);render()}
 
 document.addEventListener('click',e=>{const n=e.target.closest('[data-nav]');if(n){if(n.dataset.reset)S.pipe=0;location.hash=n.dataset.nav;return}
