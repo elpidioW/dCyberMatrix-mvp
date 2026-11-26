@@ -381,7 +381,7 @@ textarea.dc-entrada { min-height: 8rem; resize: vertical; line-height: var(--lh-
 .dc-escala__faixas .f-alto     { flex: 25; background: var(--sev-alto-fundo);     box-shadow: inset 0 -3px 0 var(--sev-alto-tinta); }
 .dc-escala__faixas .f-critico  { flex: 21; background: var(--sev-critico-fundo);  box-shadow: inset 0 -3px 0 var(--sev-critico-tinta); }
 .dc-escala__marcador {
-  position: absolute; top: 0; bottom: -6px; left: calc(var(--valor) * 1%);
+  position: absolute; top: 0; height: calc(var(--e-5) + 10px + 6px); left: calc(var(--valor) * 1%); /* termina logo abaixo da faixa, sem cruzar os números da régua */
   width: 0; border-left: var(--borda-grossa) solid var(--cor-texto);
 }
 .dc-escala__marcador span {

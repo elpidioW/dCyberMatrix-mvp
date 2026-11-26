@@ -14,8 +14,10 @@ Identidade visual v1 do dCyberMatrix: tokens, componentes e telas de referência
 | `componentes.html` | Catálogo de componentes |
 | `telas/` | `chat.html`, `incidente.html`, `acompanhamento.html`, `assess.html` |
 | `marca/simbolo.svg` | Símbolo provisório |
+| `prototipo/prototipo-v1.html` | O protótipo web da equipe com a identidade v1 (mesmo layout e mesmas telas) |
+| `apresentacao/` | Casos fictícios extras (`casos/`) e imagens de uso fictício para reunião (`imagens/`) |
 | `capturas/` | `antes/` (protótipo) e `depois/` (design v1), 390 e 1440 px, claro e escuro |
-| `_ferramentas/` | `contraste.mjs`, `validar.mjs`, `capturar-antes.mjs` (Node + Playwright 1.65.1) |
+| `_ferramentas/` | `contraste.mjs`, `validar.mjs`, `capturar-antes.mjs`, `gerar-apresentacao.mjs` (Node + Playwright 1.65.1) |
 
 Abrir: dê dois cliques em `componentes.html` ou em qualquer arquivo de `telas/` (funciona direto do disco, sem servidor).
 

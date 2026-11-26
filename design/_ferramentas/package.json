@@ -9,6 +9,7 @@
     "capturar:antes": "node capturar-antes.mjs",
     "validar": "node validar.mjs",
     "autoteste": "node validar.mjs --injetar-defeitos",
+    "apresentacao": "node gerar-apresentacao.mjs",
     "verificar": "node contraste.mjs && node validar.mjs --injetar-defeitos && node validar.mjs"
   },
   "devDependencies": {
