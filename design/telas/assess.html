@@ -1,0 +1,188 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Maturidade de segurança (Assess) · dCyberMatrix</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Public+Sans:wght@400..700&family=Source+Serif+4:opsz,wght@8..60,400..700&display=swap">
+<link rel="stylesheet" href="../tokens.css">
+<link rel="stylesheet" href="../componentes.css">
+<script src="../tema.js"></script>
+<style>
+  /* Radial NIST CSF: série única, cor de acento; rótulos em tinta de texto. */
+  .radial { width: 100%; max-width: 30rem; height: auto; overflow: visible; }
+  .radial .anel { fill: none; stroke: var(--cor-regua); stroke-width: 1; }
+  .radial .anel--limite { stroke: var(--cor-borda-controle); stroke-dasharray: 3 3; }
+  .radial .eixo { stroke: var(--cor-regua); stroke-width: 1; }
+  .radial .area { fill: var(--cor-acento-suave); stroke: var(--cor-acento); stroke-width: 2; stroke-linejoin: round; }
+  .radial .ponto { fill: var(--cor-acento); stroke: var(--cor-superficie); stroke-width: 2; }
+  .radial .alvo { fill: transparent; }
+  .radial text { fill: var(--cor-texto); font-family: var(--fonte-texto); font-size: 16px; }
+  .radial .valor { fill: var(--cor-texto-2); font-size: 15px; font-variant-numeric: tabular-nums; }
+  .radial .marca-anel { fill: var(--cor-texto-2); font-size: 12px; }
+  .estado-divisor { display: flex; align-items: center; gap: var(--e-3); color: var(--cor-texto-2); font-size: var(--t-xs); font-weight: var(--peso-forte); letter-spacing: var(--rastreio-rotulo); text-transform: uppercase; }
+  .estado-divisor::before, .estado-divisor::after { content: ""; flex: 1; border-top: var(--borda-fina) dashed var(--cor-borda-controle); }
+</style>
+</head>
+<body>
+<a class="dc-pular" href="#conteudo">Pular para o conteúdo</a>
+<div class="dc-faixa-exemplo"><div class="dc-pagina">Tela de referência do design v1 · perguntas de <span class="dc-mono">conteudo/assess/questionario.json</span> · respostas e resultado fictícios (calculados pela regra do fator M)</div></div>
+<header class="dc-cabecalho">
+  <div class="dc-pagina">
+    <a class="dc-marca" href="chat.html">
+      <svg class="dc-marca__simbolo" viewBox="0 0 28 28" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.5"><rect x="1.75" y="1.75" width="6.5" height="6.5"/><rect x="10.75" y="1.75" width="6.5" height="6.5"/><rect x="19.75" y="1.75" width="6.5" height="6.5"/><rect x="1.75" y="10.75" width="6.5" height="6.5"/><rect x="10.75" y="10.75" width="6.5" height="6.5"/><rect x="1.75" y="19.75" width="6.5" height="6.5"/><rect x="10.75" y="19.75" width="6.5" height="6.5"/><rect x="19.75" y="19.75" width="6.5" height="6.5"/></g><rect x="19" y="10" width="8" height="8" style="fill:var(--cor-acento)"/></svg>
+      <span class="dc-marca__nome">dCyberMatrix</span>
+      <span class="dc-marca__servico">Atendimento a golpes e ataques digitais</span>
+    </a>
+    <button class="dc-tema" type="button" data-alternar-tema aria-pressed="false">
+      <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.5" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M8 1.5a6.5 6.5 0 0 1 0 13z" fill="currentColor"/></svg>
+      Tema escuro
+    </button>
+  </div>
+</header>
+
+<main id="conteudo" class="dc-pagina">
+  <div class="dc-pilha dc-pilha--secoes" style="padding-top: var(--e-6)">
+
+    <!-- ===================== Estado 1: pergunta ===================== -->
+    <section class="dc-pilha dc-pilha--larga" aria-labelledby="pergunta-titulo">
+      <div class="dc-pilha">
+        <p class="dc-sobretitulo">Maturidade de segurança · cerca de 10 minutos</p>
+        <div class="dc-progresso" role="group" aria-label="Progresso: camada 1, pergunta 2 de 11">
+          <div class="dc-progresso__camadas">
+            <div class="dc-progresso__camada"><div class="dc-progresso__barra" style="--feito: 9"><span></span></div><p class="dc-progresso__rotulo"><b>1 · Triagem</b><span class="dc-num">1 de 11 respondidas</span></p></div>
+            <div class="dc-progresso__camada"><div class="dc-progresso__barra" style="--feito: 0"><span></span></div><p class="dc-progresso__rotulo"><b>2 · Aprofundamento</b><span>se a triagem liberar</span></p></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="dc-grade dc-grade--lateral">
+        <div class="dc-pilha dc-pilha--larga">
+          <div class="dc-pilha">
+            <p class="dc-legenda"><span class="dc-mono">Q04</span> · Governar · pergunta 2 de 11</p>
+            <h1 class="dc-titulo-pagina" id="pergunta-titulo" style="font-size: var(--t-xl)">Antes de pagar um boleto ou fazer um Pix para uma conta nova ou alterada, alguém confirma com o fornecedor por um telefone que a empresa já conhecia?</h1>
+          </div>
+          <div class="dc-pilha">
+            <div class="dc-escala-resposta" role="radiogroup" aria-labelledby="pergunta-titulo" data-grupo-exemplo>
+              <button class="dc-opcao" type="button" role="radio" aria-checked="false" data-opcao-exemplo><span class="dc-opcao__tecla">0</span>Não existe</button>
+              <button class="dc-opcao" type="button" role="radio" aria-checked="true" data-opcao-exemplo><span class="dc-opcao__tecla">1</span>Informal<span class="dc-opcao__ajuda">Às vezes, depende de alguém lembrar</span></button>
+              <button class="dc-opcao" type="button" role="radio" aria-checked="false" data-opcao-exemplo><span class="dc-opcao__tecla">2</span>Parcial<span class="dc-opcao__ajuda">Existe para parte das coisas</span></button>
+              <button class="dc-opcao" type="button" role="radio" aria-checked="false" data-opcao-exemplo><span class="dc-opcao__tecla">3</span>Implementado<span class="dc-opcao__ajuda">Existe para tudo o que importa</span></button>
+              <button class="dc-opcao" type="button" role="radio" aria-checked="false" data-opcao-exemplo><span class="dc-opcao__tecla">4</span>Implementado e verificado<span class="dc-opcao__ajuda">Revisado ou testado com regularidade</span></button>
+            </div>
+            <div class="dc-escala-resposta__extra">
+              <button class="dc-opcao" type="button" aria-pressed="false">Não sei</button>
+            </div>
+          </div>
+          <div class="dc-linha">
+            <button class="dc-botao dc-botao--secundario" type="button">Voltar</button>
+            <button class="dc-botao" type="button">Próxima pergunta</button>
+          </div>
+        </div>
+
+        <aside class="dc-pilha" aria-label="Sobre esta pergunta">
+          <div class="dc-limites" style="border-top-color: var(--cor-acento)">
+            <p class="dc-limites__titulo">Por que perguntamos</p>
+            <p>Pagamento sem dupla confirmação é a porta de entrada do golpe de falso fornecedor e do boleto adulterado.</p>
+            <p class="dc-legenda">NIST CSF 2.0 · GV.PO-01. Peso 3 de 3.</p>
+          </div>
+          <p class="dc-legenda">"Não sei" conta como resposta e vira um item para verificar com quem cuida da TI. As respostas valem por 180 dias.</p>
+        </aside>
+      </div>
+    </section>
+
+    <p class="estado-divisor" role="separator">Estado seguinte: resultado</p>
+
+    <!-- ===================== Estado 2: resultado ===================== -->
+    <section class="dc-pilha dc-pilha--larga" aria-labelledby="resultado-titulo">
+      <div class="dc-pilha">
+        <p class="dc-sobretitulo">Resultado · 25 de 25 respondidas · válido até 24/05/2027</p>
+        <h2 class="dc-titulo-pagina" id="resultado-titulo">Maturidade de segurança: 42%</h2>
+        <p class="dc-lead">Há uma base em proteção e detecção; governança, inventário e recuperação estão no início. Duas lacunas são críticas.</p>
+      </div>
+
+      <div class="dc-grade dc-grade--metade">
+        <figure class="dc-pilha" style="align-items: flex-start">
+          <svg class="radial" viewBox="-75 0 470 324" role="img" aria-labelledby="radial-titulo radial-desc">
+            <title id="radial-titulo">Maturidade por função do NIST CSF 2.0</title>
+            <desc id="radial-desc">Governar 28%, Identificar 33%, Proteger 56%, Detectar 60%, Responder 40%, Recuperar 21%. Os valores estão também na tabela ao lado.</desc>
+            <polygon class="anel" points="160.0,50.0 255.3,105.0 255.3,215.0 160.0,270.0 64.7,215.0 64.7,105.0"/>
+            <polygon class="anel anel--limite" points="160.0,83.0 226.7,121.5 226.7,198.5 160.0,237.0 93.3,198.5 93.3,121.5"/>
+            <polygon class="anel anel--limite" points="160.0,116.0 198.1,138.0 198.1,182.0 160.0,204.0 121.9,182.0 121.9,138.0"/>
+            <g class="eixo"><line x1="160" y1="160" x2="160.0" y2="50.0"/><line x1="160" y1="160" x2="255.3" y2="105.0"/><line x1="160" y1="160" x2="255.3" y2="215.0"/><line x1="160" y1="160" x2="160.0" y2="270.0"/><line x1="160" y1="160" x2="64.7" y2="215.0"/><line x1="160" y1="160" x2="64.7" y2="105.0"/></g>
+            <text class="marca-anel" x="164" y="114">40</text>
+            <text class="marca-anel" x="164" y="81">70</text>
+            <polygon class="area" points="160.0,129.2 191.4,141.8 213.3,190.8 160.0,226.0 121.9,182.0 140.0,148.4"/>
+            <g>
+              <circle class="ponto" cx="160.0" cy="129.2" r="4.5"/><circle class="alvo" cx="160.0" cy="129.2" r="12"><title>Governar: 28% (Inicial)</title></circle>
+              <circle class="ponto" cx="191.4" cy="141.8" r="4.5"/><circle class="alvo" cx="191.4" cy="141.8" r="12"><title>Identificar: 33% (Inicial)</title></circle>
+              <circle class="ponto" cx="213.3" cy="190.8" r="4.5"/><circle class="alvo" cx="213.3" cy="190.8" r="12"><title>Proteger: 56% (Básico)</title></circle>
+              <circle class="ponto" cx="160.0" cy="226.0" r="4.5"/><circle class="alvo" cx="160.0" cy="226.0" r="12"><title>Detectar: 60% (Básico)</title></circle>
+              <circle class="ponto" cx="121.9" cy="182.0" r="4.5"/><circle class="alvo" cx="121.9" cy="182.0" r="12"><title>Responder: 40% (Básico)</title></circle>
+              <circle class="ponto" cx="140.0" cy="148.4" r="4.5"/><circle class="alvo" cx="140.0" cy="148.4" r="12"><title>Recuperar: 21% (Inicial)</title></circle>
+            </g>
+            <text x="160" y="22" text-anchor="middle">Governar</text><text class="valor" x="160" y="40" text-anchor="middle">28%</text>
+            <text x="266" y="92">Identificar</text><text class="valor" x="266" y="110">33%</text>
+            <text x="266" y="222">Proteger</text><text class="valor" x="266" y="240">56%</text>
+            <text x="160" y="292" text-anchor="middle">Detectar</text><text class="valor" x="160" y="311" text-anchor="middle">60%</text>
+            <text x="54" y="222" text-anchor="end">Responder</text><text class="valor" x="54" y="240" text-anchor="end">40%</text>
+            <text x="54" y="92" text-anchor="end">Recuperar</text><text class="valor" x="54" y="110" text-anchor="end">21%</text>
+          </svg>
+          <figcaption class="dc-legenda">Anéis tracejados: 40% (de Inicial para Básico) e 70% (de Básico para Gerenciado).</figcaption>
+        </figure>
+
+        <div class="dc-pilha">
+          <div class="dc-tabela-rolagem" tabindex="0" role="region" aria-label="Maturidade por função">
+            <table class="dc-tabela">
+              <thead><tr><th scope="col">Função (NIST CSF 2.0)</th><th scope="col" class="dc-n">Nível</th><th scope="col">Estágio</th></tr></thead>
+              <tbody>
+                <tr><th scope="row">Governar</th><td class="dc-n">28%</td><td>Inicial</td></tr>
+                <tr><th scope="row">Identificar</th><td class="dc-n">33%</td><td>Inicial</td></tr>
+                <tr><th scope="row">Proteger</th><td class="dc-n">56%</td><td>Básico</td></tr>
+                <tr><th scope="row">Detectar</th><td class="dc-n">60%</td><td>Básico</td></tr>
+                <tr><th scope="row">Responder</th><td class="dc-n">40%</td><td>Básico</td></tr>
+                <tr><th scope="row">Recuperar</th><td class="dc-n">21%</td><td>Inicial</td></tr>
+              </tbody>
+              <tfoot><tr><th scope="row">Geral</th><td class="dc-n">42%</td><td>Básico</td></tr></tfoot>
+            </table>
+          </div>
+          <div class="dc-aviso dc-aviso--neutro">
+            <p class="dc-aviso__titulo">Efeito no score de incidentes</p>
+            <p>Ajuste de maturidade <b class="dc-num">M = 1,05</b>: com a maturidade de hoje, o score de um incidente fica 5% maior. Com tudo implementado e verificado, ele cairia até 0,90.</p>
+            <p class="dc-legenda" style="color: var(--cor-texto)">M = 1,15 − 0,25 × 0,42 = 1,045, arredondado para 1,05. Em golpes de pagamento e de conta (F1, F3, F7), a falta de verificação em duas etapas já garante no mínimo 1,05.</p>
+          </div>
+          <p class="dc-legenda">Triagem acima de 40%: a camada de aprofundamento foi oferecida e respondida.</p>
+        </div>
+      </div>
+
+      <!-- Lacunas -->
+      <div class="dc-pilha">
+        <h3 class="dc-titulo-secao">Lacunas que mais pesam</h3>
+        <p class="dc-legenda dc-leitura">20 respostas indicam lacuna (nível 0 a 2 ou "Não sei"). Abaixo, as seis com mais peso; as críticas primeiro.</p>
+        <div class="dc-tabela-rolagem" tabindex="0" role="region" aria-label="Lacunas">
+          <table class="dc-tabela dc-tabela--empilha">
+            <thead><tr><th scope="col">Lacuna</th><th scope="col">Função</th><th scope="col">Resposta</th><th scope="col">O que fazer</th></tr></thead>
+            <tbody>
+              <tr><th scope="row"><span class="dc-etiqueta" style="color: var(--sev-critico-tinta); border-color: currentColor">Crítica</span> Sem verificação em duas etapas: uma senha roubada basta para tomar a conta.</th><td data-rotulo="Função">Proteger</td><td data-rotulo="Resposta">1 · Informal</td><td data-rotulo="O que fazer"><span>Ativar a verificação em duas etapas no e-mail, banco, redes sociais e sistema de gestão. <span class="dc-mono dc-pequeno">PV-10</span></span></td></tr>
+              <tr><th scope="row"><span class="dc-etiqueta" style="color: var(--sev-critico-tinta); border-color: currentColor">Crítica</span> Backup nunca testado: só se descobre que não funciona no dia em que é necessário.</th><td data-rotulo="Função">Recuperar</td><td data-rotulo="Resposta">Não sei</td><td data-rotulo="O que fazer"><span>Testar a restauração a partir do backup e repetir a cada 6 meses. <span class="dc-mono dc-pequeno">PV-22</span></span></td></tr>
+              <tr><th scope="row">Pagamentos sem dupla confirmação: porta aberta para falso fornecedor e boleto adulterado.</th><td data-rotulo="Função">Governar</td><td data-rotulo="Resposta">1 · Informal</td><td data-rotulo="O que fazer"><span>Confirmar toda conta bancária nova ou alterada por telefone já cadastrado. <span class="dc-mono dc-pequeno">PV-04</span></span></td></tr>
+              <tr><th scope="row">Sem inventário de equipamentos: não dá para saber o que proteger ou isolar.</th><td data-rotulo="Função">Identificar</td><td data-rotulo="Resposta">2 · Parcial</td><td data-rotulo="O que fazer"><span>Manter uma planilha com todos os equipamentos. <span class="dc-mono dc-pequeno">PV-06</span></span></td></tr>
+              <tr><th scope="row">Ninguém responde pela segurança: alertas e incidentes ficam sem dono.</th><td data-rotulo="Função">Governar</td><td data-rotulo="Resposta">1 · Informal</td><td data-rotulo="O que fazer"><span>Nomear por escrito um responsável e um substituto. <span class="dc-mono dc-pequeno">PV-01</span></span></td></tr>
+              <tr><th scope="row">Sem roteiro de incidente: as primeiras horas são perdidas.</th><td data-rotulo="Função">Identificar</td><td data-rotulo="Resposta">0 · Não existe</td><td data-rotulo="O que fazer"><span>Escrever um roteiro de uma página e deixá-lo impresso. <span class="dc-mono dc-pequeno">PV-09</span></span></td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="dc-linha">
+          <a class="dc-botao" href="#conteudo">Ver o plano de prevenção completo</a>
+          <a class="dc-botao dc-botao--secundario" href="#conteudo">Refazer o formulário</a>
+        </div>
+      </div>
+    </section>
+  </div>
+</main>
+
+<footer class="dc-rodape"><div class="dc-pagina"><span>dCyberMatrix · design v1 (proposta)</span><span>Telas: <a href="chat.html">chat</a> · <a href="incidente.html">incidente</a> · <a href="acompanhamento.html">acompanhamento</a> · <a href="assess.html">Assess</a> · <a href="../componentes.html">componentes</a></span></div></footer>
+</body>
+</html>

@@ -75,7 +75,7 @@ Legenda: ☐ a fazer · ◐ em andamento · ☑ feito · ⚠ depende de decisão
 | ☑ | Conjunto-ouro de 30 relatos (inclui casos sem ataque e inconclusivos) | 30/11 | `conteudo/conjunto-ouro/` |
 | ☐ | Conteúdo do chat guiado: perguntas fixas, orientações por família, textos de consentimento | 01–02/12 | `conteudo/chatbot/` |
 | ☐ | Texto de limites (orienta, não é parecer jurídico) | 03/12 | `conteudo/chatbot/` |
-| ☐ | Design visual (tokens, componentes e telas de referência, incluindo o Assess) | 28/11 | `design/` |
+| ☑ | Design visual v1 (tokens, componentes e telas de referência: chat, incidente, acompanhamento e Assess), com contraste AA e validação automatizados. Guia em `docs/design.md`; decisões da equipe pendentes em `docs/progresso-design.md` (símbolo, tipografia, F0). Protótipo web repaginado em `design/prototipo/` (com 3 casos fictícios) e 17 imagens de uso fictício em `design/apresentacao/imagens/` | 28/11 (feito 25/11) | `design/` |
 | ☐ | **Front: chat guiado** (web). Ao fim da análise, o chat devolve só um resumo curto e o número do protocolo | 02/12 | `front/` |
 | ☐ | **Front: página do incidente** (resultado completo por protocolo: score, justificativa, ações e prazos) e acompanhamento | 02/12 | `front/` |
 | ☐ | **Front: telas do Assess** (formulário em camadas, resultado da maturidade) | 02/12 | `front/` |
