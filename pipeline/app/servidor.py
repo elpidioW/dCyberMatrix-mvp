@@ -10,7 +10,7 @@ from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pydantic import ValidationError
 
 from . import config as configuracao
-from . import conteudo, modelo, recomendacao, servico
+from . import conteudo, modelo, recomendacao, semantica, servico
 from .contrato import CONTRATO, EntradaAnalisar, EntradaRecomendar
 
 LIMITE_CORPO = 64 * 1024
@@ -44,6 +44,8 @@ def criar(config) -> ThreadingHTTPServer:
                 ok, detalhe = modelo.disponivel(config)
                 estado = {"ok": ok, "detalhe": detalhe}
             self._responder(200, {"contrato": CONTRATO, "motor": config.motor, "modelo": {"nome": config.modelo, **estado},
+                                  "recomendacao": config.recomendacao,
+                                  "embeddings": semantica.estado() if config.embeddings else "desligado",
                                   "conteudo": {"taxonomia": conteudo.taxonomia()["versao"], "regra_score": conteudo.regra_score()["versao"]}})
 
         def do_POST(self):  # noqa: N802
@@ -86,7 +88,8 @@ def main() -> None:
     logging.basicConfig(level=logging.INFO, format="%(asctime)s %(message)s")
     config = configuracao.carregar()
     servidor = criar(config)
-    log.info("pipeline em http://%s:%d (motor=%s, modelo=%s)", config.host, config.porta, config.motor, config.modelo)
+    log.info("pipeline em http://%s:%d (motor=%s, modelo=%s, recomendacao=%s, embeddings=%s)", config.host, config.porta,
+             config.motor, config.modelo, config.recomendacao, semantica.estado() if config.embeddings else "desligado")
     try:
         servidor.serve_forever()
     except KeyboardInterrupt:

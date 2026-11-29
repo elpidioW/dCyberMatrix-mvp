@@ -3,9 +3,9 @@
 import re
 import time
 
-from . import conteudo, modelo, rag, selecao
-from .contrato import (Acao, BaseDeApoio, Documento, Enquadramento, EntradaRecomendar, Justificativa, MetaRecomendar,
-                       NaoFaca, SaidaRecomendar)
+from . import conteudo, modelo, rag, reconciliacao, selecao, semantica
+from .contrato import (Acao, BaseDeApoio, CondicaoAvaliada, Documento, Enquadramento, EntradaRecomendar, Justificativa,
+                       MetaRecomendar, NaoFaca, SaidaRecomendar, Sinalizacao)
 from .mascaramento import mascarar
 
 AVISO_APOIO = ("Apoio à revisão, não é enquadramento: vem de dicionários em rascunho, ligados por palavras-chave e não validados "
@@ -128,6 +128,27 @@ def justificar(acoes: list[Acao], enquadramento: list[Enquadramento], relato: st
     return True
 
 
+def reconciliar_plano(entrada: EntradaRecomendar, plano: dict, meio: str | None, relato: str, config, avisos: list[str]) -> dict | None:
+    """Resultado da reconciliação, ou None quando vale só a regra."""
+    c = entrada.classificacao
+    if config.recomendacao != "reconciliada" or not reconciliacao.aplicavel(c):
+        return None
+    if config.motor == "regras":
+        avisos.append("modo reconciliada ignorado: PIPELINE_MOTOR=regras não usa modelo")
+        return None
+    permitidas = reconciliacao.candidatas(c, meio, plano)
+    catalogo = selecao.catalogo()["por_id"]
+    oferta = sorted(permitidas)  # por id: a ordem não revela ao modelo o plano da regra
+    try:
+        proposta = modelo.escolher_acoes(relato, reconciliacao.resumo_do_caso(c),
+                                         [(i, reconciliacao.horizonte_de(catalogo[i]), catalogo[i]["texto"], catalogo[i].get("condicao"))
+                                          for i in oferta], config)
+    except modelo.ModeloIndisponivel as exc:
+        avisos.append(f"modelo indisponível ({exc}); plano montado só pelas regras")
+        return None
+    return reconciliacao.reconciliar(plano, proposta, relato, permitidas)
+
+
 def recomendar(entrada: EntradaRecomendar, config) -> SaidaRecomendar:
     inicio = time.monotonic()
     avisos: list[str] = []
@@ -137,19 +158,24 @@ def recomendar(entrada: EntradaRecomendar, config) -> SaidaRecomendar:
     plano = selecao.selecionar(c, meio)
     catalogo = selecao.catalogo()
     consulta = " ".join([relato, c.tipo or ""] + [catalogo["por_id"][i]["texto"] for i, _ in plano["acoes"][:5]])
+    # o enquadramento usa só as ações da regra: uma ação sugerida pelo modelo não muda a base legal do caso
     enquadramento = enquadrar(entrada, [i for i, _ in plano["acoes"]], consulta, avisos)
+    combinado = reconciliar_plano(entrada, plano, meio, relato, config, avisos)
+    lista = combinado["acoes"] if combinado else [(i, h, "regra") for i, h in plano["acoes"]]
+    condicoes = combinado["condicoes"] if combinado else {}
     exibidas = {e.norma_id for e in enquadramento}
 
     acoes = []
-    for ordem, (i, horizonte) in enumerate(plano["acoes"], 1):
+    for ordem, (i, horizonte, origem) in enumerate(lista, 1):
         a = catalogo["por_id"][i]
         acoes.append(Acao(catalogo_id=i, horizonte=horizonte, ordem=ordem, texto=a["texto"], porque=a.get("porque") or a.get("motivo"),
                           condicao=a.get("condicao"), quem_executa=a.get("quem_executa"), prazo=a.get("prazo"),
                           como_verificar=a.get("como_verificar"), irreversivel=bool(a.get("irreversivel")), verificar=bool(a.get("verificar")),
                           normas=[n for n in a.get("normas", []) if n in exibidas],
-                          apoio=[Documento(**d) for d in rag.apoio_da_acao(a)], justificativa=None))
+                          apoio=[Documento(**d) for d in rag.apoio_da_acao(a)], justificativa=None, origem=origem,
+                          condicao_avaliada=CondicaoAvaliada(situacao=condicoes[i][0], trecho=condicoes[i][1]) if i in condicoes else None))
 
-    motor, usado = "regras", None
+    motor, usado = ("regras+modelo", config.modelo) if combinado else ("regras", None)
     if config.motor != "regras" and c.estado == "classificado" and c.familia != "F0":
         if justificar(acoes, enquadramento, relato, config, avisos):
             motor, usado = "regras+modelo", config.modelo
@@ -161,13 +187,27 @@ def recomendar(entrada: EntradaRecomendar, config) -> SaidaRecomendar:
         complementar = [Documento(**d) for d in rag.leitura_complementar(categorias, consulta, citados)]
         referencias = [Documento(**d) for d in rag.referencias_do_dicionario(categorias, {d.doc_id for a in acoes for d in a.apoio})]
 
+    semelhantes, modelo_semantico = [], None
+    if config.embeddings and c.estado == "classificado" and c.familia != "F0":
+        mostrados = {d.doc_id for a in acoes for d in a.apoio} | {d.doc_id for d in referencias}
+        software = any(x == p or x.startswith(p + ".") for x in rag.categorias_do_caso(c.familia, c.tipos_identificados)
+                       for p in rag.CATEGORIAS_DE_SOFTWARE)
+        try:
+            semelhantes = [Documento(**d) for d in semantica.sugerir(" ".join(x for x in (relato, c.tipo) if x), mostrados, software)]
+            modelo_semantico = semantica.MODELO
+        except semantica.Indisponivel as exc:
+            avisos.append(f"sugestões por semelhança indisponíveis: {exc}")
+
     valor = entrada.score.valor if entrada.score else None
     escalonar = valor is not None and (valor >= 80 or (valor >= 55 and "dados_pessoais" in c.dimensoes_impacto))
     return SaidaRecomendar(
         protocolo=entrada.protocolo, playbook=plano["playbook"], variante=plano["variante"], motivo_do_plano=plano["motivo"],
         acoes=acoes, nao_faca=[NaoFaca(catalogo_id=i, texto=catalogo["por_id"][i]["texto"]) for i in plano["nao_faca"]],
         enquadramento=enquadramento,
-        base_de_apoio=BaseDeApoio(aviso=AVISO_APOIO, leitura_complementar=complementar, referencias_instrucionais=referencias),
+        base_de_apoio=BaseDeApoio(aviso=AVISO_APOIO, leitura_complementar=complementar, referencias_instrucionais=referencias,
+                                  sugestoes_por_semelhanca=semelhantes),
         escalonar=escalonar,
+        sinalizacoes=[Sinalizacao(tipo=t, catalogo_id=i, detalhe=d) for t, i, d in (combinado["sinalizacoes"] if combinado else [])],
         meta=MetaRecomendar(motor=motor, modelo=usado, catalogo=catalogo["versao"], base=rag.base()["versao"],
-                            tempo_ms=int((time.monotonic() - inicio) * 1000), avisos=avisos))
+                            tempo_ms=int((time.monotonic() - inicio) * 1000), avisos=avisos,
+            modo="reconciliada" if combinado else "regras", embeddings=modelo_semantico))

@@ -10,7 +10,7 @@ from urllib.error import HTTPError
 from urllib.request import Request, urlopen
 
 from app import config as configuracao
-from app import conteudo, modelo, rag, recomendacao, regras, selecao, servico, servidor
+from app import conteudo, modelo, rag, recomendacao, reconciliacao, regras, selecao, semantica, servico, servidor
 from app.contrato import EntradaAnalisar, EntradaRecomendar
 from app.mascaramento import mascarar
 
@@ -254,6 +254,168 @@ class RecomendacaoTest(unittest.TestCase):
                                 ("Rode sudo para limpar a máquina agora.", ["BR-L02:Art. 46"]),
                                 ("A Lei 12.965 manda guardar os registros.", ["BR-L02:Art. 46"])]:
             self.assertIsNotNone(valida(texto, citacoes, fontes), texto)
+
+
+RANSOMWARE = "Os arquivos do servidor com cadastro de clientes estão criptografados e pedem resgate em bitcoin. O backup fica ligado no servidor."
+
+
+def escolha(selecionadas=(), nao_se_aplicam=(), condicoes=()):
+    """Proposta falsa do modelo. Ignora de propósito os limites do schema: as travas têm de valer sem depender dele."""
+    return modelo.EscolhaModelo.model_construct(
+        selecionadas=[modelo.Escolhida(catalogo_id=i, evidencia=e) for i, e in selecionadas],
+        nao_se_aplicam=[modelo.NaoSeAplica(catalogo_id=i, motivo=m) for i, m in nao_se_aplicam],
+        condicoes=[modelo.CondicaoModelo(catalogo_id=i, situacao=st, trecho=tr) for i, st, tr in condicoes])
+
+
+def reconciliar_com(proposta, relato=RANSOMWARE, motor="auto"):
+    """Devolve (plano só da regra, plano reconciliado) para o mesmo caso."""
+    a = analisar(relato)
+    entrada = EntradaRecomendar(protocolo="T-R", relato_mascarado=a.relato_mascarado, classificacao=a.classificacao)
+    regra = recomendacao.recomendar(entrada, CFG)
+    cfg = replace(CFG, motor=motor, recomendacao="reconciliada", ollama_host="http://falso")
+    efeito = {"side_effect": proposta} if isinstance(proposta, Exception) else {"return_value": proposta}
+    with mock.patch.object(modelo, "escolher_acoes", **efeito) as chamada, mock.patch.object(modelo, "justificar", return_value={}):
+        saida = recomendacao.recomendar(entrada, cfg)
+    saida.__dict__["_chamada"] = chamada
+    return regra, saida
+
+
+def ids(plano_):
+    return [a.catalogo_id for a in plano_.acoes]
+
+
+class ReconciliacaoTest(unittest.TestCase):
+    EVIDENCIA = "O backup fica ligado no servidor"
+
+    def fora_do_plano(self, regra):
+        """Uma ação permitida para ransomware que a regra não colocou no plano."""
+        a = analisar(RANSOMWARE)
+        plano_ = selecao.selecionar(a.classificacao, None)
+        return next(i for i in reconciliacao.candidatas(a.classificacao, None, plano_) if i not in ids(regra))
+
+    def test_modo_padrao_nao_consulta_o_modelo(self):
+        self.assertEqual(configuracao.carregar().recomendacao, "regras")
+        with mock.patch.object(modelo, "escolher_acoes") as chamada:
+            r = plano(RANSOMWARE)
+        chamada.assert_not_called()
+        self.assertEqual({a.origem for a in r.acoes}, {"regra"})
+
+    def test_modelo_nao_remove_acao_da_regra_nem_troca_a_primeira(self):
+        regra, r = reconciliar_com(escolha(selecionadas=[("RAN-C03", self.EVIDENCIA)], nao_se_aplicam=[("RAN-C01", "não precisa")]))
+        self.assertTrue(set(ids(regra)) <= set(ids(r)))
+        self.assertEqual(ids(r)[0], ids(regra)[0])
+        tipos = {(x.tipo, x.catalogo_id) for x in r.sinalizacoes}
+        self.assertIn(("modelo_sugere_remover", "RAN-C01"), tipos)
+        self.assertIn(("primeira_acao_divergente", "RAN-C03"), tipos)
+
+    def test_origem_distingue_regra_e_ambos(self):
+        _, r = reconciliar_com(escolha(selecionadas=[("RAN-C01", self.EVIDENCIA)]))
+        origens = {a.catalogo_id: a.origem for a in r.acoes}
+        self.assertEqual((origens["RAN-C01"], origens["RAN-C02"], r.meta.modo), ("ambos", "regra", "reconciliada"))
+
+    def test_acrescimo_exige_trecho_do_relato(self):
+        regra, _ = reconciliar_com(escolha())
+        extra = self.fora_do_plano(regra)
+        _, sem = reconciliar_com(escolha(selecionadas=[(extra, "isso não foi dito no relato")]))
+        self.assertNotIn(extra, ids(sem))
+        self.assertIn(("sugestao_recusada", extra), {(x.tipo, x.catalogo_id) for x in sem.sinalizacoes})
+        _, com = reconciliar_com(escolha(selecionadas=[(extra, self.EVIDENCIA)]))
+        self.assertEqual({a.catalogo_id: a.origem for a in com.acoes}[extra], "modelo")
+        self.assertNotEqual(ids(com)[0], extra)
+
+    def test_recusa_acao_inventada_irreversivel_nao_faca_e_meio_de_pagamento_errado(self):
+        regra, _ = reconciliar_com(escolha())
+        proibidas = [i for i in ("ACAO-INVENTADA", "RAN-I05", "GER-N01", "PIX-C02", "GER-05") if i not in ids(regra)]
+        self.assertIn("PIX-C02", proibidas)
+        _, r = reconciliar_com(escolha(selecionadas=[(i, self.EVIDENCIA) for i in proibidas]))
+        self.assertFalse(set(proibidas) & set(ids(r)))
+
+    def test_limite_de_acrescimos(self):
+        a = analisar(RANSOMWARE)
+        regra, _ = reconciliar_com(escolha())
+        extras = [i for i in reconciliacao.candidatas(a.classificacao, None, selecao.selecionar(a.classificacao, None)) if i not in ids(regra)]
+        self.assertGreater(len(extras), reconciliacao.MAX_ACRESCIMOS)
+        _, r = reconciliar_com(escolha(selecionadas=[(i, self.EVIDENCIA) for i in extras]))
+        self.assertEqual(sum(x.origem == "modelo" for x in r.acoes), reconciliacao.MAX_ACRESCIMOS)
+
+    def test_horizontes_continuam_em_ordem(self):
+        a = analisar(RANSOMWARE)
+        todas = reconciliacao.candidatas(a.classificacao, None, selecao.selecionar(a.classificacao, None))
+        _, r = reconciliar_com(escolha(selecionadas=[(i, self.EVIDENCIA) for i in reversed(todas)]))
+        graus = [reconciliacao.ORDEM_HORIZONTES.index(x.horizonte) for x in r.acoes]
+        self.assertEqual(graus, sorted(graus))
+        self.assertEqual([x.ordem for x in r.acoes], list(range(1, len(r.acoes) + 1)))
+
+    def test_enquadramento_e_nao_faca_nao_mudam_com_o_modelo(self):
+        a = analisar(RANSOMWARE)
+        todas = reconciliacao.candidatas(a.classificacao, None, selecao.selecionar(a.classificacao, None))
+        regra, r = reconciliar_com(escolha(selecionadas=[(i, self.EVIDENCIA) for i in todas]))
+        self.assertEqual([(e.norma_id, e.selo) for e in r.enquadramento], [(e.norma_id, e.selo) for e in regra.enquadramento])
+        self.assertEqual(r.nao_faca, regra.nao_faca)
+
+    def test_condicao_so_vale_com_trecho_literal(self):
+        relato = "Fiz um pix hoje para alguém que se passou pelo fornecedor e mandou mensagem pedindo para pagar."
+        regra, _ = reconciliar_com(escolha(), relato=relato)
+        self.assertIn("PIX-C02", [a.catalogo_id for a in regra.acoes if a.condicao])
+        evidencia = "Fiz um pix hoje"
+        _, inventada = reconciliar_com(escolha(condicoes=[("PIX-C02", "vale", "frase que não existe")]), relato=relato)
+        _, sem_trecho = reconciliar_com(escolha(condicoes=[("PIX-C02", "nao_vale", None)]), relato=relato)
+        _, real = reconciliar_com(escolha(condicoes=[("PIX-C02", "vale", evidencia)]), relato=relato)
+
+        def pegar(p):
+            return next(x.condicao_avaliada for x in p.acoes if x.catalogo_id == "PIX-C02")
+
+        self.assertEqual((pegar(inventada).situacao, pegar(sem_trecho).situacao), ("nao_sei", "nao_sei"))
+        self.assertEqual((pegar(real).situacao, pegar(real).trecho), ("vale", evidencia))
+        self.assertIn("PIX-C02", [a.catalogo_id for a in inventada.acoes])  # a condição nunca remove a ação
+
+    def test_falha_do_modelo_ou_motor_por_regras_mantem_o_plano_da_regra(self):
+        for proposta, motor in ((modelo.ModeloIndisponivel("Timeout"), "auto"), (escolha(), "regras")):
+            regra, r = reconciliar_com(proposta, motor=motor)
+            self.assertEqual((ids(r), r.meta.modo), (ids(regra), "regras"), motor)
+            self.assertTrue(r.meta.avisos)
+
+    def test_inconclusivo_nao_vai_ao_modelo(self):
+        _, r = reconciliar_com(escolha(selecionadas=[("RAN-C01", "coisa estranha")]), relato="aconteceu uma coisa estranha aqui")
+        r.__dict__["_chamada"].assert_not_called()
+        self.assertEqual(r.sinalizacoes, [])
+
+    def test_schema_limita_o_tamanho_das_listas(self):
+        esquema = modelo.EscolhaModelo.model_json_schema()["properties"]
+        self.assertEqual([esquema[k]["maxItems"] for k in ("selecionadas", "condicoes", "nao_se_aplicam")], [10, 8, 4])
+
+    def test_modelo_nao_ve_o_plano_da_regra(self):
+        _, r = reconciliar_com(escolha())
+        oferta = [c[0] for c in r.__dict__["_chamada"].call_args[0][2]]
+        self.assertEqual(oferta, sorted(oferta))  # ordem por id, não a do plano
+
+
+class SemanticaTest(unittest.TestCase):
+    def test_desligado_por_padrao(self):
+        self.assertFalse(configuracao.carregar().embeddings)
+        self.assertEqual(plano(RANSOMWARE).base_de_apoio.sugestoes_por_semelhanca, [])
+
+    def test_falha_vira_aviso_sem_derrubar_a_recomendacao(self):
+        a = analisar(RANSOMWARE)
+        entrada = EntradaRecomendar(protocolo="T-S", relato_mascarado=a.relato_mascarado, classificacao=a.classificacao)
+        with mock.patch.object(semantica, "sugerir", side_effect=semantica.Indisponivel("sem modelo")):
+            r = recomendacao.recomendar(entrada, replace(CFG, embeddings=True))
+        self.assertTrue(r.acoes and any("semelhança indisponíveis" in x for x in r.meta.avisos))
+
+    def test_sugestoes_nao_alteram_o_resto_e_nao_repetem_o_que_ja_aparece(self):
+        if semantica.estado() != "ok":
+            self.skipTest("MiniLM ou índice não disponível nesta máquina")
+        a = analisar(RANSOMWARE)
+        entrada = EntradaRecomendar(protocolo="T-S", relato_mascarado=a.relato_mascarado, classificacao=a.classificacao)
+        sem = recomendacao.recomendar(entrada, CFG)
+        com = recomendacao.recomendar(entrada, replace(CFG, embeddings=True))
+        sugestoes = com.base_de_apoio.sugestoes_por_semelhanca
+        self.assertTrue(sugestoes)
+        self.assertEqual((com.acoes, com.enquadramento), (sem.acoes, sem.enquadramento))
+        mostrados = {d.doc_id for x in com.acoes for d in x.apoio} | {d.doc_id for d in com.base_de_apoio.referencias_instrucionais}
+        self.assertFalse({d.doc_id for d in sugestoes} & mostrados)
+        self.assertTrue(all("MiniLM" in d.origem for d in sugestoes))
+        self.assertFalse({d.doc_id.split(":")[0] for d in sugestoes} & set(rag.FONTES_DE_SOFTWARE))
 
 
 class ContratoTest(unittest.TestCase):

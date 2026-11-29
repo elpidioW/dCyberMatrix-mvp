@@ -8,10 +8,13 @@ Uso (a partir de pipeline/):  python avaliar.py [--motor regras|modelo|auto] [--
 """
 
 import argparse
+import csv
 import json
 import sys
 import time
+from collections import Counter
 from dataclasses import replace
+from pathlib import Path
 
 from app import config as configuracao
 from app import conteudo, recomendacao, servico
@@ -57,8 +60,9 @@ def classificacao_do_gabarito(g: dict) -> Classificacao:
                          tipos_identificados=[], abstencao=abst)
 
 
-def medir_recomendacao(conjunto: str, cfg, do_gabarito: bool, detalhes: bool) -> None:
+def medir_recomendacao(conjunto: str, cfg, do_gabarito: bool, detalhes: bool, linhas: list | None = None) -> None:
     primeiras, achadas, esperadas, geradas, recusadas, tempos = [], 0, 0, 0, 0, []
+    sinais, origens, condicoes, reconciliados, falhas = Counter(), Counter(), Counter(), 0, 0
     for caso in casos(conjunto):
         g = caso["rotulos"]
         if do_gabarito:
@@ -69,6 +73,16 @@ def medir_recomendacao(conjunto: str, cfg, do_gabarito: bool, detalhes: bool) ->
         inicio = time.monotonic()
         r = recomendacao.recomendar(EntradaRecomendar(protocolo=caso["id"], relato_mascarado=relato, classificacao=classificacao), cfg)
         tempos.append(time.monotonic() - inicio)
+        sinais.update(x.tipo for x in r.sinalizacoes)
+        origens.update(x.origem for x in r.acoes)
+        condicoes.update(x.condicao_avaliada.situacao for x in r.acoes if x.condicao_avaliada)
+        reconciliados += r.meta.modo == "reconciliada"
+        falhas += any("só pelas regras" in x for x in r.meta.avisos)
+        if linhas is not None and conjunto == "dev":
+            motivo = {x.catalogo_id: x.tipo for x in r.sinalizacoes if x.catalogo_id}
+            for x in r.acoes:
+                linhas.append({"caso": caso["id"], "catalogo_id": x.catalogo_id, "origem": x.origem, "horizonte": x.horizonte,
+                               "ordem": x.ordem, "sinalizacao": motivo.get(x.catalogo_id, ""), "texto": x.texto, "esperada_ou_proibida": ""})
         aceitas = {g["primeira_acao"], *(g.get("primeiras_acoes_aceitas") or [])}
         primeira = r.acoes[0].catalogo_id if r.acoes else None
         primeiras.append(primeira in aceitas)
@@ -83,6 +97,9 @@ def medir_recomendacao(conjunto: str, cfg, do_gabarito: bool, detalhes: bool) ->
     origem = "classificação do gabarito (mede a seleção)" if do_gabarito else "ponta a ponta (classificação da pipeline)"
     print(f"recomendação, {origem}: conjunto={conjunto} motor={cfg.motor}")
     print(f"  primeira ação aceita {sum(primeiras)}/{len(primeiras)} | normas do gabarito presentes {achadas}/{esperadas}")
+    if cfg.recomendacao == "reconciliada":
+        print(f"  reconciliação: {reconciliados} caso(s) combinados, {falhas} só com regra por falha do modelo | ações por origem {dict(origens)}")
+        print(f"  sinalizações {dict(sinais)} | condições avaliadas {dict(condicoes)}")
     if cfg.motor != "regras":
         print(f"  justificativas aceitas {geradas}, recusadas pela validação {recusadas} | tempo mediano {tempos[len(tempos) // 2]:.1f}s")
 
@@ -93,13 +110,21 @@ def main() -> int:
     ap.add_argument("--medir-teste", action="store_true")
     ap.add_argument("--detalhes", action="store_true", help="por caso (só no dev)")
     ap.add_argument("--recomendacao", action="store_true", help="mede /v1/recomendar em vez da classificação")
+    ap.add_argument("--planilha", type=Path, help="com --recomendacao: grava as ações do dev em CSV para a equipe anotar")
     a = ap.parse_args()
     cfg = replace(configuracao.carregar(), motor=a.motor)
     conjunto = "teste" if a.medir_teste else "dev"
     regra = ref.carregar_regra(conteudo.regra_score())
     if a.recomendacao:
         medir_recomendacao(conjunto, replace(cfg, motor="regras"), True, a.detalhes)
-        medir_recomendacao(conjunto, cfg, False, a.detalhes)
+        linhas: list = []
+        medir_recomendacao(conjunto, cfg, False, a.detalhes, linhas if a.planilha else None)
+        if a.planilha and linhas:
+            with a.planilha.open("w", newline="", encoding="utf-8") as f:
+                w = csv.DictWriter(f, fieldnames=list(linhas[0]))
+                w.writeheader()
+                w.writerows(linhas)
+            print(f"planilha para anotação: {a.planilha} ({len(linhas)} linhas, só dev)")
         return 0
 
     resultados, tempos, sem_modelo = [], [], 0
