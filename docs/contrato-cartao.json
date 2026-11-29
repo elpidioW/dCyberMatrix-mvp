@@ -1,0 +1,611 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://dcybermatrix.local/docs/contrato-cartao.json",
+  "description": "Contrato entre back, pipeline e front. Regras e exemplos em docs/api.md.",
+  "x-versao": "1.0.0",
+  "x-situacao": "proposta",
+  "$defs": {
+    "versaoContrato": {"type": "string", "pattern": "^1\\.\\d+\\.\\d+$"},
+    "protocolo": {"type": "string", "pattern": "^DCM-\\d{4}-[0-9A-HJKMNP-TV-Z]{4}-[0-9A-HJKMNP-TV-Z]{4}$"},
+    "codigoAvaliacao": {"type": "string", "pattern": "^AVA-\\d{4}-[0-9A-HJKMNP-TV-Z]{4}-[0-9A-HJKMNP-TV-Z]{4}$"},
+    "dataHora": {"type": "string", "format": "date-time"},
+    "familia": {"type": "string", "enum": ["F0", "F1", "F2", "F3", "F4", "F5", "F6", "F7", "F8"]},
+    "estagio": {"type": "string", "enum": ["E0", "E1", "E2", "E3", "E4"]},
+    "dimensao": {
+      "type": "string",
+      "enum": ["confidencialidade", "integridade", "disponibilidade", "financeiro", "dados_pessoais"]
+    },
+    "condicaoPiso": {
+      "type": "string",
+      "enum": ["ransomware_ativo", "vazamento_sensivel_confirmado", "perda_financeira_em_andamento"]
+    },
+    "condicaoAbstencao": {"type": "string", "enum": ["A1", "A2", "A3", "A4", "A5", "A6"]},
+    "regraDesempate": {"type": "string", "enum": ["R1", "R2", "R3", "R4", "R5", "R6", "R7", "R8"]},
+    "horizonte": {"type": "string", "enum": ["contingencia", "intervencao", "depois", "prevencao"]},
+    "faixa": {"type": "string", "enum": ["baixo", "moderado", "alto", "critico"]},
+    "catalogoId": {"type": "string", "pattern": "^[A-Z]{2,4}-[A-Z]?\\d{2}$"},
+    "normaId": {"type": "string", "pattern": "^[A-Z0-9][A-Z0-9-]+$"},
+    "decimal2": {"type": "string", "pattern": "^\\d+\\.\\d{2}$"},
+    "confianca": {"type": "string", "pattern": "^(0\\.\\d{2}|1\\.00)$"},
+    "multiplicadorM": {"type": "string", "pattern": "^(0\\.9\\d|1\\.(0\\d|1[0-5]))$"},
+    "nivel": {"type": "integer", "minimum": 0, "maximum": 4},
+    "fatores": {
+      "type": "object",
+      "properties": {
+        "I": {"$ref": "#/$defs/nivel"},
+        "E": {"$ref": "#/$defs/nivel"},
+        "D": {"$ref": "#/$defs/nivel"},
+        "A": {"$ref": "#/$defs/nivel"},
+        "U": {"$ref": "#/$defs/nivel"}
+      },
+      "required": ["I", "E", "D", "A", "U"],
+      "additionalProperties": false,
+      "description": "E é o número do estágio (E3 → 3)."
+    },
+    "simNao": {"type": "string", "enum": ["sim", "nao", "nao_sei"]},
+    "respostasGuiadas": {
+      "type": "object",
+      "properties": {
+        "pagamento_feito": {"$ref": "#/$defs/simNao"},
+        "quando": {"type": "string", "enum": ["menos_de_1h", "hoje", "ontem", "esta_semana", "mais_antigo", "nao_sei"]},
+        "meio_pagamento": {"type": "string", "enum": ["pix", "boleto", "transferencia", "cartao", "nao_sei"]},
+        "pediu_senha_codigo_ou_app": {"$ref": "#/$defs/simNao"},
+        "canal_de_sempre": {"$ref": "#/$defs/simNao"},
+        "dados_de_clientes": {"$ref": "#/$defs/simNao"}
+      },
+      "additionalProperties": false
+    },
+    "tipoRelato": {
+      "type": "string",
+      "enum": [
+        "pagamento",
+        "conta_ou_senha",
+        "arquivos_ou_computador",
+        "dados_expostos",
+        "site",
+        "ameaca_ou_extorsao",
+        "mensagem_suspeita",
+        "outro"
+      ]
+    },
+    "perfil": {"type": "string", "enum": ["empresa", "pessoa_fisica"]},
+    "modelo": {
+      "type": "object",
+      "properties": {
+        "nome": {"type": "string", "minLength": 1, "maxLength": 80},
+        "versao": {"type": "string", "minLength": 1, "maxLength": 40},
+        "modo": {"type": "string", "enum": ["modelo", "regras", "misto"]}
+      },
+      "required": ["nome", "versao", "modo"],
+      "additionalProperties": false
+    },
+    "PedidoAnalise": {
+      "type": "object",
+      "properties": {
+        "versao_contrato": {"$ref": "#/$defs/versaoContrato"},
+        "analise_id": {"type": "string", "format": "uuid"},
+        "relato": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 4000,
+          "description": "Já mascarado: [CPF], [CNPJ], [RG], [CARTAO], [EMAIL], [TELEFONE], [CONTA_BANCARIA]."
+        },
+        "tipo_relato": {"$ref": "#/$defs/tipoRelato"},
+        "respostas": {"$ref": "#/$defs/respostasGuiadas"},
+        "perfil": {"$ref": "#/$defs/perfil"},
+        "versoes_conteudo": {
+          "type": "object",
+          "properties": {"taxonomia": {"type": "string"}, "regra_score": {"type": "string"}},
+          "required": ["taxonomia", "regra_score"]
+        }
+      },
+      "required": ["versao_contrato", "analise_id", "relato", "tipo_relato", "respostas", "perfil", "versoes_conteudo"],
+      "additionalProperties": false
+    },
+    "RespostaAnalise": {
+      "type": "object",
+      "properties": {
+        "versao_contrato": {"$ref": "#/$defs/versaoContrato"},
+        "analise_id": {"type": "string", "format": "uuid"},
+        "modelo": {"$ref": "#/$defs/modelo"},
+        "deteccao": {
+          "type": "object",
+          "properties": {
+            "confianca": {"$ref": "#/$defs/confianca"},
+            "motivos": {"type": "array", "items": {"type": "string", "minLength": 1, "maxLength": 300}, "maxItems": 5}
+          },
+          "required": ["confianca", "motivos"],
+          "additionalProperties": false
+        },
+        "classificacao": {
+          "type": "object",
+          "properties": {
+            "estado": {"type": "string", "enum": ["classificado", "inconclusivo"]},
+            "familia": {"anyOf": [{"$ref": "#/$defs/familia"}, {"type": "null"}]},
+            "tipo": {"type": ["string", "null"], "maxLength": 80},
+            "estagio": {"anyOf": [{"$ref": "#/$defs/estagio"}, {"type": "null"}]},
+            "dimensoes_impacto": {"type": "array", "items": {"$ref": "#/$defs/dimensao"}, "uniqueItems": true},
+            "fatores": {"anyOf": [{"$ref": "#/$defs/fatores"}, {"type": "null"}]},
+            "justificativas_fatores": {
+              "type": "object",
+              "properties": {
+                "I": {"type": "string", "maxLength": 160},
+                "E": {"type": "string", "maxLength": 160},
+                "D": {"type": "string", "maxLength": 160},
+                "A": {"type": "string", "maxLength": 160},
+                "U": {"type": "string", "maxLength": 160}
+              },
+              "additionalProperties": false
+            },
+            "condicoes_piso": {"type": "array", "items": {"$ref": "#/$defs/condicaoPiso"}, "uniqueItems": true},
+            "motivos": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "texto": {"type": "string", "minLength": 1, "maxLength": 300},
+                  "trecho": {"type": "string", "maxLength": 300}
+                },
+                "required": ["texto"],
+                "additionalProperties": false
+              },
+              "maxItems": 6
+            },
+            "regras_aplicadas": {"type": "array", "items": {"$ref": "#/$defs/regraDesempate"}, "uniqueItems": true},
+            "familias_secundarias": {"type": "array", "items": {"$ref": "#/$defs/familia"}, "uniqueItems": true},
+            "tecnicas_attack": {
+              "type": "array",
+              "items": {"type": "string", "pattern": "^T\\d{4}(\\.\\d{3})?$"},
+              "uniqueItems": true
+            },
+            "abstencao": {
+              "anyOf": [
+                {"type": "null"},
+                {
+                  "type": "object",
+                  "properties": {
+                    "condicoes": {
+                      "type": "array",
+                      "items": {"$ref": "#/$defs/condicaoAbstencao"},
+                      "minItems": 1,
+                      "uniqueItems": true
+                    },
+                    "hipoteses": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "familia": {"$ref": "#/$defs/familia"},
+                          "descricao": {"type": "string", "maxLength": 160}
+                        },
+                        "required": ["familia", "descricao"],
+                        "additionalProperties": false
+                      },
+                      "maxItems": 3
+                    },
+                    "pergunta": {"type": ["string", "null"], "maxLength": 300}
+                  },
+                  "required": ["condicoes", "hipoteses", "pergunta"],
+                  "additionalProperties": false
+                }
+              ]
+            }
+          },
+          "required": [
+            "estado",
+            "familia",
+            "tipo",
+            "estagio",
+            "dimensoes_impacto",
+            "fatores",
+            "condicoes_piso",
+            "motivos",
+            "regras_aplicadas",
+            "abstencao"
+          ],
+          "additionalProperties": false,
+          "allOf": [
+            {
+              "if": {"properties": {"estado": {"const": "classificado"}}},
+              "then": {
+                "properties": {
+                  "familia": {"$ref": "#/$defs/familia"},
+                  "estagio": {"$ref": "#/$defs/estagio"},
+                  "fatores": {"$ref": "#/$defs/fatores"},
+                  "motivos": {"minItems": 1},
+                  "abstencao": {"type": "null"}
+                }
+              }
+            },
+            {
+              "if": {"properties": {"estado": {"const": "inconclusivo"}}},
+              "then": {
+                "properties": {
+                  "familia": {"type": "null"},
+                  "fatores": {"type": "null"},
+                  "condicoes_piso": {"maxItems": 0},
+                  "abstencao": {"type": "object"}
+                }
+              }
+            }
+          ],
+          "description": "Vem preenchida mesmo abaixo do limiar; F0 ou inconclusivo é decisão do back."
+        },
+        "sinais": {
+          "type": "object",
+          "properties": {
+            "pedido_senha_ou_codigo": {"type": "boolean"},
+            "pedido_pagamento": {"type": "boolean"},
+            "pedido_instalacao": {"type": "boolean"},
+            "clique_ou_download": {"type": "boolean"}
+          },
+          "required": ["pedido_senha_ou_codigo", "pedido_pagamento", "pedido_instalacao", "clique_ou_download"],
+          "additionalProperties": false,
+          "description": "Sinais da regra R8."
+        },
+        "avisos": {"type": "array", "items": {"type": "string", "maxLength": 300}, "description": "Só para log."}
+      },
+      "required": ["versao_contrato", "analise_id", "modelo", "deteccao", "classificacao", "sinais"],
+      "additionalProperties": false
+    },
+    "acao": {
+      "type": "object",
+      "properties": {
+        "catalogo_id": {"$ref": "#/$defs/catalogoId"},
+        "texto": {"type": "string"},
+        "porque": {"type": ["string", "null"]},
+        "quem_executa": {"type": ["string", "null"]},
+        "como_verificar": {"type": ["string", "null"]},
+        "irreversivel": {"type": "boolean"},
+        "verificar": {"type": "boolean"},
+        "feita": {"type": "boolean"},
+        "feita_em": {"anyOf": [{"$ref": "#/$defs/dataHora"}, {"type": "null"}]},
+        "nota": {"type": ["string", "null"], "maxLength": 280}
+      },
+      "required": [
+        "catalogo_id",
+        "texto",
+        "porque",
+        "quem_executa",
+        "como_verificar",
+        "irreversivel",
+        "verificar",
+        "feita",
+        "feita_em",
+        "nota"
+      ],
+      "additionalProperties": false
+    },
+    "itemSimples": {
+      "type": "object",
+      "properties": {
+        "catalogo_id": {"$ref": "#/$defs/catalogoId"},
+        "texto": {"type": "string"},
+        "porque": {"type": ["string", "null"]}
+      },
+      "required": ["catalogo_id", "texto", "porque"],
+      "additionalProperties": false
+    },
+    "CartaoIncidente": {
+      "type": "object",
+      "properties": {
+        "versao_contrato": {"$ref": "#/$defs/versaoContrato"},
+        "protocolo": {"$ref": "#/$defs/protocolo"},
+        "criado_em": {"$ref": "#/$defs/dataHora"},
+        "concluido_em": {"$ref": "#/$defs/dataHora"},
+        "estado": {"type": "string", "enum": ["classificado", "sem_ameaca", "inconclusivo"]},
+        "titulo": {"type": "string", "maxLength": 80},
+        "perfil": {"$ref": "#/$defs/perfil"},
+        "relato_mascarado": {"type": "string"},
+        "tipo_relato": {"$ref": "#/$defs/tipoRelato"},
+        "respostas": {"$ref": "#/$defs/respostasGuiadas"},
+        "deteccao": {
+          "type": "object",
+          "properties": {
+            "confianca": {"$ref": "#/$defs/confianca"},
+            "limiar": {"$ref": "#/$defs/confianca"},
+            "limiar_provisorio": {"type": "boolean"},
+            "acima_do_limiar": {"type": "boolean"},
+            "motivos": {"type": "array", "items": {"type": "string"}}
+          },
+          "required": ["confianca", "limiar", "limiar_provisorio", "acima_do_limiar", "motivos"],
+          "additionalProperties": false
+        },
+        "classificacao": {
+          "anyOf": [
+            {"type": "null"},
+            {
+              "type": "object",
+              "properties": {
+                "familia": {
+                  "type": "object",
+                  "properties": {"codigo": {"$ref": "#/$defs/familia"}, "nome": {"type": "string"}},
+                  "required": ["codigo", "nome"],
+                  "additionalProperties": false
+                },
+                "tipo": {"type": ["string", "null"]},
+                "estagio": {
+                  "type": "object",
+                  "properties": {"codigo": {"$ref": "#/$defs/estagio"}, "nome": {"type": "string"}},
+                  "required": ["codigo", "nome"],
+                  "additionalProperties": false
+                },
+                "dimensoes_impacto": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {"id": {"$ref": "#/$defs/dimensao"}, "nome": {"type": "string"}},
+                    "required": ["id", "nome"],
+                    "additionalProperties": false
+                  }
+                },
+                "motivos": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {"texto": {"type": "string"}, "trecho": {"type": "string"}},
+                    "required": ["texto"],
+                    "additionalProperties": false
+                  }
+                }
+              },
+              "required": ["familia", "tipo", "estagio", "dimensoes_impacto", "motivos"],
+              "additionalProperties": false
+            }
+          ]
+        },
+        "score": {
+          "anyOf": [
+            {"type": "null"},
+            {
+              "type": "object",
+              "properties": {
+                "valor": {"type": "integer", "minimum": 0, "maximum": 100},
+                "faixa": {
+                  "type": "object",
+                  "properties": {
+                    "id": {"$ref": "#/$defs/faixa"},
+                    "nome": {"type": "string"},
+                    "minimo": {"type": "integer"},
+                    "maximo": {"type": "integer"},
+                    "comportamento": {"type": "string"}
+                  },
+                  "required": ["id", "nome", "minimo", "maximo", "comportamento"],
+                  "additionalProperties": false
+                },
+                "fatores": {
+                  "type": "array",
+                  "minItems": 5,
+                  "maxItems": 5,
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "id": {"type": "string", "enum": ["I", "E", "D", "A", "U"]},
+                      "nome": {"type": "string"},
+                      "nivel": {"$ref": "#/$defs/nivel"},
+                      "peso": {"$ref": "#/$defs/decimal2"},
+                      "pontos": {"type": "string", "pattern": "^\\d+\\.\\d$"},
+                      "o_que_pesou": {"type": "string"}
+                    },
+                    "required": ["id", "nome", "nivel", "peso", "pontos", "o_que_pesou"],
+                    "additionalProperties": false
+                  }
+                },
+                "soma_ponderada": {"type": "string"},
+                "bruto": {"type": "string"},
+                "arredondado": {"type": "integer"},
+                "M": {"$ref": "#/$defs/multiplicadorM"},
+                "M_origem": {
+                  "type": "object",
+                  "properties": {
+                    "motivo": {
+                      "type": "string",
+                      "enum": ["calculado", "sem_formulario", "vencido", "cobertura_insuficiente", "pessoa_fisica"]
+                    },
+                    "avaliacao": {"anyOf": [{"$ref": "#/$defs/codigoAvaliacao"}, {"type": "null"}]},
+                    "piso_aplicado_por": {"type": "array", "items": {"type": "string", "pattern": "^Q\\d{2}$"}}
+                  },
+                  "required": ["motivo", "avaliacao", "piso_aplicado_por"],
+                  "additionalProperties": false
+                },
+                "pisos_acionados": {"type": "array", "items": {"$ref": "#/$defs/condicaoPiso"}},
+                "piso_efetivo": {"anyOf": [{"$ref": "#/$defs/condicaoPiso"}, {"type": "null"}]},
+                "teto_familia_aplicado": {"type": "boolean"},
+                "limite_aplicado": {"type": "boolean"}
+              },
+              "required": [
+                "valor",
+                "faixa",
+                "fatores",
+                "soma_ponderada",
+                "bruto",
+                "arredondado",
+                "M",
+                "M_origem",
+                "pisos_acionados",
+                "piso_efetivo",
+                "teto_familia_aplicado",
+                "limite_aplicado"
+              ],
+              "additionalProperties": false
+            }
+          ]
+        },
+        "playbook": {
+          "anyOf": [
+            {"type": "null"},
+            {
+              "type": "object",
+              "properties": {
+                "id": {"type": "string", "pattern": "^PB-[A-Z-]+$"},
+                "nome": {"type": "string"},
+                "variante": {"type": ["string", "null"]}
+              },
+              "required": ["id", "nome", "variante"],
+              "additionalProperties": false
+            }
+          ]
+        },
+        "faca_agora": {
+          "type": "object",
+          "properties": {
+            "catalogo_id": {"$ref": "#/$defs/catalogoId"},
+            "horizonte": {"$ref": "#/$defs/horizonte"},
+            "prazo_ate": {"anyOf": [{"$ref": "#/$defs/dataHora"}, {"type": "null"}]}
+          },
+          "required": ["catalogo_id", "horizonte", "prazo_ate"],
+          "additionalProperties": false
+        },
+        "plano": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "horizonte": {"$ref": "#/$defs/horizonte"},
+              "nome": {"type": "string"},
+              "prazo_ate": {"anyOf": [{"$ref": "#/$defs/dataHora"}, {"type": "null"}]},
+              "acoes": {"type": "array", "items": {"$ref": "#/$defs/acao"}, "minItems": 1}
+            },
+            "required": ["horizonte", "nome", "prazo_ate", "acoes"],
+            "additionalProperties": false
+          },
+          "description": "prazo_ate conta a partir de criado_em."
+        },
+        "nao_faca": {"type": "array", "items": {"$ref": "#/$defs/itemSimples"}},
+        "prevencao": {"type": "array", "items": {"$ref": "#/$defs/itemSimples"}},
+        "encaminhamentos": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "situacao": {"type": "string"},
+              "destino": {"type": "string"},
+              "observacao": {"type": ["string", "null"]},
+              "verificar": {"type": "boolean"}
+            },
+            "required": ["situacao", "destino", "observacao", "verificar"],
+            "additionalProperties": false
+          }
+        },
+        "enquadramento": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "norma_id": {"$ref": "#/$defs/normaId"},
+              "titulo": {"type": "string"},
+              "situacao": {"type": "string", "enum": ["aplica_se", "a_conferir"]}
+            },
+            "required": ["norma_id", "titulo", "situacao"],
+            "additionalProperties": false
+          },
+          "description": "Norma com verificar: true sai como a_conferir."
+        },
+        "limites": {"type": "array", "items": {"type": "string"}, "minItems": 1},
+        "abstencao": {
+          "anyOf": [
+            {"type": "null"},
+            {
+              "type": "object",
+              "properties": {
+                "motivo": {"type": "string", "enum": ["abstencao", "analise_indisponivel"]},
+                "condicoes": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {"id": {"$ref": "#/$defs/condicaoAbstencao"}, "descricao": {"type": "string"}},
+                    "required": ["id", "descricao"],
+                    "additionalProperties": false
+                  }
+                },
+                "hipoteses": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "familia": {
+                        "type": "object",
+                        "properties": {"codigo": {"$ref": "#/$defs/familia"}, "nome": {"type": "string"}},
+                        "required": ["codigo", "nome"],
+                        "additionalProperties": false
+                      },
+                      "descricao": {"type": "string"}
+                    },
+                    "required": ["familia", "descricao"],
+                    "additionalProperties": false
+                  }
+                },
+                "pergunta": {"type": ["string", "null"]}
+              },
+              "required": ["motivo", "condicoes", "hipoteses", "pergunta"],
+              "additionalProperties": false
+            }
+          ]
+        },
+        "progresso": {
+          "type": "object",
+          "properties": {"feitas": {"type": "integer", "minimum": 0}, "total": {"type": "integer", "minimum": 0}},
+          "required": ["feitas", "total"],
+          "additionalProperties": false
+        },
+        "modelo": {"$ref": "#/$defs/modelo"},
+        "versoes_conteudo": {
+          "type": "object",
+          "properties": {
+            "taxonomia": {"type": "string"},
+            "regra_score": {"type": "string"},
+            "catalogo": {"type": "string"},
+            "normas": {"type": "string"},
+            "questionario": {"type": "string"}
+          },
+          "required": ["taxonomia", "regra_score", "catalogo", "normas", "questionario"],
+          "additionalProperties": false
+        }
+      },
+      "required": [
+        "versao_contrato",
+        "protocolo",
+        "criado_em",
+        "concluido_em",
+        "estado",
+        "titulo",
+        "perfil",
+        "relato_mascarado",
+        "tipo_relato",
+        "respostas",
+        "deteccao",
+        "classificacao",
+        "score",
+        "playbook",
+        "faca_agora",
+        "plano",
+        "nao_faca",
+        "prevencao",
+        "encaminhamentos",
+        "enquadramento",
+        "limites",
+        "abstencao",
+        "progresso",
+        "modelo",
+        "versoes_conteudo"
+      ],
+      "additionalProperties": false,
+      "allOf": [
+        {
+          "if": {"properties": {"estado": {"const": "inconclusivo"}}},
+          "then": {
+            "properties": {
+              "classificacao": {"type": "null"},
+              "score": {"type": "null"},
+              "enquadramento": {"maxItems": 0},
+              "abstencao": {"type": "object"}
+            }
+          },
+          "else": {
+            "properties": {"classificacao": {"type": "object"}, "score": {"type": "object"}, "abstencao": {"type": "null"}}
+          }
+        }
+      ]
+    }
+  }
+}

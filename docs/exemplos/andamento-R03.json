@@ -1,0 +1,160 @@
+{
+  "protocolo": "DCM-2026-7K3Q-9XHM",
+  "estado": "concluido",
+  "criado_em": "2026-11-25T14:02:00-03:00",
+  "atualizado_em": "2026-11-26T09:40:00-03:00",
+  "posicao_fila": null,
+  "resumo": {
+    "titulo": "Boleto adulterado pago a falso fornecedor",
+    "estado_cartao": "classificado",
+    "score": 70,
+    "faixa": "alto",
+    "faca_agora": {
+      "catalogo_id": "PIX-C03",
+      "texto": "Fale com o seu banco pelo canal oficial (número no verso do cartão ou dentro do aplicativo), diga que foi fraude, peça a contestação e o bloqueio possível, e anote o protocolo.",
+      "prazo_ate": "2026-11-25T14:32:00-03:00"
+    }
+  },
+  "proximo_prazo": {
+    "horizonte": "intervencao",
+    "prazo_ate": "2026-11-26T14:02:00-03:00",
+    "pendentes": 4
+  },
+  "progresso": {
+    "feitas": 4,
+    "total": 10
+  },
+  "linha_do_tempo": [
+    {
+      "evento": "relato_recebido",
+      "em": "2026-11-25T14:02:00-03:00"
+    },
+    {
+      "evento": "analise_iniciada",
+      "em": "2026-11-25T14:02:05-03:00"
+    },
+    {
+      "evento": "cartao_gerado",
+      "em": "2026-11-25T14:04:00-03:00"
+    },
+    {
+      "evento": "acao_feita",
+      "em": "2026-11-25T14:18:00-03:00",
+      "catalogo_id": "PIX-C03"
+    },
+    {
+      "evento": "acao_feita",
+      "em": "2026-11-25T14:25:00-03:00",
+      "catalogo_id": "PIX-C01"
+    },
+    {
+      "evento": "acao_feita",
+      "em": "2026-11-25T14:31:00-03:00",
+      "catalogo_id": "PIX-C04"
+    },
+    {
+      "evento": "acao_feita",
+      "em": "2026-11-26T09:10:00-03:00",
+      "catalogo_id": "PIX-I02"
+    }
+  ],
+  "plano": [
+    {
+      "horizonte": "contingencia",
+      "nome": "Primeiros 30 minutos",
+      "prazo_ate": "2026-11-25T14:32:00-03:00",
+      "feitas": 3,
+      "total": 3,
+      "acoes": [
+        {
+          "catalogo_id": "PIX-C03",
+          "texto": "Fale com o seu banco pelo canal oficial (número no verso do cartão ou dentro do aplicativo), diga que foi fraude, peça a contestação e o bloqueio possível, e anote o protocolo.",
+          "feita": true,
+          "feita_em": "2026-11-25T14:18:00-03:00",
+          "nota": "Protocolo do banco anotado às 14h18"
+        },
+        {
+          "catalogo_id": "PIX-C01",
+          "texto": "Pare de pagar e de responder a quem pediu o pagamento. Não apague a conversa nem bloqueie o contato ainda.",
+          "feita": true,
+          "feita_em": "2026-11-25T14:25:00-03:00",
+          "nota": null
+        },
+        {
+          "catalogo_id": "PIX-C04",
+          "texto": "Guarde as provas: comprovante do pagamento, o boleto (arquivo original), prints da conversa mostrando número e horário, e o e-mail original (sem encaminhar).",
+          "feita": true,
+          "feita_em": "2026-11-25T14:31:00-03:00",
+          "nota": null
+        }
+      ]
+    },
+    {
+      "horizonte": "intervencao",
+      "nome": "Até 24 horas",
+      "prazo_ate": "2026-11-26T14:02:00-03:00",
+      "feitas": 1,
+      "total": 5,
+      "acoes": [
+        {
+          "catalogo_id": "PIX-I01",
+          "texto": "Registre boletim de ocorrência (delegacia ou delegacia virtual do seu estado) com os comprovantes.",
+          "feita": false,
+          "feita_em": null,
+          "nota": null
+        },
+        {
+          "catalogo_id": "PIX-I02",
+          "texto": "Confirme com o fornecedor ou a pessoa verdadeira, por um telefone que você já tinha, se a cobrança era deles. Avise que alguém está usando o nome deles.",
+          "feita": true,
+          "feita_em": "2026-11-26T09:10:00-03:00",
+          "nota": null
+        },
+        {
+          "catalogo_id": "PIX-I03",
+          "texto": "Verifique se o e-mail ou o aplicativo de mensagens da empresa foi invadido: acessos recentes, aparelhos conectados e regras de encaminhamento de e-mail. Se houver sinal, siga também o plano para senha exposta ou conta invadida.",
+          "feita": false,
+          "feita_em": null,
+          "nota": null
+        },
+        {
+          "catalogo_id": "PIX-I04",
+          "texto": "Avise quem paga contas na empresa que nenhum pagamento para aquele beneficiário ou conta até a confirmação.",
+          "feita": false,
+          "feita_em": null,
+          "nota": null
+        },
+        {
+          "catalogo_id": "PIX-I05",
+          "texto": "Entregue ao banco o número do boletim e as provas, se ele pedir, e acompanhe o protocolo.",
+          "feita": false,
+          "feita_em": null,
+          "nota": null
+        }
+      ]
+    },
+    {
+      "horizonte": "depois",
+      "nome": "Até 72 horas",
+      "prazo_ate": "2026-11-28T14:02:00-03:00",
+      "feitas": 0,
+      "total": 2,
+      "acoes": [
+        {
+          "catalogo_id": "PIX-I06",
+          "texto": "Acompanhe a resposta do banco. Sem resposta ou com negativa que você considere indevida, veja a lista de quando encaminhar.",
+          "feita": false,
+          "feita_em": null,
+          "nota": null
+        },
+        {
+          "catalogo_id": "PIX-I08",
+          "texto": "Registre o caso: o que aconteceu, quando, o que foi feito e o resultado.",
+          "feita": false,
+          "feita_em": null,
+          "nota": null
+        }
+      ]
+    }
+  ]
+}

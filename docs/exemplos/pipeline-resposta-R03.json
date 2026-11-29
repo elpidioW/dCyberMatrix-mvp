@@ -1,0 +1,64 @@
+{
+  "versao_contrato": "1.0.0",
+  "analise_id": "6f1c2a9e-3b7d-4c51-9a0e-2d8f4b6c1e37",
+  "modelo": {
+    "nome": "classificador-regras",
+    "versao": "0.1.0",
+    "modo": "regras"
+  },
+  "deteccao": {
+    "confianca": "0.91",
+    "motivos": [
+      "Pedido de pagamento por canal novo, com troca de banco do fornecedor",
+      "O fornecedor verdadeiro negou a cobrança"
+    ]
+  },
+  "classificacao": {
+    "estado": "classificado",
+    "familia": "F1",
+    "tipo": "Boleto adulterado / falso fornecedor",
+    "estagio": "E4",
+    "dimensoes_impacto": [
+      "financeiro"
+    ],
+    "fatores": {
+      "I": 3,
+      "E": 4,
+      "D": 1,
+      "A": 2,
+      "U": 4
+    },
+    "justificativas_fatores": {
+      "I": "Fraude de pagamento de valor limitado, sem parar a operação",
+      "U": "Janela de horas para o banco tentar bloquear o valor"
+    },
+    "condicoes_piso": [
+      "perda_financeira_em_andamento"
+    ],
+    "motivos": [
+      {
+        "texto": "Personificação de fornecedor por número novo, com pedido de pagamento.",
+        "trecho": "ele mandou mensagem de um numero novo dizendo q trocou de banco"
+      },
+      {
+        "texto": "Pagamento já feito: estágio E4.",
+        "trecho": "paguei um boleto de 4.800"
+      }
+    ],
+    "regras_aplicadas": [
+      "R2"
+    ],
+    "familias_secundarias": [],
+    "tecnicas_attack": [
+      "T1566"
+    ],
+    "abstencao": null
+  },
+  "sinais": {
+    "pedido_senha_ou_codigo": false,
+    "pedido_pagamento": true,
+    "pedido_instalacao": false,
+    "clique_ou_download": false
+  },
+  "avisos": []
+}

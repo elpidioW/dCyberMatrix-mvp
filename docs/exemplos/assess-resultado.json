@@ -1,0 +1,593 @@
+{
+  "codigo": "AVA-2026-3F9W-KQ2M",
+  "perfil": "empresa",
+  "criado_em": "2026-11-25T15:10:00-03:00",
+  "atualizado_em": "2026-11-25T15:19:00-03:00",
+  "valido_ate": "2027-05-24",
+  "versao_questionario": "1.0.0",
+  "camadas": {
+    "apresentadas": [
+      1,
+      2
+    ],
+    "camada_2_liberada": true
+  },
+  "aplicaveis": 25,
+  "respondidas": 25,
+  "motivo": "calculado",
+  "m": "0.42",
+  "maturidade_percentual": 42,
+  "maturidade_nivel": "Básico",
+  "M_base": "1.05",
+  "M_por_familia": {
+    "F1": "1.05",
+    "F2": "1.05",
+    "F3": "1.05",
+    "F4": "1.05",
+    "F5": "1.05",
+    "F6": "1.05",
+    "F7": "1.05",
+    "F8": "1.05"
+  },
+  "niveis_funcao": [
+    {
+      "funcao": "GV",
+      "nome": "Governar",
+      "percentual": 22,
+      "nivel": "Inicial"
+    },
+    {
+      "funcao": "ID",
+      "nome": "Identificar",
+      "percentual": 64,
+      "nivel": "Básico"
+    },
+    {
+      "funcao": "PR",
+      "nome": "Proteger",
+      "percentual": 53,
+      "nivel": "Básico"
+    },
+    {
+      "funcao": "DE",
+      "nome": "Detectar",
+      "percentual": 35,
+      "nivel": "Inicial"
+    },
+    {
+      "funcao": "RS",
+      "nome": "Responder",
+      "percentual": 40,
+      "nivel": "Básico"
+    },
+    {
+      "funcao": "RC",
+      "nome": "Recuperar",
+      "percentual": 8,
+      "nivel": "Inicial"
+    }
+  ],
+  "lacunas_criticas": [
+    "Q09",
+    "Q23"
+  ],
+  "lacunas": [
+    {
+      "pergunta_id": "Q23",
+      "lacuna_id": "L23",
+      "descricao": "Backup nunca testado: só se descobre que não funciona no dia em que ele é necessário.",
+      "funcao": "RC",
+      "resposta": "nao_sei",
+      "resposta_rotulo": "Não sei",
+      "critica": true,
+      "peso": 3,
+      "acoes": [
+        "PV-22"
+      ]
+    },
+    {
+      "pergunta_id": "Q09",
+      "lacuna_id": "L09",
+      "descricao": "Sem verificação em duas etapas: uma senha roubada basta para tomar a conta.",
+      "funcao": "PR",
+      "resposta": 1,
+      "resposta_rotulo": "Informal: às vezes, depende de alguém lembrar",
+      "critica": true,
+      "peso": 3,
+      "acoes": [
+        "PV-10"
+      ]
+    },
+    {
+      "pergunta_id": "Q04",
+      "lacuna_id": "L04",
+      "descricao": "Pagamentos sem dupla confirmação: porta aberta para falso fornecedor e boleto adulterado.",
+      "funcao": "GV",
+      "resposta": 1,
+      "resposta_rotulo": "Informal: às vezes, depende de alguém lembrar",
+      "critica": false,
+      "peso": 3,
+      "acoes": [
+        "PV-04",
+        "PV-05"
+      ]
+    },
+    {
+      "pergunta_id": "Q02",
+      "lacuna_id": "L02",
+      "descricao": "Obrigações da LGPD desconhecidas: risco de perder o prazo de comunicação de incidente.",
+      "funcao": "GV",
+      "resposta": 0,
+      "resposta_rotulo": "Não existe",
+      "critica": false,
+      "peso": 2,
+      "acoes": [
+        "PV-02"
+      ]
+    },
+    {
+      "pergunta_id": "Q24",
+      "lacuna_id": "L24",
+      "descricao": "Sem plano de continuidade: uma parada de sistema vira parada do negócio.",
+      "funcao": "RC",
+      "resposta": 0,
+      "resposta_rotulo": "Não existe",
+      "critica": false,
+      "peso": 2,
+      "acoes": [
+        "PV-23"
+      ]
+    },
+    {
+      "pergunta_id": "Q01",
+      "lacuna_id": "L01",
+      "descricao": "Ninguém responde pela segurança: alertas e incidentes ficam sem dono e as decisões atrasam.",
+      "funcao": "GV",
+      "resposta": 1,
+      "resposta_rotulo": "Informal: às vezes, depende de alguém lembrar",
+      "critica": false,
+      "peso": 2,
+      "acoes": [
+        "PV-01"
+      ]
+    },
+    {
+      "pergunta_id": "Q10",
+      "lacuna_id": "L10",
+      "descricao": "Senhas repetidas: o vazamento de um serviço abre todos os outros.",
+      "funcao": "PR",
+      "resposta": 1,
+      "resposta_rotulo": "Informal: às vezes, depende de alguém lembrar",
+      "critica": false,
+      "peso": 2,
+      "acoes": [
+        "PV-11"
+      ]
+    },
+    {
+      "pergunta_id": "Q17",
+      "lacuna_id": "L17",
+      "descricao": "Sem antivírus ativo: malware conhecido roda sem nenhum alerta.",
+      "funcao": "DE",
+      "resposta": 1,
+      "resposta_rotulo": "Informal: às vezes, depende de alguém lembrar",
+      "critica": false,
+      "peso": 2,
+      "acoes": [
+        "PV-18"
+      ]
+    },
+    {
+      "pergunta_id": "Q21",
+      "lacuna_id": "L21",
+      "descricao": "Equipe não sabe conter: o problema se espalha ou as evidências são destruídas na tentativa de resolver.",
+      "funcao": "RS",
+      "resposta": 1,
+      "resposta_rotulo": "Informal: às vezes, depende de alguém lembrar",
+      "critica": false,
+      "peso": 2,
+      "acoes": [
+        "PV-09",
+        "PV-20"
+      ]
+    },
+    {
+      "pergunta_id": "Q06",
+      "lacuna_id": "L06",
+      "descricao": "Contas e acessos sem controle: contas esquecidas ou compartilhadas facilitam invasão e dificultam a recuperação.",
+      "funcao": "ID",
+      "resposta": 2,
+      "resposta_rotulo": "Parcial: existe para parte das coisas",
+      "critica": false,
+      "peso": 2,
+      "acoes": [
+        "PV-07"
+      ]
+    },
+    {
+      "pergunta_id": "Q07",
+      "lacuna_id": "L07",
+      "descricao": "Dados pessoais sem mapa: num vazamento, a empresa não consegue dizer o que foi exposto nem de quem.",
+      "funcao": "ID",
+      "resposta": 2,
+      "resposta_rotulo": "Parcial: existe para parte das coisas",
+      "critica": false,
+      "peso": 2,
+      "acoes": [
+        "PV-08"
+      ]
+    },
+    {
+      "pergunta_id": "Q13",
+      "lacuna_id": "L13",
+      "descricao": "Sistemas desatualizados: falhas conhecidas ficam abertas para malware e invasão do site.",
+      "funcao": "PR",
+      "resposta": 2,
+      "resposta_rotulo": "Parcial: existe para parte das coisas",
+      "critica": false,
+      "peso": 2,
+      "acoes": [
+        "PV-14"
+      ]
+    },
+    {
+      "pergunta_id": "Q15",
+      "lacuna_id": "L15",
+      "descricao": "Backup sempre conectado: o ransomware cifra a cópia junto com o original.",
+      "funcao": "PR",
+      "resposta": 2,
+      "resposta_rotulo": "Parcial: existe para parte das coisas",
+      "critica": false,
+      "peso": 2,
+      "acoes": [
+        "PV-16"
+      ]
+    },
+    {
+      "pergunta_id": "Q18",
+      "lacuna_id": "L18",
+      "descricao": "Alertas de acesso e de transação desligados ou ignorados: invasão e fraude só são percebidas tarde.",
+      "funcao": "DE",
+      "resposta": 2,
+      "resposta_rotulo": "Parcial: existe para parte das coisas",
+      "critica": false,
+      "peso": 2,
+      "acoes": [
+        "PV-19"
+      ]
+    },
+    {
+      "pergunta_id": "Q20",
+      "lacuna_id": "L20",
+      "descricao": "Contatos de emergência não anotados: tempo perdido na janela em que o bloqueio ainda é possível.",
+      "funcao": "RS",
+      "resposta": 2,
+      "resposta_rotulo": "Parcial: existe para parte das coisas",
+      "critica": false,
+      "peso": 2,
+      "acoes": [
+        "PV-21"
+      ]
+    },
+    {
+      "pergunta_id": "Q19",
+      "lacuna_id": "L19",
+      "descricao": "Sem canal de aviso: o primeiro sinal do incidente não chega a quem pode agir.",
+      "funcao": "DE",
+      "resposta": 1,
+      "resposta_rotulo": "Informal: às vezes, depende de alguém lembrar",
+      "critica": false,
+      "peso": 1,
+      "acoes": [
+        "PV-20"
+      ]
+    },
+    {
+      "pergunta_id": "Q03",
+      "lacuna_id": "L03",
+      "descricao": "Acesso de terceiros desconhecido: um incidente no fornecedor atinge a empresa sem que ela saiba por onde.",
+      "funcao": "GV",
+      "resposta": 2,
+      "resposta_rotulo": "Parcial: existe para parte das coisas",
+      "critica": false,
+      "peso": 1,
+      "acoes": [
+        "PV-03"
+      ]
+    },
+    {
+      "pergunta_id": "Q16",
+      "lacuna_id": "L16",
+      "descricao": "Rede com senha de fábrica ou compartilhada com visitantes: facilita interceptação e desvio de tráfego.",
+      "funcao": "PR",
+      "resposta": 2,
+      "resposta_rotulo": "Parcial: existe para parte das coisas",
+      "critica": false,
+      "peso": 1,
+      "acoes": [
+        "PV-17"
+      ]
+    },
+    {
+      "pergunta_id": "Q22",
+      "lacuna_id": "L22",
+      "descricao": "Evidências não preservadas: dificulta a contestação no banco, o boletim de ocorrência e a comunicação à ANPD.",
+      "funcao": "RS",
+      "resposta": 2,
+      "resposta_rotulo": "Parcial: existe para parte das coisas",
+      "critica": false,
+      "peso": 1,
+      "acoes": [
+        "PV-25"
+      ]
+    },
+    {
+      "pergunta_id": "Q25",
+      "lacuna_id": "L25",
+      "descricao": "Comunicação de crise indefinida: clientes ficam sem aviso ou recebem versões contraditórias.",
+      "funcao": "RC",
+      "resposta": 2,
+      "resposta_rotulo": "Parcial: existe para parte das coisas",
+      "critica": false,
+      "peso": 1,
+      "acoes": [
+        "PV-24"
+      ]
+    }
+  ],
+  "guide": [
+    {
+      "ordem": 1,
+      "catalogo_id": "PV-22",
+      "texto": "Testar a restauração de arquivos a partir do backup e repetir o teste a cada 6 meses.",
+      "porque": null,
+      "esforco": "médio",
+      "prazo_dias": 30,
+      "lacunas": [
+        "L23"
+      ],
+      "prioridade": "critica"
+    },
+    {
+      "ordem": 2,
+      "catalogo_id": "PV-10",
+      "texto": "Ativar a verificação em duas etapas no e-mail, banco, redes sociais e sistema de gestão, preferindo aplicativo autenticador a SMS.",
+      "porque": null,
+      "esforco": "baixo",
+      "prazo_dias": 7,
+      "lacunas": [
+        "L09"
+      ],
+      "prioridade": "critica"
+    },
+    {
+      "ordem": 3,
+      "catalogo_id": "PV-04",
+      "texto": "Adotar a regra de dupla confirmação: toda conta bancária nova ou alterada é confirmada por telefone já cadastrado antes do pagamento.",
+      "porque": null,
+      "esforco": "baixo",
+      "prazo_dias": 7,
+      "lacunas": [
+        "L04"
+      ],
+      "prioridade": "normal"
+    },
+    {
+      "ordem": 4,
+      "catalogo_id": "PV-05",
+      "texto": "Exigir duas pessoas (quem prepara e quem aprova) para pagamentos acima de um valor definido pela empresa.",
+      "porque": null,
+      "esforco": "médio",
+      "prazo_dias": 30,
+      "lacunas": [
+        "L04"
+      ],
+      "prioridade": "normal"
+    },
+    {
+      "ordem": 5,
+      "catalogo_id": "PV-02",
+      "texto": "Listar os tipos de dados pessoais tratados e registrar, em uma página, as obrigações de comunicação de incidente (ANPD e titulares) e quem as cumpre.",
+      "porque": null,
+      "esforco": "médio",
+      "prazo_dias": 30,
+      "lacunas": [
+        "L02"
+      ],
+      "prioridade": "normal"
+    },
+    {
+      "ordem": 6,
+      "catalogo_id": "PV-23",
+      "texto": "Definir como a empresa atende sem sistemas (procedimento manual) e a ordem de religamento.",
+      "porque": null,
+      "esforco": "médio",
+      "prazo_dias": 60,
+      "lacunas": [
+        "L24"
+      ],
+      "prioridade": "normal"
+    },
+    {
+      "ordem": 7,
+      "catalogo_id": "PV-01",
+      "texto": "Nomear por escrito um responsável pela segurança digital e um substituto; informar a equipe.",
+      "porque": null,
+      "esforco": "baixo",
+      "prazo_dias": 7,
+      "lacunas": [
+        "L01"
+      ],
+      "prioridade": "normal"
+    },
+    {
+      "ordem": 8,
+      "catalogo_id": "PV-11",
+      "texto": "Adotar um gerenciador de senhas e trocar as senhas repetidas, começando por e-mail e banco.",
+      "porque": null,
+      "esforco": "médio",
+      "prazo_dias": 30,
+      "lacunas": [
+        "L10"
+      ],
+      "prioridade": "normal"
+    },
+    {
+      "ordem": 9,
+      "catalogo_id": "PV-18",
+      "texto": "Ativar e atualizar o antivírus em todos os computadores.",
+      "porque": null,
+      "esforco": "baixo",
+      "prazo_dias": 7,
+      "lacunas": [
+        "L17"
+      ],
+      "prioridade": "normal"
+    },
+    {
+      "ordem": 10,
+      "catalogo_id": "PV-09",
+      "texto": "Escrever um roteiro de incidente de uma página (quem decide, primeiros passos, o que não fazer, contatos) e deixá-lo impresso.",
+      "porque": null,
+      "esforco": "baixo",
+      "prazo_dias": 30,
+      "lacunas": [
+        "L21"
+      ],
+      "prioridade": "normal"
+    },
+    {
+      "ordem": 11,
+      "catalogo_id": "PV-20",
+      "texto": "Definir e divulgar o canal interno de aviso de suspeitas (pessoa, grupo ou e-mail) e a regra 'na dúvida, avise antes de clicar ou pagar'.",
+      "porque": null,
+      "esforco": "baixo",
+      "prazo_dias": 7,
+      "lacunas": [
+        "L21",
+        "L19"
+      ],
+      "prioridade": "normal"
+    },
+    {
+      "ordem": 12,
+      "catalogo_id": "PV-07",
+      "texto": "Listar contas e sistemas online, o dono de cada um e quem tem acesso; eliminar contas compartilhadas sem necessidade.",
+      "porque": null,
+      "esforco": "baixo",
+      "prazo_dias": 30,
+      "lacunas": [
+        "L06"
+      ],
+      "prioridade": "normal"
+    },
+    {
+      "ordem": 13,
+      "catalogo_id": "PV-08",
+      "texto": "Mapear onde ficam os dados de clientes e funcionários e quem pode acessá-los; revisar compartilhamentos públicos.",
+      "porque": null,
+      "esforco": "médio",
+      "prazo_dias": 60,
+      "lacunas": [
+        "L07"
+      ],
+      "prioridade": "normal"
+    },
+    {
+      "ordem": 14,
+      "catalogo_id": "PV-14",
+      "texto": "Ativar atualização automática do sistema, do navegador e dos programas; atualizar o site e seus plugins.",
+      "porque": null,
+      "esforco": "baixo",
+      "prazo_dias": 7,
+      "lacunas": [
+        "L13"
+      ],
+      "prioridade": "normal"
+    },
+    {
+      "ordem": 15,
+      "catalogo_id": "PV-16",
+      "texto": "Manter uma cópia do backup desconectada ou em nuvem com histórico de versões.",
+      "porque": null,
+      "esforco": "médio",
+      "prazo_dias": 30,
+      "lacunas": [
+        "L15"
+      ],
+      "prioridade": "normal"
+    },
+    {
+      "ordem": 16,
+      "catalogo_id": "PV-19",
+      "texto": "Ativar alertas de novo acesso nas contas e de movimentação no banco, e definir quem os lê todos os dias.",
+      "porque": null,
+      "esforco": "baixo",
+      "prazo_dias": 7,
+      "lacunas": [
+        "L18"
+      ],
+      "prioridade": "normal"
+    },
+    {
+      "ordem": 17,
+      "catalogo_id": "PV-21",
+      "texto": "Anotar em papel e no celular os contatos de emergência: canal oficial do banco, suporte de TI, operadora, contador.",
+      "porque": null,
+      "esforco": "baixo",
+      "prazo_dias": 7,
+      "lacunas": [
+        "L20"
+      ],
+      "prioridade": "normal"
+    },
+    {
+      "ordem": 18,
+      "catalogo_id": "PV-03",
+      "texto": "Listar os fornecedores com acesso a dados ou sistemas, o que cada um acessa e o contato de suporte.",
+      "porque": null,
+      "esforco": "baixo",
+      "prazo_dias": 30,
+      "lacunas": [
+        "L03"
+      ],
+      "prioridade": "normal"
+    },
+    {
+      "ordem": 19,
+      "catalogo_id": "PV-17",
+      "texto": "Trocar as senhas de fábrica do roteador e do Wi-Fi e criar rede separada para visitantes.",
+      "porque": null,
+      "esforco": "baixo",
+      "prazo_dias": 7,
+      "lacunas": [
+        "L16"
+      ],
+      "prioridade": "normal"
+    },
+    {
+      "ordem": 20,
+      "catalogo_id": "PV-25",
+      "texto": "Criar uma pasta de registro de incidentes: prints, e-mails originais, comprovantes e uma linha do tempo simples.",
+      "porque": null,
+      "esforco": "baixo",
+      "prazo_dias": 30,
+      "lacunas": [
+        "L22"
+      ],
+      "prioridade": "normal"
+    },
+    {
+      "ordem": 21,
+      "catalogo_id": "PV-24",
+      "texto": "Definir quem comunica clientes e fornecedores num incidente, por qual canal, e deixar um modelo de mensagem pronto.",
+      "porque": null,
+      "esforco": "baixo",
+      "prazo_dias": 60,
+      "lacunas": [
+        "L25"
+      ],
+      "prioridade": "normal"
+    }
+  ]
+}
