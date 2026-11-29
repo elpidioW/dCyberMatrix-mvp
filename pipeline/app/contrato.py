@@ -155,6 +155,11 @@ class Justificativa(Estrito):
     origem: Literal["modelo"] = "modelo"
 
 
+class CondicaoAvaliada(Estrito):
+    situacao: Literal["vale", "nao_vale", "nao_sei"]
+    trecho: str | None  # trecho do relato que sustenta "vale" ou "nao_vale"
+
+
 class Acao(Estrito):
     catalogo_id: str
     horizonte: Literal["contingencia", "intervencao", "depois", "prevencao"]
@@ -170,6 +175,8 @@ class Acao(Estrito):
     normas: list[str]
     apoio: list[Documento]
     justificativa: Justificativa | None
+    origem: Literal["regra", "modelo", "ambos"] = "regra"
+    condicao_avaliada: CondicaoAvaliada | None = None  # só no modo reconciliada
 
 
 class NaoFaca(Estrito):
@@ -192,6 +199,13 @@ class BaseDeApoio(Estrito):
     aviso: str
     leitura_complementar: list[Documento]
     referencias_instrucionais: list[Documento]
+    sugestoes_por_semelhanca: list[Documento] = Field(default_factory=list)
+
+
+class Sinalizacao(Estrito):
+    tipo: Literal["primeira_acao_divergente", "ordem_alterada", "acao_acrescentada", "sugestao_recusada", "modelo_sugere_remover"]
+    catalogo_id: str | None
+    detalhe: str
 
 
 class MetaRecomendar(Estrito):
@@ -201,6 +215,8 @@ class MetaRecomendar(Estrito):
     base: str
     tempo_ms: int
     avisos: list[str]
+    modo: Literal["regras", "reconciliada"] = "regras"  # o modo que de fato montou o plano
+    embeddings: str | None = None  # modelo usado nas sugestões por semelhança
 
 
 class SaidaRecomendar(Estrito):
@@ -214,4 +230,5 @@ class SaidaRecomendar(Estrito):
     enquadramento: list[Enquadramento]
     base_de_apoio: BaseDeApoio
     escalonar: bool
+    sinalizacoes: list[Sinalizacao] = Field(default_factory=list)  # para revisão; vazio no modo regras
     meta: MetaRecomendar

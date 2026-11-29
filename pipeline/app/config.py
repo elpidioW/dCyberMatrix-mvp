@@ -4,6 +4,7 @@ import os
 from dataclasses import dataclass
 
 MOTORES = ("auto", "regras", "modelo")
+MODOS_RECOMENDACAO = ("regras", "reconciliada")
 
 
 @dataclass(frozen=True)
@@ -14,13 +15,23 @@ class Config:
     host: str
     porta: int
     tempo_limite_s: float
+    recomendacao: str = "regras"
+    embeddings: bool = False
 
 
 def carregar() -> Config:
     motor = os.environ.get("PIPELINE_MOTOR", "auto")
     if motor not in MOTORES:
         raise SystemExit(f"PIPELINE_MOTOR deve ser um de {MOTORES}")
+    modo = os.environ.get("PIPELINE_RECOMENDACAO", "regras")
+    if modo not in MODOS_RECOMENDACAO:
+        raise SystemExit(f"PIPELINE_RECOMENDACAO deve ser um de {MODOS_RECOMENDACAO}")
+    embeddings = os.environ.get("PIPELINE_EMBEDDINGS", "desligado")
+    if embeddings not in ("ligado", "desligado"):
+        raise SystemExit("PIPELINE_EMBEDDINGS deve ser ligado ou desligado")
     return Config(
+        recomendacao=modo,
+        embeddings=embeddings == "ligado",
         ollama_host=os.environ.get("OLLAMA_HOST") or None,
         modelo=os.environ.get("PIPELINE_MODELO", "gemma2:9b"),
         motor=motor,
