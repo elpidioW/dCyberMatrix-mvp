@@ -136,7 +136,8 @@ Documento: `doc_id`, `camada` (`legal` ou `instrucional`), `fonte`, `dispositivo
 licença não permite incluir), `url`, `origem`, `revisao`, `licenca` e `credito`. **Quem exibir um `trecho` deve exibir o `credito`**
 (ver `pipeline/NOTICE.md`); na camada legal os dois vêm `null`.
 
-- **As ações são escolhidas por regra** (playbooks e catálogo). O modelo não escolhe, não cria e não reescreve ação.
+- **No modo padrão (`regras`), as ações são escolhidas só por regra** (playbooks e catálogo). O modelo não escolhe, não cria e não reescreve
+  ação. O modo opcional `reconciliada` está descrito em 4.1.
 - A `justificativa` é gerada pelo modelo só com as fontes recuperadas, para até 3 ações imediatas. É descartada se citar fonte não fornecida,
   artigo, norma ou prazo ausente das fontes, comando ou endereço. **A validação confere as referências, não se a fonte sustenta a frase.**
   Se o modelo falhar, o plano sai completo, com o `porque` do catálogo.
@@ -146,6 +147,29 @@ licença não permite incluir), `url`, `origem`, `revisao`, `licenca` e `credito
 - `registro_id`: `<referencial>:<dispositivo>` (ex.: `BR-L02:Art. 46`), ou só `<referencial>` quando a norma é citada inteira.
 - **Divergência entre documentos:** o de 20/10 permite ações fora do catálogo; a arquitetura de 17/11 e `docs/conteudo.md` exigem só o
   catálogo. Este contrato segue os mais recentes.
+
+### 4.1 Modo `reconciliada` (opcional, desligado por padrão; experimental)
+Ativado por `PIPELINE_RECOMENDACAO=reconciliada`. A arquitetura de 17/11 prevê que o modelo "escolhe itens". A regra e o modelo propõem
+separadamente (o modelo não vê o plano da regra) e a pipeline combina:
+
+| Garantia | |
+|---|---|
+| Nenhuma ação da regra é removida e a primeira ação é sempre a dela | opinião contrária vira `sinalizacoes` |
+| O modelo só acrescenta ações do catálogo compatíveis com família e meio de pagamento | com trecho literal do relato, no máximo 3, nunca irreversível nem `nao_faca` |
+| Ordem | dentro de cada horizonte, só troca entre ações que os dois escolheram |
+| Enquadramento, `nao_faca` e `escalonar` | não passam pelo modelo |
+| Inconclusivo, F0 ou falha do modelo | vale só a regra (`meta.modo: "regras"`) |
+
+Campos: `acoes[].origem` (`regra`, `modelo`, `ambos`), `acoes[].condicao_avaliada` (`situacao`: `vale`, `nao_vale`, `nao_sei`; `trecho`),
+`sinalizacoes[]` (`tipo`, `catalogo_id`, `detalhe`; **para revisão, não para o usuário final**) e `meta.modo`.
+
+**As garantias conferem forma, não acerto.** No teste de 29/11, o modelo acrescentou ações desproporcionais (ex.: trocar senha sem ninguém
+ter clicado) e os dois vereditos de condição conferidos estavam errados, apesar de citarem trecho real. **O front não deve ocultar ação por
+causa de `condicao_avaliada`.** Não usar este modo com usuários antes de a equipe avaliar.
+
+### 4.2 Sugestões por semelhança (opcional)
+Com `PIPELINE_EMBEDDINGS=ligado`, `base_de_apoio.sugestoes_por_semelhanca` traz até 5 referências instrucionais parecidas com o relato
+(MiniLM multilíngue, em CPU). Não alteram nenhum outro campo e não são validadas. `meta.embeddings` informa o modelo.
 
 ## 5. Erros
 `400` entrada fora do schema; `422` relato vazio ou ilegível; `503` modelo indisponível (a pipeline responde com o motor de regras quando

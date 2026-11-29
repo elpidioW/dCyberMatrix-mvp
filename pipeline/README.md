@@ -32,6 +32,9 @@ curl -s http://127.0.0.1:8770/v1/analisar -H 'Content-Type: application/json' \
 | `OLLAMA_HOST` | sem padrão | endereço do servidor; sem ele, `auto` responde só com regras |
 | `PIPELINE_HOST` / `PIPELINE_PORTA` | `127.0.0.1` / `8770` | onde o serviço escuta. **Não há autenticação:** só exponha em rede confiável |
 | `PIPELINE_TEMPO_LIMITE` | `120` | segundos por chamada ao modelo |
+| `PIPELINE_RECOMENDACAO` | `regras` | `regras` ou `reconciliada` (experimental, ver abaixo) |
+| `PIPELINE_EMBEDDINGS` | `desligado` | `ligado` acrescenta sugestões por semelhança no bloco de apoio |
+| `PIPELINE_MODELOS_DIR` | `~/.cache/dcybermatrix/modelos` | onde fica o modelo de embeddings |
 
 Se o modelo falhar ou não responder, o serviço responde com as regras e avisa em `meta.avisos`. A primeira chamada ao `gemma2:9b`
 levou 71 s (inclui carregar o modelo); as seguintes, cerca de 5 a 7 s.
@@ -48,7 +51,7 @@ tipos (103) ──► dicionários em rascunho ──► BM25 sobre o relato    
 fontes recuperadas ──► modelo escreve a justificativa ──► validação ──► aceita ou descarta
 ```
 
-É um RAG **embrionário**: a recuperação é por ligações explícitas, com BM25 só para ordenar o texto legal em português. Não há embeddings.
+É um RAG **embrionário**: a recuperação é por ligações explícitas, com BM25 só para ordenar o texto legal em português. Embeddings são opcionais (abaixo).
 Nas referências de apoio vai o melhor item de cada fonte (até 8); OWASP e CWE só em casos de software, nuvem ou dispositivos.
 A base (`dados/base_conhecimento.json`: 758 artigos e 901 referências instrucionais) é gerada a partir da pasta
 `dcybermatrix-knowledge-base`, que fica fora deste repositório:
@@ -61,6 +64,32 @@ python3 ferramentas/gerar_base.py --base ../../dcybermatrix-knowledge-base
 e CWE; do OWASP ASVS, só identificador e nomes de seção; do CIS Controls, só o ID (título quando o catálogo já cita); do CSA CCM, só o ID.
 Quem exibir um trecho deve exibir junto o `credito` do documento. **Cobertura:** 21 das 30 normas de `normas.json` estão no corpus; faltam as Leis 12.737 e 14.155, seis artigos do
 Código Penal e o MED do Pix.
+
+## Modos opcionais
+
+### Recomendação reconciliada (`PIPELINE_RECOMENDACAO=reconciliada`)
+O modelo também escolhe ações, num conjunto fechado do catálogo, e `app/reconciliacao.py` combina com a regra (garantias no contrato, 4.1).
+
+No `dev` (29/11), de ponta a ponta: 12/12 casos combinados, sem falha do modelo; 30 ações escolhidas pelos dois, 19 só pelo modelo, 101 só
+pela regra; 7 sugestões recusadas; tempo mediano de 9,7 s (3,4 s no modo `regras`). Primeira ação aceita e normas **não mudam, por
+construção**, então essas medidas **não dizem se o plano melhorou**. Leitura dos acréscimos: vários são genéricos fora de hora ("não clique,
+não pague" depois do pagamento ou da cifragem) ou desproporcionais (trocar senha num phishing sem clique, ou numa mensagem que o gabarito
+considera legítima); em ransomware o modelo tentou ações de pagamento, barradas pelo limite de 3. Os 2 vereditos de condição diferentes de
+"não sei" estavam errados. **Recomendação: manter desligado.** Para medir de verdade, a equipe precisa marcar ações esperadas e proibidas:
+
+```bash
+PIPELINE_RECOMENDACAO=reconciliada .venv/bin/python avaliar.py --motor auto --recomendacao --planilha anotacao_dev.csv
+```
+
+### Sugestões por semelhança (`PIPELINE_EMBEDDINGS=ligado`)
+```bash
+.venv/bin/pip install -r requirements-embeddings.txt
+.venv/bin/python ferramentas/gerar_indice.py      # baixa o modelo (uma vez) e gera dados/indice_minilm.npz
+```
+Rode o segundo comando de novo quando a base mudar; um índice desatualizado não é usado. O serviço não baixa nada em tempo de execução.
+Por que o MiniLM: recuperando a subcategoria do CSF citada no catálogo a partir das 42 ações em português, entre 106 em inglês, ficou entre
+as 5 primeiras em 16 casos (BM25: 7; MPNet: 16; multilingual-e5-large: 10; sorteio: cerca de 2). **Erra a maioria,** e com relatos de
+usuário as sugestões observadas foram irregulares. Sem limiar de nota.
 
 ## Testes e avaliação
 
@@ -104,6 +133,8 @@ referências; **ninguém conferiu se o texto de cada uma é sustentado pela font
 | `app/selecao.py` | escolha das ações por playbook |
 | `app/rag.py` | recuperação na base de conhecimento |
 | `app/recomendacao.py` | enquadramento, justificativa e validação |
+| `app/reconciliacao.py` | combina regra e modelo no modo opcional |
+| `app/semantica.py` | busca por semelhança (opcional) |
 | `app/servidor.py` | HTTP (biblioteca padrão) |
 | `ferramentas/gerar_base.py` | gera a base do RAG |
 | `dados/tipos.json` | as 103 categorias do levantamento da equipe |
