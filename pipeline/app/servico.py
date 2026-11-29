@@ -11,17 +11,10 @@ from .mascaramento import mascarar
 PERGUNTA_PADRAO = "O que aconteceu depois: alguém clicou, informou senha ou código, instalou algo ou fez um pagamento?"
 
 
-def _normal(t: str) -> str:
-    return " ".join(regras.dobrar(t).split())
-
-
 def _do_modelo(s: modelo.SaidaModelo, texto: str, avisos: list[str]) -> regras.Leitura:
     """Converte a resposta do modelo, descartando o que não se sustenta no relato."""
-    base = _normal(texto)
-
     def literal(trecho: str) -> bool:
-        t = _normal(trecho).strip(" .\"'")
-        return len(t) >= 4 and t in base
+        return regras.literal(trecho, texto)
 
     r = regras.Leitura(resultado=s.resultado, familia=s.familia, estagio=s.estagio, tipo=s.tipo, confianca=s.confianca)
     r.sinais = [(x.sinal[:120], x.trecho) for x in s.sinais if literal(x.trecho)]

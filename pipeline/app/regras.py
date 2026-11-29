@@ -64,6 +64,12 @@ VARIOS = re.compile(r"(alguns|varios|dois|tres|2|3) (computadores|maquinas|noteb
 FATO_ANTIGO = re.compile(r"(mes|ano|semana)s? passad|ha (mais de )?(um|dois|tres|\d+) (mes|meses|ano)|ja (foi )?resolvid")
 
 
+def literal(trecho: str, texto: str) -> bool:
+    """O trecho (ignorando caixa, acento, espaços e pontuação nas pontas) está mesmo no texto?"""
+    t = " ".join(dobrar(trecho).split()).strip(" .\"'")
+    return len(t) >= 4 and t in " ".join(dobrar(texto).split())
+
+
 @dataclass
 class Leitura:
     """Resultado bruto das regras, antes de montar o contrato."""
