@@ -44,7 +44,7 @@ describe('regras sem ponto flutuante', () => {
   const arquivos = readdirSync(PASTA_REGRAS).filter((a) => a.endsWith('.ts'));
 
   it('há arquivos de regra para conferir', () => {
-    expect(arquivos).toEqual(expect.arrayContaining(['decimal.ts', 'score.ts']));
+    expect(arquivos).toEqual(expect.arrayContaining(['decimal.ts', 'score.ts', 'fator-m.ts']));
   });
 
   it.each(arquivos)('%s', (arquivo) => {
