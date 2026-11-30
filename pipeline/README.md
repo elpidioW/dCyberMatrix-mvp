@@ -121,6 +121,15 @@ Recomendação no `dev`: com a classificação do gabarito, a primeira ação é
 de ponta a ponta, **10/12** e 28 de 36 (só regras: 6/12 e 26/36). Das 34 justificativas geradas, todas passaram na validação de
 referências; **ninguém conferiu se o texto de cada uma é sustentado pela fonte**. A presença de uma norma não mede normas a mais.
 
+### Resultado no `teste` em 29/11/2026 (18 casos; 16 com família)
+Modo padrão (`--motor auto`), uma medição, vendo só os totais: detecção 16/18, estado 14/18, família 9/16, estágio 8/16, fatores
+I 10, E 8, D 5, A 9 e U 5 (de 16), score na faixa 6/16, nenhuma ameaça declarada como sem ameaça. Recomendação de ponta a ponta:
+primeira ação aceita 8/18 e 20/43 normas; com a classificação do gabarito, 12/18 e 42/43. **O `dev` é otimista** em relação a isso.
+
+Foi testada e **abandonada** uma classificação em que o modelo extraía fatos de sim ou não e regras calculavam o resultado: melhorou
+bastante no `dev`, mas no teste não teve ganho consistente (família e estágio caíram em 1 caso, urgência em 3), com o dobro do tempo e
+mais complexidade no contrato.
+
 ## Organização
 
 | Arquivo | Papel |
