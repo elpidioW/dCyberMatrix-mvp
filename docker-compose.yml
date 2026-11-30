@@ -1,0 +1,34 @@
+services:
+  banco:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_USER: dcm
+      POSTGRES_PASSWORD: ${BANCO_SENHA:-dcm}
+      POSTGRES_DB: dcm
+    ports:
+      - "127.0.0.1:${BANCO_PORTA:-5440}:5432"
+    volumes:
+      - banco:/var/lib/postgresql/data
+      - ./back/banco-inicial.sql:/docker-entrypoint-initdb.d/banco-inicial.sql:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U dcm -d dcm"]
+      interval: 2s
+      timeout: 3s
+      retries: 30
+
+  back:
+    build:
+      context: .
+      dockerfile: back/Dockerfile
+    environment:
+      DATABASE_URL: postgres://dcm:${BANCO_SENHA:-dcm}@banco:5432/dcm
+      PORTA: "3000"
+      ORIGEM_FRONT: ${ORIGEM_FRONT:-http://localhost:5173}
+    ports:
+      - "127.0.0.1:${BACK_PORTA:-3100}:3000"
+    depends_on:
+      banco:
+        condition: service_healthy
+
+volumes:
+  banco:
