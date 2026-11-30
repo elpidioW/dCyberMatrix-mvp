@@ -10,6 +10,7 @@ Uso (a partir de pipeline/):  python avaliar.py [--motor regras|modelo|auto] [--
 import argparse
 import csv
 import json
+import re
 import sys
 import time
 from collections import Counter
@@ -52,7 +53,7 @@ def comparar(caso: dict, saida, regra) -> dict:
 
 def classificacao_do_gabarito(g: dict) -> Classificacao:
     ok = g["estado"] == "classificado"
-    abst = None if ok else Abstencao(condicoes=g.get("condicoes_abstencao") or ["A3"], hipoteses=[h[:2] for h in g.get("hipoteses") or []],  # no gabarito: "F1 (explicação)"
+    abst = None if ok else Abstencao(condicoes=g.get("condicoes_abstencao") or ["A3"], hipoteses=[h[:2] for h in g.get("hipoteses") or [] if re.match(r"F[0-8]\b", h)],  # no gabarito: "F1 (explicação)" ou texto livre
                                      pergunta_esclarecimento=g.get("pergunta_esclarecimento") or "?")
     return Classificacao(estado=g["estado"], familia=g.get("familia") if ok else None, tipo=g.get("tipo") if ok else None,
                          estagio=g.get("estagio") if ok else None, dimensoes_impacto=g.get("dimensoes_impacto") or [] if ok else [],
