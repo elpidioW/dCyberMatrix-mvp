@@ -1,0 +1,1 @@
+CREATE DATABASE dcm_teste OWNER dcm;

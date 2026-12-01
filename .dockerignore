@@ -1,0 +1,8 @@
+*
+!back/package.json
+!back/package-lock.json
+!back/tsconfig.json
+!back/tsconfig.build.json
+!back/src
+!back/migracoes
+!conteudo/*/*.json
