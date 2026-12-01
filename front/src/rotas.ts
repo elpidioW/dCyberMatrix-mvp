@@ -3,6 +3,7 @@ import { modoDemonstracao } from './api/cliente';
 import { paginaAcompanhamento } from './paginas/acompanhamento';
 import { paginaAssess } from './paginas/assess';
 import { paginaChat } from './paginas/chat';
+import { paginaGuia } from './paginas/guia';
 import { paginaIncidente } from './paginas/incidente';
 import { paginaNaoEncontrada } from './paginas/nao-encontrada';
 
@@ -13,14 +14,17 @@ interface Rota {
   padrao: RegExp;
   nomes: string[];
   pagina: Pagina;
-  secao: 'relatar' | 'acompanhar' | 'maturidade' | null;
+  secao: 'relatar' | 'acompanhar' | 'maturidade' | 'guia' | null;
 }
 
 const ROTAS: Rota[] = [
   { padrao: /^\/$/, nomes: [], pagina: paginaChat, secao: 'relatar' },
   { padrao: /^\/caso\/([^/]+)$/, nomes: ['protocolo'], pagina: paginaIncidente, secao: 'acompanhar' },
   { padrao: /^\/acompanhar(?:\/([^/]+))?$/, nomes: ['protocolo'], pagina: paginaAcompanhamento, secao: 'acompanhar' },
-  { padrao: /^\/maturidade(?:\/([^/]+))?$/, nomes: ['codigo'], pagina: paginaAssess, secao: 'maturidade' },
+  { padrao: /^\/maturidade$/, nomes: [], pagina: paginaAssess, secao: 'maturidade' },
+  // Endereço antigo do resultado: agora o resultado fica no Guide.
+  { padrao: /^\/maturidade\/([^/]+)$/, nomes: ['codigo'], pagina: (_m, p) => queueMicrotask(() => navegar(`/guia/${encodeURIComponent(p.codigo)}`, true)), secao: 'guia' },
+  { padrao: /^\/guia(?:\/([^/]+))?$/, nomes: ['codigo'], pagina: paginaGuia, secao: 'guia' },
 ];
 
 const SIMBOLO = `<svg class="dc-marca__simbolo" viewBox="0 0 28 28" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.5"><rect x="1.75" y="1.75" width="6.5" height="6.5"/><rect x="10.75" y="1.75" width="6.5" height="6.5"/><rect x="19.75" y="1.75" width="6.5" height="6.5"/><rect x="1.75" y="10.75" width="6.5" height="6.5"/><rect x="10.75" y="10.75" width="6.5" height="6.5"/><rect x="1.75" y="19.75" width="6.5" height="6.5"/><rect x="10.75" y="19.75" width="6.5" height="6.5"/><rect x="19.75" y="19.75" width="6.5" height="6.5"/></g><rect x="19" y="10" width="8" height="8" style="fill:var(--cor-acento)"/></svg>`;
@@ -39,6 +43,7 @@ ${modoDemonstracao ? '<div class="dc-faixa-exemplo"><div class="dc-pagina">Modo 
       <a href="/" data-secao="relatar">Chat</a>
       <a href="/acompanhar" data-secao="acompanhar">Acompanhar</a>
       <a href="/maturidade" data-secao="maturidade">Assess</a>
+      <a href="/guia" data-secao="guia">Guide</a>
     </nav>
     <button class="dc-tema" type="button" data-alternar-tema aria-pressed="false">
       <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.5" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M8 1.5a6.5 6.5 0 0 1 0 13z" fill="currentColor"/></svg>
