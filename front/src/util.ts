@@ -117,9 +117,18 @@ const CHAVE_AVALIACAO = 'dc-avaliacao';
 export function lembrarProtocolo(protocolo: string): void {
   try {
     const lista = JSON.parse(localStorage.getItem(CHAVE_PROTOCOLOS) ?? '[]') as string[];
-    localStorage.setItem(CHAVE_PROTOCOLOS, JSON.stringify([protocolo, ...lista.filter((p) => p !== protocolo)].slice(0, 5)));
+    localStorage.setItem(CHAVE_PROTOCOLOS, JSON.stringify([protocolo, ...lista.filter((p) => p !== protocolo)].slice(0, 20)));
   } catch {
     /* sem armazenamento: o usuário anota o protocolo */
+  }
+}
+
+export function esquecerProtocolo(protocolo: string): void {
+  try {
+    const lista = JSON.parse(localStorage.getItem(CHAVE_PROTOCOLOS) ?? '[]') as string[];
+    localStorage.setItem(CHAVE_PROTOCOLOS, JSON.stringify(lista.filter((p) => p !== protocolo)));
+  } catch {
+    /* idem */
   }
 }
 

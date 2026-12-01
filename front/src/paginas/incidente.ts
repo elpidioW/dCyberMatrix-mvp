@@ -1,17 +1,19 @@
-// Cartão do Incidente (design/telas/incidente.html), por protocolo: GET /casos/{protocolo}/cartao.
+// Cartão do Incidente, como a tela "cartão" do protótipo: primeiro o que fazer, ao lado do score;
+// depois o porquê, os fundamentos legais e o resto do plano por prazo. GET /casos/{protocolo}/cartao.
 import { api, ErroDaApi } from '../api/cliente';
-import type { Acao, Cartao, HorizonteId } from '../api/tipos';
+import type { Acao, Cartao, HorizontePlano } from '../api/tipos';
 import type { Pagina } from '../rotas';
+import { barra, cabecalho, etapas, nomeFaixa } from '../ui';
 import { dataHora, decimal, diaHora, esc, FAIXAS, HORIZONTES, lembrarProtocolo, quando, selo, seloInconclusivo, seloSemAmeaca } from '../util';
 
 const INTERVALO_MS = 3000;
 
 const MOTIVO_M: Record<string, string> = {
-  sem_formulario: 'a empresa ainda não respondeu o formulário de maturidade',
+  sem_formulario: 'a empresa ainda não respondeu o diagnóstico do Assess',
   pessoa_fisica: 'para pessoa física o ajuste é sempre 1,00',
-  vencido: 'o formulário de maturidade tem mais de 180 dias',
-  cobertura_insuficiente: 'o formulário de maturidade tem menos de 80% das perguntas respondidas',
-  calculado: 'calculado a partir do formulário de maturidade da empresa',
+  vencido: 'o diagnóstico do Assess tem mais de 180 dias',
+  cobertura_insuficiente: 'o diagnóstico do Assess tem menos de 80% das perguntas respondidas',
+  calculado: 'calculado a partir do diagnóstico do Assess',
 };
 
 const PISOS: Record<string, string> = {
@@ -20,228 +22,185 @@ const PISOS: Record<string, string> = {
   vazamento_sensivel_confirmado: 'Vazamento de dados sensíveis confirmado garante no mínimo 70.',
 };
 
-function prazo(h: HorizonteId, prazoAte: string | null, agora = false, quandoTexto?: string): string {
-  const def = HORIZONTES[h];
-  const q = quandoTexto ?? (prazoAte ? `até ${diaHora(prazoAte)}` : 'sem data fixa');
-  return `<div class="dc-prazo${agora ? ' dc-prazo--agora' : ''}"><span class="dc-prazo__rotulo">${def.rotulo}</span><span class="dc-prazo__valor">${def.valor}<small>${def.unidade}</small></span><span class="dc-prazo__quando">${esc(q)}</span></div>`;
-}
-
-/** Tira a marca "[verificar]" do texto e devolve se ela existia. */
+/** Tira a marca "[verificar]" do texto. */
 function semVerificar(texto: string | null): string {
   return (texto ?? '').replace(/\s*\[verificar\]/g, '').trim();
 }
 
-function acao(a: Acao): string {
-  const meta: string[] = [];
-  if (a.quem_executa) meta.push(`<span><b>Quem:</b> ${esc(a.quem_executa)}</span>`);
-  if (a.como_verificar) meta.push(`<span><b>Pronto quando:</b> ${esc(a.como_verificar)}</span>`);
-  if (a.verificar) meta.push('<span class="dc-etiqueta dc-etiqueta--conferir">Prazo ou norma a conferir</span>');
-  if (a.feita) meta.push(`<span><b>Feita</b>${a.feita_em ? ` em ${esc(diaHora(a.feita_em))}` : ''}</span>`);
-  meta.push(`<span class="dc-mono">${esc(a.catalogo_id)}</span>`);
-  return `<li class="dc-acao">
-  <p class="dc-acao__texto">${esc(a.texto)}</p>
-  ${a.porque ? `<p class="dc-acao__porque">${esc(semVerificar(a.porque))}</p>` : ''}
-  <p class="dc-acao__meta">${meta.join('')}</p>
-</li>`;
+function prazoTexto(h: HorizontePlano): string {
+  const def = HORIZONTES[h.horizonte];
+  return `${def.rotulo} ${def.valor} ${def.unidade}${h.prazo_ate ? ` · até ${diaHora(h.prazo_ate)}` : ''}`;
 }
 
-function cabecalho(c: Cartao): string {
-  const linhas = [`<dt>Aberto em</dt><dd class="dc-num">${esc(dataHora(c.criado_em))}</dd>`];
+function subtitulo(c: Cartao): string {
+  const partes = [`<span class="dc-mono">${esc(c.protocolo)}</span>`, `aberto em ${esc(dataHora(c.criado_em))}`];
   if (c.classificacao) {
     const tipo = c.classificacao.tipo ? ` (${esc(c.classificacao.tipo.toLowerCase())})` : '';
-    linhas.push(`<dt>Tipo de ameaça</dt><dd>${esc(c.classificacao.familia.codigo)} · ${esc(c.classificacao.familia.nome)}${tipo}</dd>`);
-    linhas.push(`<dt>Estágio</dt><dd>${esc(c.classificacao.estagio.codigo)} · ${esc(c.classificacao.estagio.nome)}</dd>`);
+    partes.push(`${esc(c.classificacao.familia.codigo)} ${esc(c.classificacao.familia.nome)}${tipo}, estágio ${esc(c.classificacao.estagio.codigo)}`);
   }
-  const limiar = decimal(c.deteccao.limiar);
-  linhas.push(
-    `<dt>Detecção</dt><dd>${c.deteccao.acima_do_limiar ? 'Acima' : 'Abaixo'} do limiar de confiança (${esc(limiar)}${c.deteccao.limiar_provisorio ? ', provisório' : ''}). A confiança decide se o caso segue; ela não entra no score.</dd>`,
-  );
-  const motivos = c.classificacao?.motivos.map((m) => m.texto) ?? c.deteccao.motivos;
-  return `
-<div class="dc-pilha">
-  <p class="dc-sobretitulo">Cartão do incidente · <span class="dc-mono">${esc(c.protocolo)}</span></p>
-  <h1 class="dc-titulo-pagina">${esc(c.titulo)}</h1>
-  <dl class="dc-dados">${linhas.join('')}</dl>
-  ${
-    motivos.length
-      ? `<details><summary class="dc-legenda">Por que chegamos a isso</summary><ul class="dc-legenda dc-leitura" style="padding-left: var(--e-5)">${motivos.map((m) => `<li>${esc(m)}</li>`).join('')}</ul></details>`
-      : ''
-  }
-</div>`;
+  return partes.join(' · ');
 }
 
+// ---------- faça agora + score ----------
+
 function facaAgora(c: Cartao): string {
-  if (!c.faca_agora) return '';
-  const acoes = c.plano.flatMap((h) => h.acoes);
-  const a = acoes.find((x) => x.catalogo_id === c.faca_agora!.catalogo_id);
-  if (!a) return '';
-  const aviso = c.score ? FAIXAS[c.score.faixa.id].aviso : 'neutro';
+  const primeiro = c.plano[0];
+  if (!primeiro) return '';
+  const aviso = c.score && c.estado === 'classificado' ? FAIXAS[c.score.faixa.id].aviso : 'neutro';
+  const destaque = c.faca_agora?.catalogo_id;
+  const itens = primeiro.acoes
+    .map(
+      (a) =>
+        `<li><b>${esc(a.texto)}</b>${a.feita ? ' <span class="pill pill--feito">Feito</span>' : ''}${a.catalogo_id === destaque && !a.feita ? ' <span class="pill pill--tracejada">Primeiro</span>' : ''}${
+          a.porque ? `<div class="dc-legenda" style="color: var(--cor-texto)">${esc(semVerificar(a.porque))}</div>` : ''
+        }</li>`,
+    )
+    .join('');
+  const prazo = c.faca_agora?.prazo_ate ? `até ${quando(c.faca_agora.prazo_ate)}` : primeiro.prazo_ate ? `até ${quando(primeiro.prazo_ate)}` : '';
+  const def = HORIZONTES[primeiro.horizonte];
   const nao = c.nao_faca[0];
-  return `
-<section class="dc-aviso dc-aviso--${aviso}" aria-labelledby="agora-titulo" style="gap: var(--e-4)">
-  <div class="dc-linha dc-linha--entre" style="align-items: flex-start">
-    <h2 class="dc-aviso__titulo" id="agora-titulo" style="font-size: var(--t-lg); font-family: var(--fonte-titulo)">Faça agora</h2>
-    <div class="dc-prazo dc-prazo--agora" style="align-items: flex-end; text-align: right">
-      <span class="dc-prazo__rotulo">${HORIZONTES[c.faca_agora.horizonte].rotulo}</span>
-      <span class="dc-prazo__valor">${HORIZONTES[c.faca_agora.horizonte].valor}<small>${HORIZONTES[c.faca_agora.horizonte].unidade}</small></span>
-      ${c.faca_agora.prazo_ate ? `<span class="dc-prazo__quando">até ${esc(quando(c.faca_agora.prazo_ate))}</span>` : ''}
-    </div>
+  return `<section class="dc-aviso dc-aviso--${aviso} alerta" aria-labelledby="agora-titulo">
+  <div class="titulo-linha" style="align-items: flex-start">
+    <h2 class="dc-aviso__titulo" id="agora-titulo" style="font-family: var(--fonte-titulo); font-size: 20px; font-weight: 600">Faça agora</h2>
+    <span class="dc-prazo-curto" style="--fatia: ${def.fatia}">${esc(def.rotulo.toLowerCase())} ${def.valor} ${def.unidade}${prazo ? `, ${esc(prazo)}` : ''}</span>
   </div>
-  <p style="font-size: var(--t-md); font-weight: var(--peso-forte)">${esc(a.texto)}</p>
-  ${a.porque ? `<p>${esc(semVerificar(a.porque))}</p>` : ''}
-  ${nao ? `<p class="dc-legenda" style="color: var(--cor-texto)"><b>Não:</b> ${esc(nao.texto)} <a href="#nao-faca">Ver tudo o que evitar</a></p>` : ''}
+  <ol>${itens}</ol>
+  ${nao ? `<p class="dc-pequeno"><b>Não faça:</b> ${esc(nao.texto)}${c.nao_faca.length > 1 ? ' <a href="#nao-faca">Ver tudo o que evitar</a>' : ''}</p>` : ''}
 </section>`;
 }
 
 function blocoScore(c: Cartao): string {
   if (c.estado === 'inconclusivo' || !c.score) {
-    return `
-<section class="dc-score" aria-labelledby="score-titulo">
-  <h2 class="dc-sobretitulo" id="score-titulo">Score de risco</h2>
-  <div class="dc-score__topo"><div class="dc-score__faixa">${seloInconclusivo('Inconclusivo: sem score')}</div></div>
-  <p class="dc-legenda">Sem uma classificação segura não calculamos o score. Siga as ações seguras ao lado e responda a pergunta abaixo, se puder.</p>
-</section>`;
+    return `<section class="card" aria-labelledby="score-titulo"><p class="dc-sobretitulo" id="score-titulo">Score de risco</p><div>${seloInconclusivo('Inconclusivo: sem score')}</div><p class="dc-legenda">Sem uma classificação segura não calculamos o score. Siga as ações seguras ao lado e veja abaixo por que não deu para concluir.</p></section>`;
   }
   const s = c.score;
   if (c.estado === 'sem_ameaca') {
     // Decisão provisória (dúvida 3 de docs/progresso-conteudo.md): rótulo em destaque, número em texto secundário.
-    return `
-<section class="dc-score" aria-labelledby="score-titulo">
-  <h2 class="dc-sobretitulo" id="score-titulo">Score de risco</h2>
-  <div class="dc-score__topo"><div class="dc-score__faixa">${seloSemAmeaca()}</div></div>
-  <p class="dc-legenda">Score ${s.valor} de 100 (teto de 15 para casos sem ameaça). Confira as orientações por segurança.</p>
-</section>`;
+    return `<section class="card" aria-labelledby="score-titulo"><p class="dc-sobretitulo" id="score-titulo">Score de risco</p><div>${seloSemAmeaca()}</div><p class="dc-legenda">Score ${s.valor} de 100 (teto de 15 para casos sem ameaça). Confira as orientações por segurança.</p></section>`;
   }
   const f = FAIXAS[s.faixa.id];
-  return `
-<section class="dc-score" aria-labelledby="score-titulo">
-  <h2 class="dc-sobretitulo" id="score-titulo">Score de risco</h2>
-  <div class="dc-score__topo">
-    <p class="dc-score__numero" aria-label="${s.valor} de 100">${s.valor}<span class="dc-score__de"> /100</span></p>
-    <div class="dc-score__faixa">${selo(s.faixa.id, f.nome, true)}</div>
+  const conf = c.deteccao.confianca ? `<span class="pill">Confiança ${esc(decimal(c.deteccao.confianca))}</span>` : '';
+  return `<section class="card" aria-labelledby="score-titulo">
+  <p class="dc-sobretitulo" id="score-titulo">Score de risco</p>
+  <div class="dc-linha dc-linha--entre" style="align-items: flex-end">
+    <p class="score-valor" aria-label="${s.valor} de 100">${s.valor}<small> /100</small></p>
+    <div class="dc-linha" style="gap: var(--e-2)">${selo(s.faixa.id, f.nome)}${conf}</div>
   </div>
   <div class="dc-escala" aria-hidden="true" style="--valor: ${s.valor}">
     <div class="dc-escala__faixas"><span class="f-baixo"></span><span class="f-moderado"></span><span class="f-alto"></span><span class="f-critico"></span></div>
     <div class="dc-escala__marcador"><span>${s.valor}</span></div>
     <div class="dc-escala__marcas"><span style="left:0">0</span><span style="left:30%">30</span><span style="left:55%">55</span><span style="left:80%">80</span><span style="left:100%">100</span></div>
   </div>
-  <p class="dc-legenda">${esc(f.faixaTexto)} O número mede a gravidade para ${c.perfil === 'empresa' ? 'a sua empresa' : 'você'}; ele não é a chance de ser golpe. <a href="#por-que">Por que ${s.valor}</a></p>
+  <p class="dc-legenda">${esc(f.faixaTexto)} O número mede a gravidade para ${c.perfil === 'empresa' ? 'a empresa' : 'você'}, não a chance de ser golpe. <a href="#por-que">Por que ${s.valor}</a></p>
 </section>`;
 }
 
+// ---------- por quê + fundamentos ----------
+
 function porQue(c: Cartao): string {
+  const motivos = c.classificacao?.motivos.map((m) => m.texto) ?? c.deteccao.motivos;
   const s = c.score;
-  if (!s || c.estado !== 'classificado') return '';
-  const linhas = s.fatores
+  let fatores = '';
+  if (s && c.estado === 'classificado') {
+    const tipo = s.faixa.id;
+    const linhas = s.fatores
+      .map(
+        (f) =>
+          `<tr><th scope="row"><span>${esc(f.nome)} <span class="dc-legenda dc-pequeno dc-num" style="font-weight: 400">· peso ${esc(decimal(f.peso))}</span>${
+            f.o_que_pesou ? `<span class="dc-legenda dc-pequeno" style="display: block; font-weight: 400">${esc(f.o_que_pesou)}</span>` : ''
+          }</span></th><td class="so-largo" data-rotulo="Nível" style="width: 28%; padding-top: 0.85em">${barra(f.nivel * 25, tipo)}</td><td data-rotulo="De 0 a 4" class="dc-n">${f.nivel}/4</td><td data-rotulo="Pontos" class="dc-n">${esc(decimal(f.pontos))}</td></tr>`,
+      )
+      .join('');
+    const soma = s.fatores.map((f) => decimal(f.pontos).replace(/,0$/, '')).join(' + ');
+    const notas = [`Pontos = nível × peso × 25. Soma: ${soma} = ${decimal(s.bruto)}.`];
+    const motivoM = MOTIVO_M[s.M_origem.motivo] ?? s.M_origem.motivo;
+    notas.push(
+      `Ajuste de maturidade (M) = ${decimal(s.M)}: ${motivoM}.${s.M_origem.motivo === 'sem_formulario' && c.perfil === 'empresa' ? ' <a href="/assess">Fazer o diagnóstico</a> ajusta o número dos próximos casos.' : ''}`,
+    );
+    for (const p of s.pisos_acionados) if (PISOS[p]) notas.push(`${PISOS[p]}${s.piso_efetivo ? ' O piso foi aplicado.' : ' Aqui o cálculo já deu mais que isso.'}`);
+    if (s.teto_familia_aplicado) notas.push('O teto da família foi aplicado.');
+    if (s.limite_aplicado) notas.push('O resultado foi limitado a 100.');
+    fatores = `<h3 id="por-que">Fatores do score</h3>
+<p class="dc-legenda dc-pequeno">Cinco fatores, cada um de 0 a 4, com pesos fixos. A conta é a mesma para todos os casos e não é decidida por um modelo.</p>
+<div class="dc-tabela-rolagem" tabindex="0" role="region" aria-label="Fatores do score"><table class="dc-tabela dc-tabela--empilha"><thead><tr><th scope="col">Fator</th><th scope="col">Nível</th><th scope="col" class="dc-n">0–4</th><th scope="col" class="dc-n">Pontos</th></tr></thead><tbody>${linhas}</tbody><tfoot><tr><th scope="row" colspan="3">Score (soma × M ${esc(decimal(s.M))})</th><td class="dc-n">${s.valor}</td></tr></tfoot></table></div>
+<ul class="dc-legenda dc-pequeno" style="display: flex; flex-direction: column; gap: var(--e-1)">${notas.map((n) => `<li>${n}</li>`).join('')}</ul>`;
+  }
+  return `<section class="card" aria-labelledby="porque-titulo">
+  <h2 id="porque-titulo">Por que chegamos a isso</h2>
+  ${motivos.length ? `<ul class="pilha" style="gap: var(--e-2)">${motivos.map((m) => `<li>${esc(m)}</li>`).join('')}</ul>` : '<p class="dc-legenda">Sem motivos registrados.</p>'}
+  ${fatores}
+</section>`;
+}
+
+function fundamentos(c: Cartao): string {
+  const normas = c.enquadramento
     .map(
-      (f) => `<tr><th scope="row">${esc(f.nome)}</th><td data-rotulo="Nível"><span><span class="dc-nivel" data-nivel="${f.nivel}" aria-hidden="true"><i></i><i></i><i></i><i></i></span> ${f.nivel} de 4</span></td><td data-rotulo="O que pesou">${esc(f.o_que_pesou ?? '—')}</td><td class="dc-n" data-rotulo="Peso">${esc(decimal(f.peso))}</td><td class="dc-n" data-rotulo="Pontos">${esc(decimal(f.pontos))}</td></tr>`,
+      (n) =>
+        `<div class="cite${n.situacao === 'aplica_se' ? '' : ' cite--talvez'}"><div class="dc-linha" style="gap: var(--e-2)"><b>${esc(n.titulo)}</b>${
+          n.situacao === 'aplica_se' ? '<span class="pill pill--tracejada">Pode se aplicar</span>' : '<span class="pill pill--tracejada">A conferir na norma</span>'
+        }</div></div>`,
     )
     .join('');
-  const soma = s.fatores.map((f) => decimal(f.pontos).replace(/,0$/, '')).join(' + ');
-  const notas = [`Pontos = nível × peso × 25. Soma: ${soma} = ${decimal(s.bruto)}.`];
-  const motivoM = MOTIVO_M[s.M_origem.motivo] ?? s.M_origem.motivo;
-  notas.push(
-    `Ajuste de maturidade (M) = ${decimal(s.M)}: ${motivoM}.${s.M_origem.motivo === 'sem_formulario' ? ' <a href="/assess">Responder agora</a> pode mudar o número de casos futuros.' : ''}`,
-  );
-  for (const p of s.pisos_acionados) if (PISOS[p]) notas.push(`${PISOS[p]}${s.piso_efetivo ? ' O piso foi aplicado.' : ' Aqui o cálculo já deu mais que isso.'}`);
-  if (s.teto_familia_aplicado) notas.push('O teto da família foi aplicado.');
-  if (s.limite_aplicado) notas.push('O resultado foi limitado a 100.');
-  return `
-<section class="dc-pilha" aria-labelledby="por-que">
-  <h2 class="dc-titulo-secao" id="por-que">Por que ${s.valor}</h2>
-  <p class="dc-leitura">Cinco fatores, cada um de 0 a 4, com pesos fixos. A conta é a mesma para todos os casos e não é decidida por um modelo.</p>
-  <div class="dc-tabela-rolagem" tabindex="0" role="region" aria-label="Fatores do score">
-    <table class="dc-tabela dc-tabela--empilha">
-      <thead><tr><th scope="col">Fator</th><th scope="col">Nível</th><th scope="col">O que pesou</th><th scope="col" class="dc-n">Peso</th><th scope="col" class="dc-n">Pontos</th></tr></thead>
-      <tbody>${linhas}</tbody>
-      <tfoot><tr><th scope="row" colspan="4">Score (soma × ajuste de maturidade ${esc(decimal(s.M))})</th><td class="dc-n">${s.valor}</td></tr></tfoot>
-    </table>
-  </div>
-  <ul class="dc-legenda dc-leitura" style="display: flex; flex-direction: column; gap: var(--e-1)">${notas.map((n) => `<li>${n}</li>`).join('')}</ul>
+  return `<section class="card" aria-labelledby="leis-titulo">
+  <h2 id="leis-titulo">Fundamentos legais</h2>
+  ${normas || '<p class="dc-legenda">Sem enquadramento enquanto o tipo de problema não for confirmado.</p>'}
+  <p class="dc-legenda dc-pequeno">Possíveis enquadramentos, sem valor de parecer jurídico. Itens "a conferir" ainda não foram confirmados no texto da norma.</p>
 </section>`;
 }
 
 function abstencao(c: Cartao): string {
   if (!c.abstencao) return '';
   const a = c.abstencao;
-  return `
-<section class="dc-pilha" aria-labelledby="duvida-titulo">
-  <h2 class="dc-titulo-secao" id="duvida-titulo">Por que não deu para concluir</h2>
-  <ul class="dc-leitura" style="padding-left: var(--e-5)">${a.condicoes.map((x) => `<li>${esc(x.descricao)}</li>`).join('')}</ul>
+  return `<section class="card" aria-labelledby="duvida-titulo">
+  <h2 id="duvida-titulo">Por que não deu para concluir</h2>
+  <ul class="pilha" style="gap: var(--e-2)">${a.condicoes.map((x) => `<li>${esc(x.descricao)}</li>`).join('')}</ul>
   ${
     a.hipoteses.length
-      ? `<div class="dc-tabela-rolagem" tabindex="0" role="region" aria-label="Hipóteses"><table class="dc-tabela dc-tabela--empilha"><thead><tr><th scope="col">Hipótese</th><th scope="col">Tipo</th></tr></thead><tbody>${a.hipoteses
-          .map((h) => `<tr><th scope="row">${esc(h.descricao)}</th><td data-rotulo="Tipo">${esc(h.familia.codigo)} · ${esc(h.familia.nome)}</td></tr>`)
-          .join('')}</tbody></table></div>`
+      ? `<h3>Hipóteses</h3><div class="lista">${a.hipoteses.map((h) => `<div class="item"><div><b>${esc(h.descricao)}</b></div><span class="pill">${esc(h.familia.codigo)} · ${esc(h.familia.nome)}</span></div>`).join('')}</div>`
       : ''
   }
-  ${a.pergunta ? `<div class="dc-aviso dc-aviso--info"><p class="dc-aviso__titulo">Para esclarecer</p><p>${esc(a.pergunta)}</p><p class="dc-legenda" style="color: var(--cor-texto)">Se souber responder, faça um novo relato incluindo essa informação.</p></div>` : ''}
+  ${a.pergunta ? `<div class="nota"><b>Para esclarecer:</b> ${esc(a.pergunta)} Se souber responder, faça um novo relato incluindo essa informação.</div>` : ''}
 </section>`;
 }
 
-function plano(c: Cartao): string {
-  const horizontes = c.plano.map(
-    (h, i) => `<div class="dc-horizonte">${prazo(h.horizonte, h.prazo_ate, i === 0)}<ol class="dc-acoes">${h.acoes.map(acao).join('')}</ol></div>`,
+// ---------- resto do plano ----------
+
+function itemAcao(a: Acao): string {
+  return `<li>${a.feita ? `<span class="pill pill--feito" style="margin-right: var(--e-1)">Feito</span>` : ''}${esc(a.texto)}${
+    a.verificar ? ' <span class="dc-etiqueta dc-etiqueta--conferir">Prazo ou norma a conferir</span>' : ''
+  }</li>`;
+}
+
+function restoDoPlano(c: Cartao): string {
+  const cards = c.plano.slice(1).map(
+    (h) =>
+      `<div class="card"><span class="dc-sobretitulo">${esc(prazoTexto(h))}</span><h3>${esc(h.nome)}</h3><ul class="pilha dc-pequeno" style="gap: var(--e-2); padding-left: 18px">${h.acoes.map(itemAcao).join('')}</ul></div>`,
   );
-  if (c.prevencao.length) {
-    horizontes.push(
-      `<div class="dc-horizonte">${prazo('prevencao', null)}<ol class="dc-acoes">${c.prevencao
-        .map((p) => `<li class="dc-acao"><p class="dc-acao__texto">${esc(p.texto)}</p><p class="dc-acao__meta"><span class="dc-mono">${esc(p.catalogo_id)}</span></p></li>`)
-        .join('')}</ol></div>`,
-    );
-  }
-  return `
-<section class="dc-pilha" aria-labelledby="plano-titulo">
-  <h2 class="dc-titulo-secao" id="plano-titulo">O que fazer, por prazo</h2>
-  <p class="dc-leitura">Os prazos contam a partir da abertura do caso (${esc(diaHora(c.criado_em))}). Marque o que já fez na página de <a href="/acompanhar/${encodeURIComponent(c.protocolo)}">acompanhamento</a>.</p>
-  <div class="dc-horizontes">${horizontes.join('')}</div>
-</section>`;
+  cards.push(
+    `<div class="card"><span class="dc-sobretitulo">30 a 90 dias</span><h3>Prevenção</h3>${
+      c.prevencao.length
+        ? `<ul class="pilha dc-pequeno" style="gap: var(--e-2); padding-left: 18px">${c.prevencao.map((p) => `<li>${esc(p.texto)}</li>`).join('')}</ul>`
+        : '<p class="dc-legenda dc-pequeno">Nenhuma ação necessária neste prazo.</p>'
+    }${c.perfil === 'empresa' ? '<a class="dc-pequeno" href="/guide">Ver o plano de prevenção da empresa</a>' : ''}</div>`,
+  );
+  return `<div class="grid g3">${cards.join('')}</div>`;
 }
 
-function naoFacaENormas(c: Cartao): string {
-  const normas = c.enquadramento
-    .map(
-      (n) => `<div class="dc-norma"><div class="dc-linha"><p class="dc-norma__nome">${esc(n.titulo)}</p>${
-        n.situacao === 'aplica_se' ? '<span class="dc-etiqueta">Pode se aplicar</span>' : '<span class="dc-etiqueta dc-etiqueta--conferir">A conferir na norma</span>'
-      }</div></div>`,
-    )
-    .join('');
-  return `
-<div class="dc-grade dc-grade--metade">
-  <section class="dc-pilha" aria-labelledby="nao-faca">
-    <h2 class="dc-titulo-secao" id="nao-faca">Não faça</h2>
-    <ul class="dc-nao-faca">${c.nao_faca.map((n) => `<li>${esc(n.texto)}</li>`).join('')}</ul>
-  </section>
-  <section class="dc-pilha" aria-labelledby="leis-titulo">
-    <h2 class="dc-titulo-secao" id="leis-titulo">Possível enquadramento legal</h2>
-    ${
-      normas
-        ? `<p class="dc-legenda">Possibilidades, não parecer jurídico. Itens marcados "a conferir" ainda não foram confirmados no texto da norma.</p>${normas}`
-        : '<p class="dc-legenda">Sem enquadramento enquanto o tipo de problema não for confirmado.</p>'
-    }
-  </section>
-</div>`;
-}
-
-function encaminhamentos(c: Cartao): string {
-  if (!c.encaminhamentos.length) return '';
-  return `
-<section class="dc-pilha" aria-labelledby="canais">
-  <h2 class="dc-titulo-secao" id="canais">Quando procurar outros canais</h2>
-  <div class="dc-tabela-rolagem" tabindex="0" role="region" aria-label="Encaminhamentos">
-    <table class="dc-tabela dc-tabela--empilha">
-      <thead><tr><th scope="col">Situação</th><th scope="col">Onde</th><th scope="col">Observação</th></tr></thead>
-      <tbody>${c.encaminhamentos
+function naoFacaECanais(c: Cartao): string {
+  const canais = c.encaminhamentos.length
+    ? `<section class="card" aria-labelledby="canais"><h2 id="canais">Quando procurar outros canais</h2><div class="lista">${c.encaminhamentos
         .map(
           (e) =>
-            `<tr><th scope="row">${esc(e.situacao)}</th><td data-rotulo="Onde">${esc(e.destino)}</td><td data-rotulo="Observação"><span>${
-              e.verificar ? '<span class="dc-etiqueta dc-etiqueta--conferir">A conferir</span> ' : ''
-            }${esc(semVerificar(e.observacao) || '—')}</span></td></tr>`,
+            `<div class="item"><div><b>${esc(e.situacao)}</b><div class="dc-legenda dc-pequeno">${esc(e.destino)}${semVerificar(e.observacao) ? ` · ${esc(semVerificar(e.observacao))}` : ''}</div></div>${
+              e.verificar ? '<span class="pill pill--tracejada">A conferir</span>' : ''
+            }</div>`,
         )
-        .join('')}</tbody>
-    </table>
-  </div>
-</section>`;
+        .join('')}</div></section>`
+    : '';
+  return `<div class="grid g2">
+  <section class="card" aria-labelledby="nao-faca"><h2 id="nao-faca">Não faça</h2><ul class="dc-nao-faca">${c.nao_faca.map((n) => `<li>${esc(n.texto)}</li>`).join('')}</ul></section>
+  ${canais}
+</div>`;
 }
 
 function rodape(c: Cartao): string {
@@ -251,65 +210,56 @@ function rodape(c: Cartao): string {
   ]
     .filter(Boolean)
     .join(' · ');
-  return `
-<div class="dc-grade dc-grade--lateral">
-  <div class="dc-limites">
-    <p class="dc-limites__titulo">O que esta ferramenta não faz</p>
-    <ul>${c.limites.map((l) => `<li>${esc(l)}</li>`).join('')}</ul>
-  </div>
-  <div class="dc-pilha nao-imprimir">
-    <a class="dc-botao" href="/acompanhar/${encodeURIComponent(c.protocolo)}">Marcar o que já fiz</a>
-    <button class="dc-botao dc-botao--secundario" type="button" data-imprimir>Imprimir ou salvar em PDF</button>
-    <p class="dc-legenda">Conteúdo: ${fonte}.</p>
+  return `<div class="grid split">
+  <div class="dc-limites"><p class="dc-limites__titulo">O que esta ferramenta não faz</p><ul>${c.limites.map((l) => `<li>${esc(l)}</li>`).join('')}</ul></div>
+  <div class="pilha nao-imprimir">
+    <button class="dc-botao dc-botao--secundario" type="button" data-imprimir style="align-self: flex-start">Imprimir ou salvar em PDF</button>
+    <p class="dc-legenda dc-pequeno">Conteúdo: ${fonte}.</p>
   </div>
 </div>`;
 }
 
 export function htmlCartao(c: Cartao): string {
-  return `
-<div class="dc-pilha dc-pilha--secoes topo">
-  ${cabecalho(c)}
-  <div class="dc-grade dc-grade--lateral">${facaAgora(c)}${blocoScore(c)}</div>
-  ${abstencao(c)}
-  ${porQue(c)}
-  ${plano(c)}
-  ${naoFacaENormas(c)}
-  ${encaminhamentos(c)}
-  ${rodape(c)}
-</div>`;
+  const p = encodeURIComponent(c.protocolo);
+  const ativo = c.progresso.total > 0 && c.progresso.feitas < c.progresso.total;
+  const direita = `<a class="dc-botao dc-botao--secundario" href="/incidentes">Ver histórico</a><a class="dc-botao" href="/acompanhar/${p}">Acompanhar ações</a>`;
+  return `${ativo ? etapas('cartao', c.protocolo) : ''}${cabecalho('Cartão do Incidente', c.titulo, subtitulo(c), direita)}
+<div class="grid split">${facaAgora(c)}${blocoScore(c)}</div>
+${abstencao(c)}
+<div class="grid g2">${porQue(c)}${fundamentos(c)}</div>
+${restoDoPlano(c)}
+${naoFacaECanais(c)}
+${rodape(c)}`;
 }
 
 export const paginaIncidente: Pagina = (main, { protocolo }) => {
-  document.title = 'Cartão do incidente · dCyberMatrix';
+  document.title = 'Cartão do Incidente · dCyberMatrix';
   let ativo = true;
   let timer: number | undefined;
-  main.innerHTML = '<p class="carregando topo" role="status">Carregando o cartão…</p>';
+  main.innerHTML = '<p class="carregando" role="status">Carregando o cartão…</p>';
 
   const carregar = async () => {
     try {
       const c = await (await api()).cartao(protocolo);
       if (!ativo) return;
       lembrarProtocolo(c.protocolo);
-      document.title = `${c.titulo} · dCyberMatrix`;
+      document.title = `${c.titulo}${c.score && c.estado === 'classificado' ? ` · ${nomeFaixa(c.score.faixa.id)}` : ''} · dCyberMatrix`;
       main.innerHTML = htmlCartao(c);
     } catch (e) {
       if (!ativo) return;
       if (e instanceof ErroDaApi && e.codigo === 'em_analise') {
-        main.innerHTML = `<div class="dc-pilha topo" role="status"><p class="dc-sobretitulo">Cartão do incidente · <span class="dc-mono">${esc(protocolo)}</span></p><h1 class="dc-titulo-pagina">Ainda analisando</h1><p class="dc-lead">Pode levar até 2 minutos. Esta página se atualiza sozinha.</p></div>`;
+        main.innerHTML = `${etapas('analise', protocolo)}${cabecalho('Cartão do Incidente', 'Ainda analisando', `<span class="dc-mono">${esc(protocolo)}</span> · Pode levar até 2 minutos. Esta página se atualiza sozinha.`)}`;
         timer = window.setTimeout(carregar, INTERVALO_MS);
         return;
       }
       const naoAchou = e instanceof ErroDaApi && e.codigo === 'nao_encontrado';
-      main.innerHTML = `<div class="dc-pilha topo"><p class="dc-sobretitulo">Cartão do incidente</p><h1 class="dc-titulo-pagina">${naoAchou ? 'Protocolo não encontrado' : 'Não foi possível abrir o cartão'}</h1><p class="dc-lead">${
-        naoAchou ? 'Confira o número: ele está no fim da conversa e tem o formato DCM-2026-XXXX-XXXX.' : esc(e instanceof Error ? e.message : '')
-      }</p><div class="dc-linha"><a class="dc-botao" href="/acompanhar">Digitar o protocolo de novo</a></div></div>`;
+      main.innerHTML = `${cabecalho('Cartão do Incidente', naoAchou ? 'Protocolo não encontrado' : 'Não foi possível abrir o cartão', naoAchou ? 'Confira o número: ele está no fim do relato e tem o formato DCM-2026-XXXX-XXXX.' : esc(e instanceof Error ? e.message : ''))}<div class="dc-linha"><a class="dc-botao" href="/incidentes">Digitar o protocolo de novo</a></div>`;
     }
   };
 
-  const aoClicar = (ev: MouseEvent) => {
+  main.addEventListener('click', (ev) => {
     if ((ev.target as Element).closest('[data-imprimir]')) window.print();
-  };
-  main.addEventListener('click', aoClicar);
+  });
   void carregar();
 
   return () => {

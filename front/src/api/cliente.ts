@@ -83,3 +83,6 @@ export function api(): Promise<Api> {
 }
 
 export const modoDemonstracao = !base;
+
+/** Protocolo do caso de exemplo (docs/exemplos/cartao-R03.json), aberto só no modo demonstração. */
+export const PROTOCOLO_EXEMPLO = 'DCM-2026-7K3Q-9XHM';

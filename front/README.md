@@ -1,6 +1,6 @@
 # front/
 
-Telas do dCyberMatrix: chat guiado, Cartão do Incidente, acompanhamento por protocolo e Assess (maturidade). Vite + TypeScript, sem framework, seguindo `docs/design.md` e as telas de referência de `design/telas/`. Contrato da API em `docs/api.md`.
+Telas do dCyberMatrix: painel, Assess (diagnóstico e maturidade), Guide (plano de ação) e Chat (relatar incidente, histórico, Cartão do Incidente e acompanhamento). Vite + TypeScript, sem framework. O layout e a navegação seguem `design/prototipo/prototipo-v1.html`: barra lateral com os módulos e área de trabalho ao lado. Estilo de `design/tokens.css` e `design/componentes.css`, com o que é só do front em `src/estilo.css`; regras em `docs/design.md`. Contrato da API em `docs/api.md`.
 
 ## Rodar
 
@@ -22,12 +22,20 @@ Para usar o back de verdade, copie `.env.example` para `.env` e preencha `VITE_A
 
 ## Rotas
 
-| Caminho | Tela | API |
+| Caminho | Tela (barra lateral) | API |
 |---|---|---|
-| `/` | chat guiado | `POST /casos`, `GET /casos/{p}/andamento` |
+| `/` | Visão geral · Painel | `GET .../andamento` dos protocolos deste aparelho, `GET /assess/{codigo}` |
+| `/assess` | Assess · Diagnóstico | `GET /assess/questionario`, `POST /assess`, `PATCH /assess/{codigo}` |
+| `/assess/maturidade` e `/assess/maturidade/{codigo}` | Assess · Maturidade | `GET /assess/{codigo}` |
+| `/guide` e `/guide/{codigo}` | Guide · Plano de ação | `GET /assess/{codigo}` (campo `guide`) |
+| `/relatar` | Chat · Relatar incidente (relato, perguntas rápidas, análise) | `POST /casos`, `GET /casos/{p}/andamento` |
+| `/incidentes` | Chat · Incidentes (histórico e abrir por protocolo) | `GET /casos/{p}/andamento` |
 | `/caso/{protocolo}` | Cartão do Incidente | `GET /casos/{p}/cartao` |
-| `/acompanhar` e `/acompanhar/{protocolo}` | acompanhamento e marcações | `GET .../andamento`, `PUT .../acoes/{id}` |
-| `/maturidade` e `/maturidade/{codigo}` | Assess | `GET /assess/questionario`, `POST /assess`, `PATCH`/`GET /assess/{codigo}` |
+| `/acompanhar/{protocolo}` | Acompanhamento (checklist e prazos) | `GET .../andamento`, `PUT .../acoes/{id}` |
+
+O back não lista casos: o histórico e o painel usam os protocolos guardados no `localStorage` deste aparelho. Endereços antigos redirecionam: `/acompanhar` → `/incidentes`, `/maturidade` → `/assess`, `/maturidade/{codigo}` → `/assess/maturidade/{codigo}`, `/guia` → `/guide`.
+
+Telas do protótipo que ficam para depois, porque o back ainda não tem o que mostrar: entrar e cadastro, políticas, assistente, documentos, base normativa, organização e assinatura.
 
 No modo demonstração, o protocolo dos exemplos (`DCM-2026-7K3Q-9XHM`) abre o caso R03 com 4 ações já feitas.
 
@@ -41,6 +49,6 @@ No modo demonstração, o protocolo dos exemplos (`DCM-2026-7K3Q-9XHM`) abre o c
 
 ## Pendências
 
-- Perguntas e textos definitivos do chat, consentimento e limites: `conteudo/chatbot/` (hoje estão em `src/paginas/chat.ts`, marcados `TODO(brunno)`; `versao_texto` do consentimento é `1.0.0` provisória).
+- Perguntas e textos definitivos do chat, consentimento e limites: `conteudo/chatbot/` (hoje estão em `src/paginas/relatar.ts`, marcados `TODO(brunno)`; `versao_texto` do consentimento é `1.0.0` provisória).
 - F0 com ou sem número: hoje mostra o rótulo e o número em texto secundário (dúvida 3 de `docs/progresso-conteudo.md`).
 - Esclarecimento do caso inconclusivo (`POST .../esclarecimento`, seção 3.8 de `docs/api.md`): o cartão mostra a pergunta e sugere novo relato.
