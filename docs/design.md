@@ -1,6 +1,10 @@
 # Guia de design (v1)
 
-Identidade visual do dCyberMatrix e regras para o front implementar as telas sem reinventar nada. Situação: **proposta** (25/11/2026). Diagnóstico do protótipo em `docs/diagnostico-visual.md`; decisões e dúvidas em `docs/progresso-design.md`.
+Identidade visual do dCyberMatrix e regras para o front implementar as telas sem reinventar nada. Situação: **proposta** (25/11/2026; referência de layout atualizada em 01/12/2026).
+
+> **Referência de layout:** `design/prototipo/prototipo-v1.html`. O dCyberMatrix é um produto só: Chat, Assess e Guide ficam na mesma barra lateral, com a área de trabalho ao lado. As telas e a navegação do front seguem esse protótipo. As antigas telas de referência de página única (`design/telas/`) foram para `design/_revisar/telas-referencia/` e não devem ser usadas como modelo de tela.
+
+ Diagnóstico do protótipo em `docs/diagnostico-visual.md`; decisões e dúvidas em `docs/progresso-design.md`.
 
 ## 1. Princípios
 
@@ -37,7 +41,7 @@ Arquivos em `design/`:
 | `componentes.css` | Base mínima + componentes com prefixo `dc-`. Depende de `tokens.css` |
 | `tema.js` | Troca de tema (opcional). Prioridade: `?tema=` na URL > escolha salva > sistema |
 | `componentes.html` | Catálogo de componentes, com o nome da classe acima de cada exemplo |
-| `telas/*.html` | Telas de referência: `chat`, `incidente`, `acompanhamento`, `assess` |
+| `prototipo/prototipo-v1.html` | Layout, navegação e telas do produto (painel, Chat, Assess, Guide, cartão e acompanhamento) |
 
 **Vite sem framework:**
 
@@ -72,10 +76,10 @@ Sem a conexão com o Google Fonts, as pilhas caem para Georgia, Segoe UI e Conso
 ```bash
 cd design/_ferramentas
 npm ci
-npm run verificar   # contraste dos tokens + autoteste + validação de 20 combinações
+npm run verificar   # contraste dos tokens + autoteste + validação do catálogo (4 combinações)
 ```
 
-`contraste.mjs` falha abaixo de 4,5:1 (texto) e 3:1 (texto grande, bordas de controle, foco e marcas). `validar.mjs` falha com rolagem horizontal, conteúdo cortado, alvo menor que 44 px, foco invisível, ícone sem `aria-hidden` ou nome, botão sem nome, mais de um `h1` ou erro de JavaScript, e regrava as capturas em `design/capturas/depois/`.
+`contraste.mjs` falha abaixo de 4,5:1 (texto) e 3:1 (texto grande, bordas de controle, foco e marcas). `validar.mjs` falha com rolagem horizontal, conteúdo cortado, alvo menor que 44 px, foco invisível, ícone sem `aria-hidden` ou nome, botão sem nome, mais de um `h1` ou erro de JavaScript, e regrava as capturas do catálogo em `design/capturas/depois/`.
 
 ## 4. O que evitar
 

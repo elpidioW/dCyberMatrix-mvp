@@ -9,8 +9,8 @@ Branch `feat/design-v1`. Responsável: Brunno. Entrega em `design/`; nada em `fr
 | E0 — Diagnóstico | ☑ | `docs: diagnóstico visual` | Ler `docs/diagnostico-visual.md`; abrir `design/capturas/antes/` | — |
 | E1 — Tokens | ☑ | `feat(design): tokens e verificação de contraste` | `cd design/_ferramentas && npm ci && npm run contraste` (86 pares, sai com 1 se algum falhar) | — |
 | E2 — Componentes | ☑ | `feat(design): componentes` | Abrir `design/componentes.html` no navegador; botão "Tema escuro" no topo | — |
-| E3 — Telas | ☑ | `feat(design): telas de referência` | Abrir `design/telas/chat.html` e seguir os links do rodapé (incidente, acompanhamento, Assess) | Textos de consentimento e de limites definitivos (`conteudo/chatbot/`, demanda de 01–03/12) |
-| E4 — Validação | ☑ | `test(design): validação` | `cd design/_ferramentas && npm run verificar` (contraste + autoteste com defeitos injetados + 20 combinações página × tema × largura); capturas em `design/capturas/depois/` | — |
+| E3 — Telas | ☑ (substituído pelo protótipo, D26) | `feat(design): telas de referência` | Telas antigas em `design/_revisar/telas-referencia/`; a referência atual é `design/prototipo/prototipo-v1.html` | Textos de consentimento e de limites definitivos (`conteudo/chatbot/`, demanda de 01–03/12) |
+| E4 — Validação | ☑ | `test(design): validação` | `cd design/_ferramentas && npm run verificar` (contraste + autoteste com defeitos injetados + catálogo em 2 temas × 2 larguras); capturas em `design/capturas/depois/` | — |
 | E5 — Fechamento | ☑ | `docs: guia de design` | Ler `docs/design.md` e `design/README.md` | Decisões da equipe (seção "Dúvidas para o Brunno") |
 | E6 — Protótipo repaginado e imagens de apresentação | ☑ | `feat(design): protótipo com a identidade v1 e imagens de apresentação` | Abrir `design/prototipo/prototipo-v1.html`; ver `design/apresentacao/imagens/` (17 PNG 1920×1080, todas do protótipo); regerar com `npm run apresentacao` | — |
 
@@ -43,6 +43,7 @@ Branch `feat/design-v1`. Responsável: Brunno. Entrega em `design/`; nada em `fr
 | D23 | Imagens de apresentação geradas por script (`gerar-apresentacao.mjs`) a partir do protótipo, em PNG 1920×1080 com legenda | Regeráveis depois de qualquer mudança; captura em densidade 2× para o texto ficar nítido no projetor; 4,7 MB no total |
 | D25 | Produto único: Assess, Guide e Chat são módulos da mesma ferramenta, e o layout de referência para apresentar é o do protótipo | Definição da equipe desde o início. A primeira versão das imagens (layout das telas de referência) foi para `design/_revisar/apresentacao-telas-v1/` |
 | D24 | O marcador da régua do score termina logo abaixo da faixa | Em 96 a linha cortava o número "100" da régua |
+| D26 | As telas de referência (`design/telas/`) e as capturas delas foram para `design/_revisar/telas-referencia/`; o layout de referência do front passa a ser só `design/prototipo/prototipo-v1.html`, e `validar.mjs` valida só o catálogo | Consequência de D25: as telas de página única eram um segundo layout e estavam sendo usadas como modelo do front (PR #7). `tokens.css`, `componentes.css` e `tema.js` continuam valendo |
 
 ## Dúvidas para o Brunno
 
@@ -57,7 +58,7 @@ Sigo com a opção marcada em cada uma; onde ela aparece no código há um `TODO
 
 ## Antes × depois
 
-Capturas em `design/capturas/antes/` (protótipo, PNG) e `design/capturas/depois/` (design v1, JPEG), nomes `<tela>_<tema>_<largura>`.
+Capturas em `design/capturas/antes/` (protótipo, PNG), `design/capturas/depois/` (catálogo, JPEG) e, das telas antigas, `design/_revisar/telas-referencia/capturas/`, nomes `<tela>_<tema>_<largura>`. O antes × depois do protótipo inteiro é a imagem `design/apresentacao/imagens/17_antes-depois.png`. A tabela abaixo é histórica (telas de referência, D26).
 
 | Antes (protótipo) | Depois (design v1) | O que mudou |
 |---|---|---|

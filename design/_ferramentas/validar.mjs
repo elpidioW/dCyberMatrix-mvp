@@ -1,4 +1,4 @@
-// Validação das telas de referência e capturas "depois".
+// Validação do catálogo de componentes e capturas "depois".
 // Para cada página × tema (claro/escuro) × largura (390/1440):
 //   1. nada cortado: documento sem rolagem horizontal (scrollWidth > clientWidth)
 //      e nenhum elemento com overflow oculto cortando conteúdo;
@@ -22,10 +22,6 @@ const saida = path.join(design, "capturas", "depois");
 
 const PAGINAS = [
   ["componentes", "componentes.html"],
-  ["chat", "telas/chat.html"],
-  ["incidente", "telas/incidente.html"],
-  ["acompanhamento", "telas/acompanhamento.html"],
-  ["assess", "telas/assess.html"],
 ];
 const TEMAS = [["claro", "light"], ["escuro", "dark"]];
 const LARGURAS = [390, 1440];
