@@ -22,10 +22,11 @@ const ROTAS: Rota[] = [
   { padrao: /^\/caso\/([^/]+)$/, nomes: ['protocolo'], pagina: paginaIncidente, secao: 'acompanhar' },
   { padrao: /^\/acompanhar(?:\/([^/]+))?$/, nomes: ['protocolo'], pagina: paginaAcompanhamento, secao: 'acompanhar' },
   { padrao: /^\/assess$/, nomes: [], pagina: paginaAssess, secao: 'assess' },
-  // Endereços antigos: /maturidade virou /assess e o resultado fica no Guide.
+  // Endereços antigos: /maturidade virou /assess e o resultado fica no Guide (/guide; /guia também redireciona).
   { padrao: /^\/maturidade$/, nomes: [], pagina: () => queueMicrotask(() => navegar(`/assess${location.search}`, true)), secao: 'assess' },
-  { padrao: /^\/maturidade\/([^/]+)$/, nomes: ['codigo'], pagina: (_m, p) => queueMicrotask(() => navegar(`/guia/${encodeURIComponent(p.codigo)}`, true)), secao: 'guia' },
-  { padrao: /^\/guia(?:\/([^/]+))?$/, nomes: ['codigo'], pagina: paginaGuia, secao: 'guia' },
+  { padrao: /^\/maturidade\/([^/]+)$/, nomes: ['codigo'], pagina: (_m, p) => queueMicrotask(() => navegar(`/guide/${encodeURIComponent(p.codigo)}`, true)), secao: 'guia' },
+  { padrao: /^\/guia(?:\/([^/]+))?$/, nomes: ['codigo'], pagina: (_m, p) => queueMicrotask(() => navegar(p.codigo ? `/guide/${encodeURIComponent(p.codigo)}` : '/guide', true)), secao: 'guia' },
+  { padrao: /^\/guide(?:\/([^/]+))?$/, nomes: ['codigo'], pagina: paginaGuia, secao: 'guia' },
 ];
 
 const SIMBOLO = `<svg class="dc-marca__simbolo" viewBox="0 0 28 28" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.5"><rect x="1.75" y="1.75" width="6.5" height="6.5"/><rect x="10.75" y="1.75" width="6.5" height="6.5"/><rect x="19.75" y="1.75" width="6.5" height="6.5"/><rect x="1.75" y="10.75" width="6.5" height="6.5"/><rect x="10.75" y="10.75" width="6.5" height="6.5"/><rect x="1.75" y="19.75" width="6.5" height="6.5"/><rect x="10.75" y="19.75" width="6.5" height="6.5"/><rect x="19.75" y="19.75" width="6.5" height="6.5"/></g><rect x="19" y="10" width="8" height="8" style="fill:var(--cor-acento)"/></svg>`;
@@ -44,7 +45,7 @@ ${modoDemonstracao ? '<div class="dc-faixa-exemplo"><div class="dc-pagina">Modo 
       <a href="/" data-secao="relatar">Chat</a>
       <a href="/acompanhar" data-secao="acompanhar">Acompanhar</a>
       <a href="/assess" data-secao="assess">Assess</a>
-      <a href="/guia" data-secao="guia">Guide</a>
+      <a href="/guide" data-secao="guia">Guide</a>
     </nav>
     <button class="dc-tema" type="button" data-alternar-tema aria-pressed="false">
       <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.5" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M8 1.5a6.5 6.5 0 0 1 0 13z" fill="currentColor"/></svg>

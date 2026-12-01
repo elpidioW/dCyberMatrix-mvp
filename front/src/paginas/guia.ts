@@ -178,7 +178,7 @@ export const paginaGuia: Pagina = (main, params) => {
     return;
   }
   // Abre a última avaliação deste aparelho e deixa o código no endereço, para poder compartilhar.
-  if (!params.codigo) history.replaceState(null, '', `/guia/${encodeURIComponent(codigo)}`);
+  if (!params.codigo) history.replaceState(null, '', `/guide/${encodeURIComponent(codigo)}`);
 
   const aoClicar = (ev: MouseEvent) => {
     if ((ev.target as Element).closest('[data-imprimir]')) window.print();

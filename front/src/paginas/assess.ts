@@ -1,6 +1,6 @@
 // Assess, questionário de maturidade de segurança (design/telas/assess.html):
 // GET /assess/questionario, POST /assess (camada 1), PATCH /assess/{codigo} (camada 2).
-// O resultado fica em /guia (paginas/guia.ts).
+// O resultado fica em /guide (paginas/guia.ts).
 import { api, ErroDaApi } from '../api/cliente';
 import type { PerguntaAssess, Questionario, RespostaAssess } from '../api/tipos';
 import { navegar, type Pagina } from '../rotas';
@@ -50,7 +50,7 @@ export const paginaAssess: Pagina = (main) => {
       <p class="dc-leitura">Responda pelo que acontece hoje, não pelo que deveria acontecer. "Não sei" também é resposta: vira um item para verificar com quem cuida da TI.</p>
       <div class="dc-linha">
         <button class="dc-botao" type="button" data-comecar>Começar</button>
-        ${ultima && !novo ? `<a class="dc-botao dc-botao--secundario" href="/guia/${encodeURIComponent(ultima)}">Ver o último resultado no Guide</a>` : ''}
+        ${ultima && !novo ? `<a class="dc-botao dc-botao--secundario" href="/guide/${encodeURIComponent(ultima)}">Ver o último resultado no Guide</a>` : ''}
       </div>
     </div>
     <div class="dc-limites" style="border-top-color: var(--cor-acento)">
@@ -153,13 +153,13 @@ export const paginaAssess: Pagina = (main) => {
   <p class="dc-lead">O resultado passou de 40%, então vale seguir para o ${TIER2}: mais ${q!.camadas[1].perguntas.length} perguntas, cerca de ${q!.camadas[1].tempo_estimado_min} minutos. O resultado fica mais preciso.</p>
   <div class="dc-linha">
     <button class="dc-botao" type="button" data-camada2>Continuar com o ${TIER2}</button>
-    <a class="dc-botao dc-botao--secundario" href="/guia/${encodeURIComponent(r.codigo)}">Ver o resultado agora</a>
+    <a class="dc-botao dc-botao--secundario" href="/guide/${encodeURIComponent(r.codigo)}">Ver o resultado agora</a>
   </div>
 </div>`;
         main.querySelector<HTMLElement>('h1')?.focus();
         return;
       }
-      navegar(`/guia/${encodeURIComponent(r.codigo)}`, true);
+      navegar(`/guide/${encodeURIComponent(r.codigo)}`, true);
     } catch (e) {
       if (!ativo) return;
       const erro = main.querySelector<HTMLElement>('[data-erro]');
@@ -199,7 +199,7 @@ export const paginaAssess: Pagina = (main) => {
     if (alvo.closest('[data-voltar]')) {
       if (indice === 0) {
         if (camada === 1) introducao();
-        else navegar(`/guia/${encodeURIComponent(codigoAtual)}`, true);
+        else navegar(`/guide/${encodeURIComponent(codigoAtual)}`, true);
       } else {
         indice -= 1;
         desenharPergunta();
