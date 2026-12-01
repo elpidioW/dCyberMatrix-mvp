@@ -47,6 +47,8 @@ No modo demonstração, o protocolo dos exemplos (`DCM-2026-7K3Q-9XHM`) abre o c
 4. **Environment Variables:** `VITE_API_URL` com a URL do back. Sem ela, o site publicado fica em modo demonstração.
 5. Depois do deploy, coloque a URL do Vercel em `ORIGEM_FRONT` no back.
 
+O projeto está no plano Hobby, que só aceita o dono da conta. Um deploy de produção cujo commit (inclusive o de merge) foi feito por outra pessoa fica **Blocked**. Por isso, quem faz merge na `main` é o dono do projeto no Vercel; os demais abrem PR.
+
 ## Pendências
 
 - Perguntas e textos definitivos do chat, consentimento e limites: `conteudo/chatbot/` (hoje estão em `src/paginas/relatar.ts`, marcados `TODO(brunno)`; `versao_texto` do consentimento é `1.0.0` provisória).
