@@ -73,8 +73,9 @@ Legenda: ☐ a fazer · ◐ em andamento · ☑ feito · ⚠ depende de decisão
 | ☑ | Playbook Pix/boleto | 25/11 | `conteudo/playbooks/` |
 | ☑ | Catálogo completo de playbooks e ações de prevenção (com `catalogo_id`) | 27/11 | `conteudo/playbooks/` |
 | ☑ | Conjunto-ouro de 30 relatos (inclui casos sem ataque e inconclusivos) | 30/11 | `conteudo/conjunto-ouro/` |
-| ☐ | Conteúdo do chat guiado: perguntas fixas, orientações por família, textos de consentimento (`conteudo/chatbot/` só tem o README; os textos atuais do chat estão no próprio front) | 01–02/12 | `conteudo/chatbot/` |
-| ☐ | Texto de limites (orienta, não é parecer jurídico) | 03/12 | `conteudo/chatbot/` |
+| ☑ | Conteúdo do chat guiado: textos das telas, 6 perguntas fixas com condição de exibição, consentimento versionado (1.0.0) e resumo por estado e por família, com schema e validação contra o contrato do back | 01–02/12 (feito 01/12) | `conteudo/chatbot/` |
+| ☑ | Texto de limites (orienta, não é parecer jurídico; LIM-01 a LIM-06) | 03/12 (feito 01/12) | `conteudo/chatbot/limites.json` |
+| ⚠ | Consentimento: definir prazo de guarda do relato, como pedir exclusão e o artigo da LGPD da base legal (seções com `verificar: true`, que o chat ainda não mostra) | junto da revisão de segurança (05–06/12) | `conteudo/chatbot/consentimento.json` |
 | ☑ | Design visual v1 (tokens, componentes e telas de referência: chat, incidente, acompanhamento e Assess), com contraste AA e validação automatizados. Guia em `docs/design.md`; decisões da equipe pendentes em `docs/progresso-design.md` (símbolo, tipografia, F0). Protótipo web repaginado em `design/prototipo/` (com 3 casos fictícios) e 17 imagens de uso fictício em `design/apresentacao/imagens/` | 28/11 (feito 25/11) | `design/` |
 | ☑ | Referência de layout única: telas de página única (`design/telas/`) tiradas do repositório; o front segue `design/prototipo/prototipo-v1.html` (decisão D26 em `docs/progresso-design.md`) | 01/12 | `design/` |
 | ☑ | `design/_revisar/` e `design/_ferramentas/` fora do repositório (`.gitignore`), mantidos só localmente (D27) | 01/12 | `design/` |
