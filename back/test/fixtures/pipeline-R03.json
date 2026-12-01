@@ -1,0 +1,554 @@
+{
+  "analisar": {
+    "meta": {
+      "motor": "regras",
+      "avisos": [],
+      "modelo": null,
+      "tempo_ms": 0,
+      "taxonomia": "1.0.0"
+    },
+    "contrato": "0.1",
+    "deteccao": {
+      "sinais": [
+        {
+          "fonte": "regra",
+          "sinal": "pagamento feito",
+          "trecho": "paguei um boleto de 4"
+        },
+        {
+          "fonte": "regra",
+          "sinal": "alguém se passando por pessoa, empresa ou órgão de confiança",
+          "trecho": "800 hj umas 10h pro fornecedor de tinta, ele mandou mensagem de um numero novo dizendo q trocou de banco e q era pra usar o boleto novo"
+        },
+        {
+          "fonte": "regra",
+          "sinal": "pedido de senha, código, pagamento, instalação ou clique",
+          "trecho": "paguei um boleto de 4"
+        }
+      ],
+      "confianca": "0.78",
+      "resultado": "ameaca",
+      "origem_da_confianca": "heurística das regras (não calibrada)",
+      "incidente_confirmado": true
+    },
+    "perguntas": [],
+    "protocolo": "00000000-0000-4000-8000-000000000000",
+    "mascaramento": {
+      "tipos": [],
+      "aplicado": true
+    },
+    "classificacao": {
+      "tipo": "Phishing",
+      "estado": "classificado",
+      "estagio": "E4",
+      "familia": "F1",
+      "fatores": {
+        "A": 1,
+        "D": 0,
+        "E": 4,
+        "I": 3,
+        "U": 4
+      },
+      "abstencao": null,
+      "condicoes_piso": [
+        "perda_financeira_em_andamento"
+      ],
+      "dimensoes_impacto": [
+        "confidencialidade",
+        "financeiro"
+      ],
+      "tipos_identificados": [
+        {
+          "id": "1.2.5",
+          "papel": "vetor",
+          "situacao": "observado",
+          "evidencia": "800 hj umas 10h pro fornecedor de tinta, ele mandou mensagem de um numero novo dizendo q trocou de banco e q era pra usar o boleto novo"
+        },
+        {
+          "id": "1.2.7",
+          "papel": "vetor",
+          "situacao": "observado",
+          "evidencia": "paguei um boleto de 4"
+        }
+      ]
+    },
+    "relato_mascarado": "paguei um boleto de 4.800 hj umas 10h pro fornecedor de tinta, ele mandou mensagem de um numero novo dizendo q trocou de banco e q era pra usar o boleto novo. agora a tarde o vendedor de verdade me ligou cobrando e disse que nao mandou nada disso!! o boleto ta no nome de uma pessoa que eu nunca vi. somos uma loja pequena, 9 funcionarios"
+  },
+  "recomendar": {
+    "meta": {
+      "base": "0.3",
+      "modo": "regras",
+      "motor": "regras",
+      "avisos": [],
+      "modelo": null,
+      "catalogo": "1.0.0",
+      "tempo_ms": 7,
+      "embeddings": null
+    },
+    "acoes": [
+      {
+        "apoio": [],
+        "ordem": 1,
+        "prazo": "Agora",
+        "texto": "Fale com o seu banco pelo canal oficial (número no verso do cartão ou dentro do aplicativo), diga que foi fraude, peça a contestação e o bloqueio possível, e anote o protocolo.",
+        "normas": [],
+        "origem": "regra",
+        "porque": "O banco é quem pode tentar reter ou contestar o valor. Fora do Pix, não há mecanismo de devolução equivalente conhecido [verificar].",
+        "condicao": "Se o pagamento foi por boleto, transferência ou cartão, ou se a opção de contestar não apareceu no aplicativo.",
+        "horizonte": "contingencia",
+        "verificar": true,
+        "catalogo_id": "PIX-C03",
+        "irreversivel": false,
+        "quem_executa": "Titular da conta que pagou",
+        "justificativa": null,
+        "como_verificar": "Número de protocolo, data e hora anotados",
+        "condicao_avaliada": null
+      },
+      {
+        "apoio": [],
+        "ordem": 2,
+        "prazo": "Agora",
+        "texto": "Pare de pagar e de responder a quem pediu o pagamento. Não apague a conversa nem bloqueie o contato ainda.",
+        "normas": [],
+        "origem": "regra",
+        "porque": "Golpes de pagamento costumam pedir um segundo valor; a conversa é evidência.",
+        "condicao": null,
+        "horizonte": "contingencia",
+        "verificar": false,
+        "catalogo_id": "PIX-C01",
+        "irreversivel": false,
+        "quem_executa": "Quem fez o pagamento",
+        "justificativa": null,
+        "como_verificar": "Nenhum novo pagamento feito; conversa intacta",
+        "condicao_avaliada": null
+      },
+      {
+        "apoio": [],
+        "ordem": 3,
+        "prazo": "Na primeira hora",
+        "texto": "Guarde as provas: comprovante do pagamento, o boleto (arquivo original), prints da conversa mostrando número e horário, e o e-mail original (sem encaminhar).",
+        "normas": [],
+        "origem": "regra",
+        "porque": "Sem evidência não há contestação nem boletim de ocorrência consistentes.",
+        "condicao": null,
+        "horizonte": "contingencia",
+        "verificar": false,
+        "catalogo_id": "PIX-C04",
+        "irreversivel": false,
+        "quem_executa": "Quem fez o pagamento",
+        "justificativa": null,
+        "como_verificar": "Arquivos salvos em uma pasta e copiados para outro lugar",
+        "condicao_avaliada": null
+      },
+      {
+        "apoio": [],
+        "ordem": 4,
+        "prazo": "Agora",
+        "texto": "Tire o aparelho da internet (Wi-Fi e dados), avise o banco na mesma ligação ou atendimento em que contestou o pagamento e, por outro aparelho, troque a senha do banco e do e-mail.",
+        "normas": [],
+        "origem": "regra",
+        "porque": "O golpista pode continuar com acesso à conta ou ao aparelho.",
+        "condicao": "Só se a pessoa informou senha ou código, ou instalou algum aplicativo a pedido de quem ligou ou escreveu.",
+        "horizonte": "contingencia",
+        "verificar": false,
+        "catalogo_id": "PIX-C05",
+        "irreversivel": false,
+        "quem_executa": "Quem informou os dados",
+        "justificativa": null,
+        "como_verificar": "Aparelho sem conexão; senhas trocadas por outro aparelho; banco avisado",
+        "condicao_avaliada": null
+      },
+      {
+        "apoio": [],
+        "ordem": 5,
+        "prazo": "Até 24 h",
+        "texto": "Registre boletim de ocorrência (delegacia ou delegacia virtual do seu estado) com os comprovantes.",
+        "normas": [
+          "CP-ART171-P2A"
+        ],
+        "origem": "regra",
+        "porque": "Formaliza o crime (CP art. 171, § 2º-A) e costuma ser pedido pelo banco na análise.",
+        "condicao": null,
+        "horizonte": "intervencao",
+        "verificar": true,
+        "catalogo_id": "PIX-I01",
+        "irreversivel": false,
+        "quem_executa": "Responsável pela empresa",
+        "justificativa": null,
+        "como_verificar": "Número do boletim anotado",
+        "condicao_avaliada": null
+      },
+      {
+        "apoio": [],
+        "ordem": 6,
+        "prazo": "Até 24 h",
+        "texto": "Confirme com o fornecedor ou a pessoa verdadeira, por um telefone que você já tinha, se a cobrança era deles. Avise que alguém está usando o nome deles.",
+        "normas": [],
+        "origem": "regra",
+        "porque": "Confirma a fraude, evita novos pagamentos e esclarece que a dívida original pode continuar em aberto.",
+        "condicao": null,
+        "horizonte": "intervencao",
+        "verificar": false,
+        "catalogo_id": "PIX-I02",
+        "irreversivel": false,
+        "quem_executa": "Financeiro ou responsável",
+        "justificativa": null,
+        "como_verificar": "Contato feito por canal conhecido; resposta anotada",
+        "condicao_avaliada": null
+      },
+      {
+        "apoio": [],
+        "ordem": 7,
+        "prazo": "Até 24 h",
+        "texto": "Verifique se o e-mail ou o aplicativo de mensagens da empresa foi invadido: acessos recentes, aparelhos conectados e regras de encaminhamento de e-mail. Se houver sinal, siga também o plano para senha exposta ou conta invadida.",
+        "normas": [],
+        "origem": "regra",
+        "porque": "Em golpe de falso fornecedor, a conversa verdadeira pode ter sido lida ou alterada por um invasor.",
+        "condicao": null,
+        "horizonte": "intervencao",
+        "verificar": false,
+        "catalogo_id": "PIX-I03",
+        "irreversivel": false,
+        "quem_executa": "Responsável de TI ou dono da conta",
+        "justificativa": null,
+        "como_verificar": "Lista de acessos e de regras revisada; nada desconhecido, ou PB-SEN iniciado",
+        "condicao_avaliada": null
+      },
+      {
+        "apoio": [],
+        "ordem": 8,
+        "prazo": "Até 24 h",
+        "texto": "Avise quem paga contas na empresa que nenhum pagamento para aquele beneficiário ou conta até a confirmação.",
+        "normas": [],
+        "origem": "regra",
+        "porque": "Evita repetição do golpe por outro funcionário.",
+        "condicao": null,
+        "horizonte": "intervencao",
+        "verificar": false,
+        "catalogo_id": "PIX-I04",
+        "irreversivel": false,
+        "quem_executa": "Responsável pela empresa",
+        "justificativa": null,
+        "como_verificar": "Equipe avisada por escrito",
+        "condicao_avaliada": null
+      },
+      {
+        "apoio": [],
+        "ordem": 9,
+        "prazo": "Até 24 h",
+        "texto": "Entregue ao banco o número do boletim e as provas, se ele pedir, e acompanhe o protocolo.",
+        "normas": [],
+        "origem": "regra",
+        "porque": "Completa a análise da contestação.",
+        "condicao": null,
+        "horizonte": "intervencao",
+        "verificar": false,
+        "catalogo_id": "PIX-I05",
+        "irreversivel": false,
+        "quem_executa": "Titular da conta",
+        "justificativa": null,
+        "como_verificar": "Banco confirmou o recebimento",
+        "condicao_avaliada": null
+      },
+      {
+        "apoio": [],
+        "ordem": 10,
+        "prazo": "Conforme o prazo informado pelo banco",
+        "texto": "Acompanhe a resposta do banco. Sem resposta ou com negativa que você considere indevida, veja a lista de quando encaminhar.",
+        "normas": [],
+        "origem": "regra",
+        "porque": "A análise tem prazo, e a decisão é do banco, não da ferramenta.",
+        "condicao": null,
+        "horizonte": "depois",
+        "verificar": false,
+        "catalogo_id": "PIX-I06",
+        "irreversivel": false,
+        "quem_executa": "Titular da conta",
+        "justificativa": null,
+        "como_verificar": "Resposta registrada no checklist",
+        "condicao_avaliada": null
+      },
+      {
+        "apoio": [],
+        "ordem": 11,
+        "prazo": "Até 72 h",
+        "texto": "Avalie as obrigações da LGPD com o encarregado ou assessoria jurídica e siga também o plano para vazamento de dados.",
+        "normas": [
+          "LGPD-ART46"
+        ],
+        "origem": "regra",
+        "porque": "LGPD art. 46 \"pode se aplicar\".",
+        "condicao": "Só se dados de clientes ou funcionários foram usados ou expostos no golpe.",
+        "horizonte": "depois",
+        "verificar": false,
+        "catalogo_id": "PIX-I07",
+        "irreversivel": false,
+        "quem_executa": "Responsável pela empresa",
+        "justificativa": null,
+        "como_verificar": "Avaliação registrada",
+        "condicao_avaliada": null
+      },
+      {
+        "apoio": [],
+        "ordem": 12,
+        "prazo": "Até 72 h",
+        "texto": "Registre o caso: o que aconteceu, quando, o que foi feito e o resultado.",
+        "normas": [],
+        "origem": "regra",
+        "porque": "Serve de histórico, de lição aprendida e de registro de incidente.",
+        "condicao": null,
+        "horizonte": "depois",
+        "verificar": false,
+        "catalogo_id": "PIX-I08",
+        "irreversivel": false,
+        "quem_executa": "Responsável pela empresa",
+        "justificativa": null,
+        "como_verificar": "Registro salvo na pasta de incidentes",
+        "condicao_avaliada": null
+      },
+      {
+        "apoio": [],
+        "ordem": 13,
+        "prazo": null,
+        "texto": "Adotar a regra de dupla confirmação: toda conta bancária nova ou alterada é confirmada por telefone já cadastrado antes do pagamento.",
+        "normas": [],
+        "origem": "regra",
+        "porque": null,
+        "condicao": null,
+        "horizonte": "prevencao",
+        "verificar": false,
+        "catalogo_id": "PV-04",
+        "irreversivel": false,
+        "quem_executa": null,
+        "justificativa": null,
+        "como_verificar": "Regra escrita e conhecida por quem paga; pagamentos a contas novas têm registro da confirmação.",
+        "condicao_avaliada": null
+      },
+      {
+        "apoio": [],
+        "ordem": 14,
+        "prazo": null,
+        "texto": "Exigir duas pessoas (quem prepara e quem aprova) para pagamentos acima de um valor definido pela empresa.",
+        "normas": [],
+        "origem": "regra",
+        "porque": null,
+        "condicao": null,
+        "horizonte": "prevencao",
+        "verificar": false,
+        "catalogo_id": "PV-05",
+        "irreversivel": false,
+        "quem_executa": null,
+        "justificativa": null,
+        "como_verificar": "Perfil de aprovação configurado no banco ou conferência registrada.",
+        "condicao_avaliada": null
+      },
+      {
+        "apoio": [],
+        "ordem": 15,
+        "prazo": null,
+        "texto": "Fazer uma orientação curta para a equipe sobre golpes mais comuns (falso fornecedor, link falso, falso suporte) e repetir a cada 6 meses.",
+        "normas": [],
+        "origem": "regra",
+        "porque": null,
+        "condicao": null,
+        "horizonte": "prevencao",
+        "verificar": false,
+        "catalogo_id": "PV-13",
+        "irreversivel": false,
+        "quem_executa": null,
+        "justificativa": null,
+        "como_verificar": "Data e lista de presença da orientação registradas.",
+        "condicao_avaliada": null
+      },
+      {
+        "apoio": [],
+        "ordem": 16,
+        "prazo": null,
+        "texto": "Ativar a verificação em duas etapas no e-mail, banco, redes sociais e sistema de gestão, preferindo aplicativo autenticador a SMS.",
+        "normas": [],
+        "origem": "regra",
+        "porque": null,
+        "condicao": null,
+        "horizonte": "prevencao",
+        "verificar": false,
+        "catalogo_id": "PV-10",
+        "irreversivel": false,
+        "quem_executa": null,
+        "justificativa": null,
+        "como_verificar": "Tela de configuração de cada conta mostra a verificação em duas etapas ativa.",
+        "condicao_avaliada": null
+      }
+    ],
+    "contrato": "0.1",
+    "nao_faca": [
+      {
+        "texto": "Negociar com o golpista ou fazer novo pagamento para \"liberar\", \"estornar\" ou \"desbloquear\" o anterior.",
+        "catalogo_id": "PIX-N01"
+      },
+      {
+        "texto": "Pagar \"taxa de desbloqueio\", \"taxa de devolução\" ou serviço que promete recuperar o dinheiro.",
+        "catalogo_id": "PIX-N02"
+      },
+      {
+        "texto": "Informar senha, código recebido por SMS ou aplicativo, ou número do cartão a quem ligar ou escrever dizendo ser do banco, da polícia ou de um \"setor de devolução\".",
+        "catalogo_id": "PIX-N03"
+      },
+      {
+        "texto": "Instalar aplicativo de acesso remoto ou \"de segurança\" a pedido de quem entrou em contato.",
+        "catalogo_id": "PIX-N04"
+      },
+      {
+        "texto": "Clicar em link recebido para \"contestar o Pix\" ou \"acompanhar a devolução\".",
+        "catalogo_id": "PIX-N05"
+      },
+      {
+        "texto": "Apagar a conversa, o e-mail ou o boleto antes de salvar cópias.",
+        "catalogo_id": "PIX-N06"
+      },
+      {
+        "texto": "Fazer um Pix \"de teste\" ou devolver valores recebidos por transferência comum a pedido de desconhecido.",
+        "catalogo_id": "PIX-N07"
+      },
+      {
+        "texto": "Expor nome, telefone ou conta do suposto golpista em redes sociais, ou tentar invadir a conta dele.",
+        "catalogo_id": "PIX-N08"
+      },
+      {
+        "texto": "Revidar, invadir ou expor o suposto autor.",
+        "catalogo_id": "GER-N01"
+      },
+      {
+        "texto": "Destruir evidências (apagar mensagens, e-mails, arquivos ou registros).",
+        "catalogo_id": "GER-N02"
+      },
+      {
+        "texto": "Executar ação que não pode ser desfeita (formatar, apagar, reinstalar) sem confirmar antes.",
+        "catalogo_id": "GER-N03"
+      }
+    ],
+    "playbook": "PB-PIX-BOLETO",
+    "variante": null,
+    "escalonar": false,
+    "protocolo": "00000000-0000-4000-8000-000000000000",
+    "sinalizacoes": [],
+    "base_de_apoio": {
+      "aviso": "Apoio à revisão, não é enquadramento: vem de dicionários em rascunho, ligados por palavras-chave e não validados por jurista. Não exibir como norma aplicável.",
+      "leitura_complementar": [],
+      "sugestoes_por_semelhanca": [],
+      "referencias_instrucionais": []
+    },
+    "enquadramento": [
+      {
+        "nome": "LGPD, art. 46",
+        "selo": "pode_se_aplicar",
+        "motivo": "relacionada ao tipo de incidente; depende de fatos a confirmar",
+        "resumo": "Exige medidas técnicas e administrativas aptas a proteger dados pessoais contra acessos não autorizados e situações acidentais ou ilícitas.",
+        "trechos": [
+          {
+            "url": "https://www2.camara.leg.br/legin/fed/lei/2018/lei-13709-14-agosto-2018-787077-normaatualizada-pl.html",
+            "fonte": "LGPD",
+            "camada": "legal",
+            "doc_id": "BR-L02:Art. 46",
+            "idioma": "pt",
+            "origem": "norma citada pelo conteúdo curado",
+            "titulo": null,
+            "trecho": "Art. 46. Os agentes de tratamento devem adotar medidas de segurança, técnicas e administrativas aptas a proteger os dados pessoais de acessos não autorizados e de situações acidentais ou ilícitas de destruição, […] § 1º A autoridade nacional poderá dispor sobre padrões técnicos mínimos para tornar aplicável o disposto no caput deste artigo, considerados a natureza das informações tratadas, as características específi",
+            "credito": null,
+            "licenca": null,
+            "revisao": "pendente",
+            "dispositivo": "Art. 46"
+          }
+        ],
+        "norma_id": "LGPD-ART46",
+        "verificar": false,
+        "registro_id": "BR-L02:Art. 46"
+      },
+      {
+        "nome": "LGPD, art. 47",
+        "selo": "pode_se_aplicar",
+        "motivo": "relacionada ao tipo de incidente; depende de fatos a confirmar",
+        "resumo": "[verificar] Citado na matriz do protótipo para engenharia social; o conteúdo do artigo não está nos Referenciais.",
+        "trechos": [
+          {
+            "url": "https://www2.camara.leg.br/legin/fed/lei/2018/lei-13709-14-agosto-2018-787077-normaatualizada-pl.html",
+            "fonte": "LGPD",
+            "camada": "legal",
+            "doc_id": "BR-L02:Art. 47",
+            "idioma": "pt",
+            "origem": "norma citada pelo conteúdo curado",
+            "titulo": null,
+            "trecho": "Art. 47. Os agentes de tratamento ou qualquer outra pessoa que intervenha em uma das fases do tratamento obriga-se a garantir a segurança da informação prevista nesta Lei em relação aos dados pessoais, mesmo após o seu término.",
+            "credito": null,
+            "licenca": null,
+            "revisao": "pendente",
+            "dispositivo": "Art. 47"
+          }
+        ],
+        "norma_id": "LGPD-ART47",
+        "verificar": true,
+        "registro_id": "BR-L02:Art. 47"
+      },
+      {
+        "nome": "Código Penal, art. 171, § 2º-A (fraude eletrônica)",
+        "selo": "contexto",
+        "motivo": "ajuda a entender o caso; não gera obrigação direta para a empresa por si só",
+        "resumo": "[verificar] Os Referenciais citam a fraude eletrônica pela Lei 14.155/2021, mas não o dispositivo.",
+        "trechos": [
+          {
+            "url": "https://www2.camara.leg.br/legin/fed/declei/1940-1949/decreto-lei-2848-7-dezembro-1940-412868-normaatualizada-pe.html",
+            "fonte": "Código Penal",
+            "camada": "legal",
+            "doc_id": "BR-L07:Art. 171",
+            "idioma": "pt",
+            "origem": "norma citada pelo conteúdo curado",
+            "titulo": null,
+            "trecho": "Art. 171. Obter, para si ou para outrem, vantagem ilícita, em prejuízo alheio, induzindo ou mantendo alguém em erro, mediante artifício, ardil, ou qualquer outro meio fraudulento: Pena - reclusão, de 1 (um) a 5 […] § 2º Nas mesmas penas incorre quem: Disposição de coisa alheia como própria I - vende, permuta, dá em pagamento, em locação ou em garantia coisa alheia como própria; Alienação ou oneração fraudulenta de co",
+            "credito": null,
+            "licenca": null,
+            "revisao": "pendente",
+            "dispositivo": "Art. 171"
+          }
+        ],
+        "norma_id": "CP-ART171-P2A",
+        "verificar": true,
+        "registro_id": "BR-L07:Art. 171"
+      },
+      {
+        "nome": "Código Penal, art. 307 (falsa identidade)",
+        "selo": "contexto",
+        "motivo": "ajuda a entender o caso; não gera obrigação direta para a empresa por si só",
+        "resumo": "[verificar] Não consta dos Referenciais.",
+        "trechos": [],
+        "norma_id": "CP-ART307",
+        "verificar": true,
+        "registro_id": null
+      },
+      {
+        "nome": "Código Penal, art. 154-A (invasão de dispositivo informático)",
+        "selo": "contexto",
+        "motivo": "ajuda a entender o caso; não gera obrigação direta para a empresa por si só",
+        "resumo": "[verificar] Os Referenciais citam a tipificação pela Lei 12.737/2012, mas não o número do artigo.",
+        "trechos": [
+          {
+            "url": "https://www2.camara.leg.br/legin/fed/declei/1940-1949/decreto-lei-2848-7-dezembro-1940-412868-normaatualizada-pe.html",
+            "fonte": "Código Penal",
+            "camada": "legal",
+            "doc_id": "BR-L07:Art. 154-A",
+            "idioma": "pt",
+            "origem": "norma citada pelo conteúdo curado",
+            "titulo": null,
+            "trecho": "Art. 154-A. Invadir dispositivo informático de uso alheio, conectado ou não à rede de computadores, com o fim de obter, adulterar ou destruir dados ou informações sem autorização expressa ou tácita do usuário d […] § 1º Na mesma pena incorre quem produz, oferece, distribui, vende ou difunde dispositivo ou programa de computador com o intuito de permitir a prática da conduta definida no caput.",
+            "credito": null,
+            "licenca": null,
+            "revisao": "pendente",
+            "dispositivo": "Art. 154-A"
+          }
+        ],
+        "norma_id": "CP-ART154A",
+        "verificar": true,
+        "registro_id": "BR-L07:Art. 154-A"
+      }
+    ],
+    "motivo_do_plano": "gatilho do playbook PB-PIX-BOLETO (F1, E4)"
+  }
+}

@@ -8,7 +8,7 @@ const poolFalso = (bancoNoAr: boolean) =>
   ({ query: async () => (bancoNoAr ? { rows: [] } : Promise.reject(new Error('sem conexão'))) }) as unknown as Pool;
 
 const app = async (bancoNoAr = true, origemFront: string | null = 'http://localhost:5173') =>
-  criarApp({ pool: poolFalso(bancoNoAr), conteudo: await conteudoReal(), origemFront });
+  criarApp({ pool: poolFalso(bancoNoAr), conteudo: await conteudoReal(), origemFront, pipeline: null });
 
 describe('app', () => {
   it('GET /api/v1/saude responde ok com as versões do conteúdo', async () => {

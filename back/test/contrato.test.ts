@@ -15,8 +15,6 @@ const validador = (definicao: string) => {
 };
 
 const EXEMPLOS: Record<string, string> = {
-  'pipeline-pedido-': 'PedidoAnalise',
-  'pipeline-resposta-': 'RespostaAnalise',
   'cartao-': 'CartaoIncidente',
 };
 
@@ -34,22 +32,11 @@ describe('contrato do cartão', () => {
   });
 
   it.each([
-    ['família fora da taxonomia', (r: any) => { r.classificacao.familia = 'F9'; }],
-    ['confiança como número', (r: any) => { r.deteccao.confianca = 0.91; }],
-    ['fator acima de 4', (r: any) => { r.classificacao.fatores.I = 5; }],
-    ['classificado sem fatores', (r: any) => { r.classificacao.fatores = null; }],
-    ['classificado com abstenção', (r: any) => { r.classificacao.abstencao = { condicoes: ['A1'], hipoteses: [], pergunta: null }; }],
-    ['campo desconhecido', (r: any) => { r.score = 70; }],
-  ])('a resposta da pipeline recusa %s', (_nome, defeito) => {
-    const resposta = lerJson<any>('docs/exemplos/pipeline-resposta-R03.json');
-    defeito(resposta);
-    expect(validador('RespostaAnalise')(resposta)).toBe(false);
-  });
-
-  it.each([
     ['inconclusivo com score', (c: any) => { c.score = { valor: 10 }; }],
     ['inconclusivo com norma', (c: any) => { c.enquadramento = [{ norma_id: 'LGPD-ART46', titulo: 'x', situacao: 'aplica_se' }]; }],
     ['protocolo sequencial', (c: any) => { c.protocolo = 'DCM-2026-000123'; }],
+    ['situação de norma fora da lista', (c: any) => { c.estado = 'classificado'; c.enquadramento = [{ norma_id: 'LGPD-ART46', titulo: 'x', situacao: 'pode_se_aplicar' }]; }],
+    ['campo desconhecido', (c: any) => { c.extra = 1; }],
   ])('o cartão recusa %s', (_nome, defeito) => {
     const cartao = lerJson<any>('docs/exemplos/cartao-R28-inconclusivo.json');
     defeito(cartao);

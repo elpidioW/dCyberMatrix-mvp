@@ -78,6 +78,11 @@ export interface Acao {
   horizonte?: Horizonte | null;
   texto: string;
   porque?: string;
+  motivo?: string;
+  familias?: string[];
+  prazo?: string;
+  prazo_dias?: number;
+  esforco?: string;
   quem_executa?: string;
   como_verificar?: string;
   condicao?: string;
@@ -135,11 +140,18 @@ export interface Pergunta {
   admite_nao_se_aplica?: boolean;
   lacuna: { id: string; descricao: string };
   acoes: string[];
+  referencias?: Record<string, string>;
   versao: string;
 }
 
 export interface QuestionarioDoc extends Cabecalho {
-  camadas: { id: number; perguntas: string[] }[];
+  escala_resposta: {
+    niveis: { nivel: number; rotulo: string; nota: string }[];
+    nao_sei: { valor: 'nao_sei'; rotulo: string };
+    nao_se_aplica: { valor: 'nao_se_aplica'; rotulo: string };
+  };
+  niveis_maturidade_por_funcao: { nivel: string; minimo_percentual: number; maximo_percentual: number }[];
+  camadas: { id: number; nome: string; tempo_estimado_min: number; perguntas: string[]; regra: string }[];
   funcoes: { id: Funcao; nome: string }[];
   perguntas: Pergunta[];
 }

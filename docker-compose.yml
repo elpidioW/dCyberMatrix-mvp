@@ -24,6 +24,11 @@ services:
       DATABASE_URL: postgres://dcm:${BANCO_SENHA:-dcm}@banco:5432/dcm
       PORTA: "3000"
       ORIGEM_FRONT: ${ORIGEM_FRONT:-http://localhost:5173}
+      PIPELINE_URL: ${PIPELINE_URL:-}
+      LIMITE_CASOS_POR_HORA: ${LIMITE_CASOS_POR_HORA:-10}
+      LIMITE_CONSULTAS_POR_MINUTO: ${LIMITE_CONSULTAS_POR_MINUTO:-120}
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
     ports:
       - "127.0.0.1:${BACK_PORTA:-3100}:3000"
     depends_on:

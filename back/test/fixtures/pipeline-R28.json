@@ -1,0 +1,60 @@
+{
+  "analisar": {
+    "meta": {
+      "motor": "regras",
+      "avisos": [],
+      "modelo": null,
+      "tempo_ms": 0,
+      "taxonomia": "1.0.0"
+    },
+    "contrato": "0.1",
+    "deteccao": {
+      "sinais": [
+        {
+          "fonte": "regra",
+          "sinal": "transação não reconhecida",
+          "trecho": "recebi uma mensagem do banco falando de uma compra de 2.300 e pra ligar num numero se eu nao reconhecer"
+        },
+        {
+          "fonte": "regra",
+          "sinal": "alguém se passando por pessoa, empresa ou órgão de confiança",
+          "trecho": "recebi uma mensagem do banco falando de uma compra de 2"
+        }
+      ],
+      "confianca": "0.45",
+      "resultado": "inconclusivo",
+      "origem_da_confianca": "heurística das regras (não calibrada)",
+      "incidente_confirmado": null
+    },
+    "perguntas": [
+      {
+        "id": "T1",
+        "texto": "O que aconteceu depois: alguém clicou, informou senha ou código, instalou algo ou fez um pagamento?"
+      }
+    ],
+    "protocolo": "00000000-0000-4000-8000-000000000000",
+    "mascaramento": {
+      "tipos": [],
+      "aplicado": true
+    },
+    "classificacao": {
+      "tipo": null,
+      "estado": "inconclusivo",
+      "estagio": null,
+      "familia": null,
+      "fatores": null,
+      "abstencao": {
+        "condicoes": [
+          "A3"
+        ],
+        "hipoteses": [],
+        "pergunta_esclarecimento": "O que aconteceu depois: alguém clicou, informou senha ou código, instalou algo ou fez um pagamento?"
+      },
+      "condicoes_piso": [],
+      "dimensoes_impacto": [],
+      "tipos_identificados": []
+    },
+    "relato_mascarado": "recebi uma mensagem do banco falando de uma compra de 2.300 e pra ligar num numero se eu nao reconhecer. o q eu faço"
+  },
+  "recomendar": null
+}

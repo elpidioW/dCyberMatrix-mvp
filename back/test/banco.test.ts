@@ -26,7 +26,7 @@ describe.skipIf(!databaseUrl)('banco (DATABASE_URL_TESTE)', () => {
   });
 
   it('aplica as migrações uma vez só', async () => {
-    expect(await migrar(pool, MIGRACOES)).toEqual(['001_conteudo.sql']);
+    expect(await migrar(pool, MIGRACOES)).toEqual(['001_conteudo.sql', '002_casos.sql']);
     expect(await migrar(pool, MIGRACOES)).toEqual([]);
   });
 
