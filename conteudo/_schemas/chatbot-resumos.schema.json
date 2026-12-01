@@ -1,0 +1,53 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://dcybermatrix.local/schemas/chatbot-resumos.schema.json",
+  "title": "Resumo do fim do chat",
+  "description": "Frases curtas do fim do chat, antes do protocolo. A orientação completa fica no Cartão (catálogo); aqui não entra ação nova.",
+  "type": "object",
+  "allOf": [{"$ref": "comum.schema.json#/$defs/cabecalho"}],
+  "required": ["titulo", "rotulo_faca_agora", "estados", "familias"],
+  "additionalProperties": false,
+  "properties": {
+    "versao": true,
+    "atualizado_em": true,
+    "situacao": true,
+    "fonte": true,
+    "descricao": true,
+    "titulo": {"$ref": "comum.schema.json#/$defs/texto"},
+    "rotulo_faca_agora": {"$ref": "comum.schema.json#/$defs/texto"},
+    "estados": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["classificado", "sem_ameaca", "inconclusivo"],
+      "properties": {
+        "classificado": {"$ref": "#/$defs/frase"},
+        "sem_ameaca": {"$ref": "#/$defs/frase"},
+        "inconclusivo": {"$ref": "#/$defs/frase"}
+      }
+    },
+    "familias": {
+      "type": "array",
+      "minItems": 9,
+      "maxItems": 9,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["familia", "nome_simples", "frase", "fonte"],
+        "properties": {
+          "familia": {"$ref": "comum.schema.json#/$defs/familia"},
+          "nome_simples": {"$ref": "comum.schema.json#/$defs/texto"},
+          "frase": {"$ref": "comum.schema.json#/$defs/texto"},
+          "fonte": {"$ref": "comum.schema.json#/$defs/fonte"}
+        }
+      }
+    }
+  },
+  "$defs": {
+    "frase": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["frase"],
+      "properties": {"frase": {"$ref": "comum.schema.json#/$defs/texto"}}
+    }
+  }
+}
