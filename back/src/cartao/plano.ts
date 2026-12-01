@@ -46,7 +46,6 @@ const MAX_PREVENCAO = 4;
 const SO_CONTEXTO = ['CP-', 'LEI-', 'MARCO-CIVIL', 'DEC-', 'ANPD-RES4', 'ANPD-RES2'];
 const SO_COM_DADOS_PESSOAIS = ['LGPD-ART48', 'ANPD-RES15'];
 const SETORIAIS = new Set(['CMN-4893-2021', 'ANATEL-RES740-2020']);
-const PLAYBOOK_DOS_LIMITES_PADRAO = 'PB-PIX-BOLETO';
 
 const CONDICOES_DO_CHAT: Record<string, (r: RespostasChat) => boolean> = {
   'PIX-C05': (r) => r.pediu_senha_codigo_ou_app !== 'nao',
@@ -88,7 +87,7 @@ export class MontadorDePlano {
   }
 
   limitesPadrao(): string[] {
-    return this.playbooks.get(PLAYBOOK_DOS_LIMITES_PADRAO)?.limites.slice(0, 3) ?? [];
+    return this.conteudo.limites.itens.map((i) => i.texto);
   }
 
   inconclusivo(hipoteses: readonly string[]): PlanoMontado {

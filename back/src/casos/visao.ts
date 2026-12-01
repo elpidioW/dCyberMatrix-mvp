@@ -52,6 +52,7 @@ export function andamentoDoCaso(caso: Caso, acoes: Map<string, AcaoDoCaso>, even
     resumo: {
       titulo: cartao.titulo,
       estado_cartao: cartao.estado,
+      familia: cartao.classificacao?.familia.codigo ?? null,
       score: cartao.score?.valor ?? null,
       faixa: cartao.score?.faixa.id ?? null,
       faca_agora: facaAgora

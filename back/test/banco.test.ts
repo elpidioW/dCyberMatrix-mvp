@@ -33,7 +33,7 @@ describe.skipIf(!databaseUrl)('banco (DATABASE_URL_TESTE)', () => {
   it('carrega todo o conteúdo', async () => {
     const { conteudo } = carregado;
     const { alterados, linhas } = await semear(pool, carregado);
-    expect(alterados).toHaveLength(5);
+    expect(alterados).toHaveLength(6);
     expect(linhas).toEqual({
       familia: conteudo.taxonomia.familias.length,
       norma: conteudo.normas.normas.length,

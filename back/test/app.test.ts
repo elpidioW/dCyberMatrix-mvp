@@ -18,7 +18,7 @@ describe('app', () => {
       status: 'ok',
       banco: 'ok',
       pipeline: 'nao_configurada',
-      versoes_conteudo: { taxonomia: '1.0.0', regra_score: '1.0.0', catalogo: '1.0.0', normas: '1.0.0', questionario: '1.0.0' },
+      versoes_conteudo: { taxonomia: '1.0.0', regra_score: '1.0.0', catalogo: '1.0.0', normas: '1.0.0', questionario: '1.0.0', limites: '1.0.0' },
     });
   });
 

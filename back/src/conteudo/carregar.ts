@@ -86,5 +86,6 @@ export function versoesConteudo({ arquivos }: ConteudoCarregado) {
     catalogo: arquivos.catalogo.versao,
     normas: arquivos.normas.versao,
     questionario: arquivos.questionario.versao,
+    limites: arquivos.limites.versao,
   };
 }

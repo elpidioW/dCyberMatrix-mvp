@@ -102,7 +102,7 @@ O chat consulta esta rota a cada 3 s até `estado = concluido`, mostrando "Pode 
 Não existe estado de erro para o usuário. Se a pipeline falhar 3 vezes, o caso termina como **inconclusivo** com `abstencao.motivo = "analise_indisponivel"`, e o cartão mostra só as ações gerais seguras (GER-01 a GER-04). Ninguém fica sem orientação.
 
 Quando o caso está concluído, a resposta traz:
-- o `resumo` (título, score, faixa, "faça agora"), usado no fim do chat;
+- o `resumo` (título, estado do cartão, `familia` — código F0–F8 ou `null` no inconclusivo —, score, faixa, "faça agora"), usado no fim do chat; a `familia` escolhe a frase de `conteudo/chatbot/resumos.json`;
 - `proximo_prazo`, `progresso` e `linha_do_tempo`;
 - o `plano` resumido com as marcações.
 
@@ -224,4 +224,4 @@ Detalhe da regra em `docs/conteudo.md`, seção 4.
 1. Os ids de `tipo_relato` e de `respostas` são provisórios. Quando sair `conteudo/chatbot/`, o schema muda junto.
 2. Trocar o protocolo de exemplo das telas (`DCM-2026-000123`) pelo formato aleatório (seção 2).
 3. O back usa o mesmo mascaramento da pipeline (mesmos marcadores). Nomes só são mascarados quando vêm depois de "meu nome é", "me chamo" ou "aqui é o/a"; nomes soltos no texto passam. O texto do chat não deve prometer mascarar nomes.
-4. Os limites padrão (casos sem playbook ou inconclusivos) usam por enquanto as três primeiras frases dos limites do PB-PIX-BOLETO, até sair o texto de limites de `conteudo/chatbot/` (demanda de 03/12).
+4. Os limites dos casos sem playbook (inconclusivos, F0, F5, F6 e F8) vêm de `conteudo/chatbot/limites.json`; com playbook, valem os `limites` do próprio playbook.

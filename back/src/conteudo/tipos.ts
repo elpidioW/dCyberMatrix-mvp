@@ -156,12 +156,18 @@ export interface QuestionarioDoc extends Cabecalho {
   perguntas: Pergunta[];
 }
 
+export interface LimitesDoc extends Cabecalho {
+  titulo: string;
+  itens: { id: string; texto: string }[];
+}
+
 export interface Conteudo {
   taxonomia: TaxonomiaDoc;
   regraScore: RegraScoreDoc;
   normas: NormasDoc;
   catalogo: CatalogoDoc;
   questionario: QuestionarioDoc;
+  limites: LimitesDoc;
 }
 
 export const ARQUIVOS = {
@@ -170,4 +176,5 @@ export const ARQUIVOS = {
   normas: 'normas/normas.json',
   catalogo: 'playbooks/catalogo.json',
   questionario: 'assess/questionario.json',
+  limites: 'chatbot/limites.json',
 } as const satisfies Record<keyof Conteudo, string>;

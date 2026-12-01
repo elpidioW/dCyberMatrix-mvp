@@ -373,7 +373,8 @@
             "regra_score": {"type": "string"},
             "catalogo": {"type": "string"},
             "normas": {"type": "string"},
-            "questionario": {"type": "string"}
+            "questionario": {"type": "string"},
+            "limites": {"type": "string"}
           },
           "required": ["taxonomia", "regra_score", "catalogo", "normas", "questionario"],
           "additionalProperties": false
