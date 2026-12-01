@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>dCyberMatrix · Inteligência em Assistência e Recomendação em Cibersegurança</title>
+<meta name="description" content="Relate um golpe ou ataque digital sofrido pela sua empresa e receba o que fazer agora, por prazo.">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Public+Sans:wght@400..700&family=Source+Serif+4:opsz,wght@8..60,400..700&display=swap">
+<script>
+  // Aplica o tema salvo antes da pintura, para não piscar (mesma regra de design/tema.js).
+  (function () {
+    var t = new URLSearchParams(location.search).get('tema');
+    try { t = t || localStorage.getItem('dc-tema'); } catch (e) {}
+    if (t === 'claro' || t === 'escuro') document.documentElement.setAttribute('data-tema', t);
+  })();
+</script>
+</head>
+<body>
+<a class="dc-pular" href="#conteudo">Pular para o conteúdo</a>
+<div id="app"></div>
+<script type="module" src="/src/main.ts"></script>
+</body>
+</html>

@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 28 28" width="28" height="28" role="img" aria-labelledby="t">
+  <title id="t">dCyberMatrix (símbolo provisório)</title>
+  <!-- Placeholder: matriz 3 x 3 com uma célula marcada (o caso localizado na matriz).
+       Logo definitiva: decisão da equipe. -->
+  <g fill="none" stroke="#1c1a16" stroke-width="1.5">
+    <rect x="1.75" y="1.75" width="6.5" height="6.5"/>
+    <rect x="10.75" y="1.75" width="6.5" height="6.5"/>
+    <rect x="19.75" y="1.75" width="6.5" height="6.5"/>
+    <rect x="1.75" y="10.75" width="6.5" height="6.5"/>
+    <rect x="10.75" y="10.75" width="6.5" height="6.5"/>
+    <rect x="1.75" y="19.75" width="6.5" height="6.5"/>
+    <rect x="10.75" y="19.75" width="6.5" height="6.5"/>
+    <rect x="19.75" y="19.75" width="6.5" height="6.5"/>
+  </g>
+  <rect x="19" y="10" width="8" height="8" fill="#1f4f8a"/>
+</svg>
