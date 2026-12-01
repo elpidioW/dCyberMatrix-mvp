@@ -1,0 +1,51 @@
+{
+  "versao": "1.0.0",
+  "atualizado_em": "2026-12-01",
+  "situacao": "proposta",
+  "fonte": "docs/api.md 1.0.0 (29/11/2026), seções 1, 2 e 3.1 (o que o back grava, mascaramento, protocolo como chave de acesso)",
+  "descricao": "Texto de consentimento do chat. A versao deste arquivo é a versao_texto enviada em POST /api/v1/casos e gravada com o caso: mudou o texto, sobe a versão.",
+  "rotulo_caixa": "Li e concordo em guardar este relato, já mascarado, com o número do protocolo, para a análise e para eu poder voltar depois.",
+  "rotulo_ler": "Ler o que é guardado",
+  "titulo": "O que acontece com o seu relato",
+  "secoes": [
+    {
+      "id": "o_que_guardamos",
+      "titulo": "O que guardamos",
+      "texto": "O relato depois de mascarado (CPF, CNPJ, RG, cartão, e-mail, telefone e conta bancária viram marcadores), o tipo escolhido e as respostas das perguntas, ligados ao número do protocolo. O texto original, sem máscara, não é gravado.",
+      "fonte": "docs/api.md 1.0.0, seção 3.1 (campo relato)",
+      "verificar": false
+    },
+    {
+      "id": "para_que",
+      "titulo": "Para que usamos",
+      "texto": "Para classificar o tipo de ameaça, calcular a gravidade, montar o Cartão do Incidente e permitir que você volte ao caso com o protocolo.",
+      "fonte": "docs/api.md 1.0.0, seção 1",
+      "verificar": false
+    },
+    {
+      "id": "acesso",
+      "titulo": "Quem consegue ver",
+      "texto": "Não há login: quem tiver o número do protocolo consegue abrir o caso. Guarde o número com você e não o publique.",
+      "fonte": "docs/api.md 1.0.0, seção 2 (protocolo)",
+      "verificar": false
+    },
+    {
+      "id": "guarda",
+      "titulo": "Por quanto tempo",
+      "texto": "O prazo de guarda do relato e a forma de pedir a exclusão ainda serão definidos pela equipe [verificar].",
+      "fonte": "Sem fonte: nenhum documento do projeto define prazo de guarda nem rota de exclusão",
+      "verificar": true
+    },
+    {
+      "id": "base_legal",
+      "titulo": "Base legal",
+      "texto": "O relato só é guardado com o seu consentimento, dado nesta caixa, conforme a Lei Geral de Proteção de Dados (Lei nº 13.709/2018) [verificar: artigo e responsável pelo tratamento].",
+      "fonte": "Sem fonte para o artigo: a base de consentimento da LGPD não está em conteudo/normas/normas.json",
+      "verificar": true,
+      "versao": "1.0.0",
+      "atualizado_em": "2026-12-01"
+    }
+  ],
+  "recusa": "Sem o consentimento o relato não é guardado nem analisado. Se preferir não usar a ferramenta, procure direto o seu banco ou a delegacia.",
+  "verificar": true
+}

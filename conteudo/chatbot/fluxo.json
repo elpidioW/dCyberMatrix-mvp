@@ -1,0 +1,175 @@
+{
+  "versao": "1.0.0",
+  "atualizado_em": "2026-12-01",
+  "situacao": "proposta",
+  "fonte": "docs/api.md 1.0.0 (29/11/2026), seção 3.1; docs/contrato-cartao.json ($defs.tipoRelato e $defs.respostasGuiadas); orientação de 24/11 (chat guiado e determinístico); textos provisórios do front de 01/12 (front/src/paginas/relatar.ts), revisados",
+  "descricao": "Textos, opções e perguntas fixas do chat guiado. O chat só coleta e envia: não analisa. As perguntas fixas cobrem o que muda a orientação e o relato pode não dizer; as perguntas de esclarecimento de caso inconclusivo vêm da pipeline.",
+  "contrato": "docs/contrato-cartao.json 1.0.0",
+  "relato": {"minimo": 10, "maximo": 4000},
+  "telas": {
+    "relatar": {
+      "titulo": "O que aconteceu?",
+      "subtitulo": "Conte com as suas palavras. Depois vêm algumas perguntas rápidas, só sobre o que o relato não disser.",
+      "rotulo_perfil": "Quem foi atingido?",
+      "rotulo_tipo": "O que mais se parece com o que aconteceu?",
+      "rotulo_relato": "Relato",
+      "ajuda_relato": "Quando foi, por onde chegou, o que foi pedido e o que já foi feito. Não escreva senhas, códigos nem números de cartão.",
+      "contador": "{atual} de {maximo} caracteres.",
+      "botao": "Continuar"
+    },
+    "perguntas": {
+      "titulo_nenhuma": "Nenhuma pergunta a mais",
+      "titulo_uma": "Só mais uma pergunta",
+      "titulo_varias": "Só mais {total} perguntas",
+      "subtitulo": "Perguntamos apenas o que muda a orientação.",
+      "sem_perguntas": "O relato e o tipo escolhido já bastam para a análise.",
+      "progresso": "{respondidas} de {total} respondidas",
+      "botao_voltar": "Voltar ao relato",
+      "botao_enviar": "Enviar para análise",
+      "aviso_envio": "Depois do envio o relato não pode ser alterado."
+    },
+    "analise": {
+      "textos": {
+        "titulo_andamento": "Analisando o seu caso",
+        "titulo_concluida": "Análise concluída",
+        "subtitulo": "A análise é automática e costuma levar até 2 minutos. Você pode fechar esta página e voltar depois com o protocolo.",
+        "aguarde": "Aguarde, você não precisa fazer nada.",
+        "concluida_em": "Concluída às {hora}.",
+        "protocolo_rotulo": "Seu protocolo",
+        "protocolo_ajuda": "Anote ou salve este número: é com ele que você volta para ver o cartão e marcar o que já fez. Ele também fica em Incidentes, neste aparelho. Quem tiver o número consegue ver o caso, então não o publique.",
+        "proximos_passos": "Próximos passos",
+        "botao_cartao": "Abrir Cartão do Incidente",
+        "botao_acompanhar": "Acompanhar ações"
+      },
+      "etapas": [
+        {"id": "recebido", "texto": "Relato recebido e protocolo gerado"},
+        {"id": "fila", "texto": "Na fila de análise"},
+        {"id": "classificacao", "texto": "Dados pessoais mascarados e classificação da ameaça"},
+        {"id": "score", "texto": "Cálculo do score de risco e montagem do plano por prazo"},
+        {"id": "entrega", "texto": "Entrega do Cartão do Incidente"}
+      ],
+      "estados_etapa": {
+        "enviando": "Enviando",
+        "aguardando": "Aguardando",
+        "posicao": "Posição {posicao}",
+        "em_andamento": "Em andamento",
+        "concluida": "Concluída"
+      }
+    },
+    "erro": {
+      "titulo": "Não foi possível enviar",
+      "botao_tentar": "Tentar de novo",
+      "botao_voltar": "Voltar às perguntas",
+      "limite_excedido": "Muitos relatos enviados deste endereço na última hora. Tente de novo mais tarde.",
+      "inesperado": "Não foi possível enviar agora. Confira a conexão e tente de novo."
+    }
+  },
+  "laterais": [
+    {
+      "id": "privacidade",
+      "titulo": "Sua privacidade",
+      "texto": "CPF, CNPJ, RG, telefones, e-mails, cartões e números de conta são trocados por marcadores antes da análise. Só o relato mascarado fica guardado, junto do protocolo."
+    },
+    {
+      "id": "o_que_recebe",
+      "titulo": "O que você recebe",
+      "texto": "O tipo de ameaça, a gravidade de 0 a 100, as leis que podem se aplicar e o que fazer agora, em até 24 horas, em até 72 horas e para não se repetir."
+    }
+  ],
+  "validacao": {
+    "sem_perfil": "Escolha quem foi atingido.",
+    "sem_tipo": "Escolha o que mais se parece com o que aconteceu.",
+    "relato_curto": "Conte um pouco mais no relato (pelo menos {minimo} caracteres).",
+    "sem_consentimento": "Sem o consentimento o relato não pode ser guardado. Se preferir não usar a ferramenta, procure direto o seu banco ou a delegacia."
+  },
+  "perfis": [
+    {"valor": "empresa", "rotulo": "Minha empresa"},
+    {"valor": "pessoa_fisica", "rotulo": "Eu, como pessoa física"}
+  ],
+  "tipos_relato": [
+    {"valor": "pagamento", "rotulo": "Paguei algo que pode ser golpe"},
+    {"valor": "mensagem_suspeita", "rotulo": "Recebi uma mensagem ou ligação suspeita"},
+    {"valor": "conta_ou_senha", "rotulo": "Invadiram uma conta ou pegaram uma senha"},
+    {"valor": "arquivos_ou_computador", "rotulo": "Arquivos travados ou computador estranho"},
+    {"valor": "dados_expostos", "rotulo": "Dados de clientes ou da empresa vazaram"},
+    {"valor": "site", "rotulo": "O site foi alterado ou saiu do ar"},
+    {"valor": "ameaca_ou_extorsao", "rotulo": "Recebi ameaça ou pedido de resgate"},
+    {"valor": "outro", "rotulo": "Outra coisa"}
+  ],
+  "perguntas": [
+    {
+      "chave": "pagamento_feito",
+      "texto": "O pagamento já foi feito?",
+      "legenda": "Isso muda a primeira coisa a fazer.",
+      "porque": "Separa prevenção (ainda não pagou) de contingência (já pagou) e define o estágio E4; com pagamento feito, o playbook PB-PIX-BOLETO começa pela contestação no banco.",
+      "opcoes": [
+        {"valor": "sim", "rotulo": "Sim, já paguei"},
+        {"valor": "nao", "rotulo": "Ainda não"},
+        {"valor": "nao_sei", "rotulo": "Não sei"}
+      ],
+      "mostrar_se": {"tipo_relato": ["pagamento"]}
+    },
+    {
+      "chave": "quando",
+      "texto": "Quando foi o pagamento?",
+      "legenda": "Quanto antes o banco for avisado, maior a chance de bloquear o valor.",
+      "porque": "O tempo desde o pagamento ordena a urgência das primeiras ações do PB-PIX-BOLETO (horizonte de 30 minutos).",
+      "opcoes": [
+        {"valor": "menos_de_1h", "rotulo": "Há menos de 1 hora"},
+        {"valor": "hoje", "rotulo": "Hoje"},
+        {"valor": "ontem", "rotulo": "Ontem"},
+        {"valor": "esta_semana", "rotulo": "Nesta semana"},
+        {"valor": "mais_antigo", "rotulo": "Há mais tempo"},
+        {"valor": "nao_sei", "rotulo": "Não sei"}
+      ],
+      "mostrar_se": {"tipo_relato": ["pagamento"], "respostas": {"pagamento_feito": ["sim"]}}
+    },
+    {
+      "chave": "meio_pagamento",
+      "texto": "Como foi (ou seria) o pagamento?",
+      "porque": "Ação de um meio de pagamento só entra quando o meio é conhecido e é esse: a contestação pelo MED (PIX-C02) só vale para Pix (docs/conteudo.md, seção 4).",
+      "opcoes": [
+        {"valor": "pix", "rotulo": "Pix"},
+        {"valor": "boleto", "rotulo": "Boleto"},
+        {"valor": "transferencia", "rotulo": "Transferência"},
+        {"valor": "cartao", "rotulo": "Cartão"},
+        {"valor": "nao_sei", "rotulo": "Não sei"}
+      ],
+      "mostrar_se": {"tipo_relato": ["pagamento"]}
+    },
+    {
+      "chave": "pediu_senha_codigo_ou_app",
+      "texto": "Alguém pediu senha ou código, ou pediu para instalar algum aplicativo?",
+      "porque": "É um dos sinais da regra R8: com ele o caso nunca sai como F0, e o pedido de senha ou instalação aproxima o caso de F1, F2 ou F3.",
+      "opcoes": [
+        {"valor": "sim", "rotulo": "Sim"},
+        {"valor": "nao", "rotulo": "Não"},
+        {"valor": "nao_sei", "rotulo": "Não sei"}
+      ],
+      "mostrar_se": {"tipo_relato": ["pagamento", "mensagem_suspeita", "conta_ou_senha", "arquivos_ou_computador", "outro"]}
+    },
+    {
+      "chave": "canal_de_sempre",
+      "texto": "O contato veio do e-mail ou do número de mensagens que você já usava com essa pessoa ou empresa?",
+      "legenda": "Se veio do canal de sempre, a conta de alguém pode ter sido invadida.",
+      "porque": "Pedido vindo do canal conhecido sugere conta invadida (F3) ou e-mail comprometido, o que puxa as ações de verificação da conta (PIX-I03); contato novo aponta para quem se passa por outra pessoa (F1).",
+      "opcoes": [
+        {"valor": "sim", "rotulo": "Sim, do canal de sempre"},
+        {"valor": "nao", "rotulo": "Não, de um contato novo"},
+        {"valor": "nao_sei", "rotulo": "Não sei"}
+      ],
+      "mostrar_se": {"tipo_relato": ["pagamento", "mensagem_suspeita"]}
+    },
+    {
+      "chave": "dados_de_clientes",
+      "texto": "Dados de clientes ou de funcionários foram usados ou expostos?",
+      "porque": "Com dados pessoais de terceiros, a empresa pode ter obrigações da LGPD (enquadramento a conferir no Cartão) e entra o playbook PB-VAZ. Só faz sentido para empresa.",
+      "opcoes": [
+        {"valor": "sim", "rotulo": "Sim"},
+        {"valor": "nao", "rotulo": "Não"},
+        {"valor": "nao_sei", "rotulo": "Não sei"}
+      ],
+      "mostrar_se": {"perfil": ["empresa"]}
+    }
+  ]
+}
