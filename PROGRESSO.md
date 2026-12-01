@@ -53,7 +53,7 @@ Princípios: o modelo **não decide o número** (score e M saem de regra no back
 | Pasta | Conteúdo | Responsável |
 |---|---|---|
 | `conteudo/` | JSON versionado: taxonomia, regra do score, Assess, playbooks, catálogo, conjunto-ouro, textos do chatbot | Brunno (Assess com o Wallace) |
-| `design/` | Tokens visuais, componentes e telas de referência | Brunno |
+| `design/` | Tokens visuais, componentes e protótipo v1 (referência de layout) | Brunno |
 | `front/` | Telas: chat guiado, página do incidente (resultado por protocolo), acompanhamento e Assess | Brunno |
 | `back/` | API, banco, motor de score, fila | Kezer |
 | `pipeline/` | Classificadores e serviço HTTP | Jaime |
@@ -76,6 +76,7 @@ Legenda: ☐ a fazer · ◐ em andamento · ☑ feito · ⚠ depende de decisão
 | ☐ | Conteúdo do chat guiado: perguntas fixas, orientações por família, textos de consentimento | 01–02/12 | `conteudo/chatbot/` |
 | ☐ | Texto de limites (orienta, não é parecer jurídico) | 03/12 | `conteudo/chatbot/` |
 | ☑ | Design visual v1 (tokens, componentes e telas de referência: chat, incidente, acompanhamento e Assess), com contraste AA e validação automatizados. Guia em `docs/design.md`; decisões da equipe pendentes em `docs/progresso-design.md` (símbolo, tipografia, F0). Protótipo web repaginado em `design/prototipo/` (com 3 casos fictícios) e 17 imagens de uso fictício em `design/apresentacao/imagens/` | 28/11 (feito 25/11) | `design/` |
+| ☑ | Referência de layout única: telas de página única (`design/telas/`) movidas para `design/_revisar/telas-referencia/`; o front segue `design/prototipo/prototipo-v1.html` (decisão D26 em `docs/progresso-design.md`) | 01/12 | `design/` |
 | ☐ | **Front: chat guiado** (web). Ao fim da análise, o chat devolve só um resumo curto e o número do protocolo | 02/12 | `front/` |
 | ☐ | **Front: página do incidente** (resultado completo por protocolo: score, justificativa, ações e prazos) e acompanhamento | 02/12 | `front/` |
 | ☐ | **Front: telas do Assess** (formulário em camadas, resultado da maturidade) | 02/12 | `front/` |
