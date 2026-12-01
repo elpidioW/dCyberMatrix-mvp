@@ -25,3 +25,7 @@ id_rsa*
 # Logs e cobertura
 *.log
 .coverage
+
+# Material local do design (fica só na máquina de quem mantém o design)
+design/_revisar/
+design/_ferramentas/
