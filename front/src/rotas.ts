@@ -36,9 +36,9 @@ ${modoDemonstracao ? '<div class="dc-faixa-exemplo"><div class="dc-pagina">Modo 
       <span class="dc-marca__servico">Atendimento a golpes e ataques digitais</span>
     </a>
     <nav class="nav" aria-label="Principal">
-      <a href="/" data-secao="relatar">Relatar</a>
+      <a href="/" data-secao="relatar">Chat</a>
       <a href="/acompanhar" data-secao="acompanhar">Acompanhar</a>
-      <a href="/maturidade" data-secao="maturidade">Maturidade</a>
+      <a href="/maturidade" data-secao="maturidade">Assess</a>
     </nav>
     <button class="dc-tema" type="button" data-alternar-tema aria-pressed="false">
       <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.5" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M8 1.5a6.5 6.5 0 0 1 0 13z" fill="currentColor"/></svg>
