@@ -141,7 +141,7 @@ function porQue(c: Cartao): string {
   const notas = [`Pontos = nível × peso × 25. Soma: ${soma} = ${decimal(s.bruto)}.`];
   const motivoM = MOTIVO_M[s.M_origem.motivo] ?? s.M_origem.motivo;
   notas.push(
-    `Ajuste de maturidade (M) = ${decimal(s.M)}: ${motivoM}.${s.M_origem.motivo === 'sem_formulario' ? ' <a href="/maturidade">Responder agora</a> pode mudar o número de casos futuros.' : ''}`,
+    `Ajuste de maturidade (M) = ${decimal(s.M)}: ${motivoM}.${s.M_origem.motivo === 'sem_formulario' ? ' <a href="/assess">Responder agora</a> pode mudar o número de casos futuros.' : ''}`,
   );
   for (const p of s.pisos_acionados) if (PISOS[p]) notas.push(`${PISOS[p]}${s.piso_efetivo ? ' O piso foi aplicado.' : ' Aqui o cálculo já deu mais que isso.'}`);
   if (s.teto_familia_aplicado) notas.push('O teto da família foi aplicado.');

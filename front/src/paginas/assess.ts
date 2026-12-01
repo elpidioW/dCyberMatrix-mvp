@@ -14,7 +14,7 @@ export const TIER2 = 'Tier 2 - Panorama';
 // ---------- página ----------
 
 export const paginaAssess: Pagina = (main) => {
-  document.title = 'Maturidade de segurança · dCyberMatrix';
+  document.title = 'Assess · dCyberMatrix';
   let ativo = true;
   const busca = new URLSearchParams(location.search);
   const novo = busca.has('novo');
@@ -30,9 +30,9 @@ export const paginaAssess: Pagina = (main) => {
   const falha = (e: unknown) => {
     if (!ativo) return;
     const naoAchou = e instanceof ErroDaApi && e.codigo === 'nao_encontrado';
-    main.innerHTML = `<div class="dc-pilha topo"><p class="dc-sobretitulo">Maturidade de segurança</p><h1 class="dc-titulo-pagina">${naoAchou ? 'Avaliação não encontrada' : 'Não foi possível continuar'}</h1><p class="dc-lead">${
+    main.innerHTML = `<div class="dc-pilha topo"><p class="dc-sobretitulo">Assess</p><h1 class="dc-titulo-pagina">${naoAchou ? 'Avaliação não encontrada' : 'Não foi possível continuar'}</h1><p class="dc-lead">${
       naoAchou ? 'Confira o código: ele tem o formato AVA-2026-XXXX-XXXX.' : esc(e instanceof Error ? e.message : '')
-    }</p><div class="dc-linha"><a class="dc-botao" href="/maturidade?novo=1">Começar uma avaliação</a></div></div>`;
+    }</p><div class="dc-linha"><a class="dc-botao" href="/assess?novo=1">Começar uma avaliação</a></div></div>`;
   };
 
   function introducao(): void {
@@ -75,7 +75,7 @@ export const paginaAssess: Pagina = (main) => {
     main.innerHTML = `
 <section class="dc-pilha dc-pilha--larga topo" aria-labelledby="pergunta-titulo">
   <div class="dc-pilha">
-    <p class="dc-sobretitulo">Maturidade de segurança</p>
+    <p class="dc-sobretitulo">Assess</p>
     <div class="dc-progresso" role="group" aria-label="Progresso: ${camada === 1 ? TIER1 : TIER2}, pergunta ${indice + 1} de ${perguntas.length}">
       <div class="dc-progresso__camadas">
         <div class="dc-progresso__camada"><div class="dc-progresso__barra" style="--feito: ${Math.round((respondidas1 / c1.perguntas.length) * 100)}"><span></span></div><p class="dc-progresso__rotulo"><b>${TIER1}</b><span class="dc-num">${respondidas1} de ${c1.perguntas.length} respondidas</span></p></div>

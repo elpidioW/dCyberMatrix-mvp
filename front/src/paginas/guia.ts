@@ -113,7 +113,7 @@ function resultado(r: ResultadoAssess): string {
       <p class="dc-legenda">${
         camada2 ? `${TIER1} e ${TIER2} respondidos.` : r.camadas.camada_2_liberada ? `Só o ${TIER1} foi respondido. O ${TIER2} deixa o resultado mais preciso.` : `${TIER1} abaixo de 40%: comece pelas orientações básicas abaixo.`
       }</p>
-      ${!camada2 && r.camadas.camada_2_liberada ? `<a class="dc-botao dc-botao--secundario" href="/maturidade?continuar=${encodeURIComponent(r.codigo)}" style="align-self: flex-start">Responder o ${TIER2}</a>` : ''}
+      ${!camada2 && r.camadas.camada_2_liberada ? `<a class="dc-botao dc-botao--secundario" href="/assess?continuar=${encodeURIComponent(r.codigo)}" style="align-self: flex-start">Responder o ${TIER2}</a>` : ''}
     </div>
   </div>
 
@@ -144,7 +144,7 @@ function resultado(r: ResultadoAssess): string {
   }
 
   <div class="dc-linha nao-imprimir">
-    <a class="dc-botao" href="/maturidade?novo=1">Refazer o Assess</a>
+    <a class="dc-botao" href="/assess?novo=1">Refazer o Assess</a>
     <a class="dc-botao dc-botao--secundario" href="/">Relatar um incidente</a>
     <button class="dc-botao dc-botao--discreto" type="button" data-imprimir>Imprimir ou salvar em PDF</button>
   </div>
@@ -163,7 +163,7 @@ function semAvaliacao(): string {
     <p class="dc-lead">Preencha o Assess para receber a maturidade de segurança da empresa, as lacunas que mais pesam e um plano de prevenção.</p>
   </div>
   <div class="dc-linha">
-    <a class="dc-botao" href="/maturidade?novo=1">Preencher o Assess</a>
+    <a class="dc-botao" href="/assess?novo=1">Preencher o Assess</a>
   </div>
 </div>`;
 }
@@ -198,7 +198,7 @@ export const paginaGuia: Pagina = (main, params) => {
       const naoAchou = e instanceof ErroDaApi && e.codigo === 'nao_encontrado';
       main.innerHTML = `<div class="dc-pilha topo"><p class="dc-sobretitulo">Guide</p><h1 class="dc-titulo-pagina">${naoAchou ? 'Avaliação não encontrada' : 'Não foi possível abrir o guia'}</h1><p class="dc-lead">${
         naoAchou ? 'Confira o código: ele tem o formato AVA-2026-XXXX-XXXX. Se ainda não respondeu, preencha o Assess.' : esc(e instanceof Error ? e.message : '')
-      }</p><div class="dc-linha"><a class="dc-botao" href="/maturidade?novo=1">Preencher o Assess</a></div></div>`;
+      }</p><div class="dc-linha"><a class="dc-botao" href="/assess?novo=1">Preencher o Assess</a></div></div>`;
     }
   })();
 

@@ -124,7 +124,7 @@ function checklist(a: Andamento): string {
   <div class="dc-horizontes">${horizontes}</div>
   <div class="dc-linha">
     <a class="dc-botao dc-botao--secundario" href="/caso/${encodeURIComponent(a.protocolo)}">Ver o cartão completo</a>
-    <a class="dc-botao dc-botao--discreto" href="/maturidade">Avaliar a maturidade da empresa para não repetir</a>
+    <a class="dc-botao dc-botao--discreto" href="/assess">Avaliar a maturidade da empresa para não repetir</a>
   </div>
 </section>`;
 }

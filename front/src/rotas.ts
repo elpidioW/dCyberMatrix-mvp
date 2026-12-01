@@ -14,15 +14,16 @@ interface Rota {
   padrao: RegExp;
   nomes: string[];
   pagina: Pagina;
-  secao: 'relatar' | 'acompanhar' | 'maturidade' | 'guia' | null;
+  secao: 'relatar' | 'acompanhar' | 'assess' | 'guia' | null;
 }
 
 const ROTAS: Rota[] = [
   { padrao: /^\/$/, nomes: [], pagina: paginaChat, secao: 'relatar' },
   { padrao: /^\/caso\/([^/]+)$/, nomes: ['protocolo'], pagina: paginaIncidente, secao: 'acompanhar' },
   { padrao: /^\/acompanhar(?:\/([^/]+))?$/, nomes: ['protocolo'], pagina: paginaAcompanhamento, secao: 'acompanhar' },
-  { padrao: /^\/maturidade$/, nomes: [], pagina: paginaAssess, secao: 'maturidade' },
-  // Endereço antigo do resultado: agora o resultado fica no Guide.
+  { padrao: /^\/assess$/, nomes: [], pagina: paginaAssess, secao: 'assess' },
+  // Endereços antigos: /maturidade virou /assess e o resultado fica no Guide.
+  { padrao: /^\/maturidade$/, nomes: [], pagina: () => queueMicrotask(() => navegar(`/assess${location.search}`, true)), secao: 'assess' },
   { padrao: /^\/maturidade\/([^/]+)$/, nomes: ['codigo'], pagina: (_m, p) => queueMicrotask(() => navegar(`/guia/${encodeURIComponent(p.codigo)}`, true)), secao: 'guia' },
   { padrao: /^\/guia(?:\/([^/]+))?$/, nomes: ['codigo'], pagina: paginaGuia, secao: 'guia' },
 ];
@@ -42,7 +43,7 @@ ${modoDemonstracao ? '<div class="dc-faixa-exemplo"><div class="dc-pagina">Modo 
     <nav class="nav" aria-label="Principal">
       <a href="/" data-secao="relatar">Chat</a>
       <a href="/acompanhar" data-secao="acompanhar">Acompanhar</a>
-      <a href="/maturidade" data-secao="maturidade">Assess</a>
+      <a href="/assess" data-secao="assess">Assess</a>
       <a href="/guia" data-secao="guia">Guide</a>
     </nav>
     <button class="dc-tema" type="button" data-alternar-tema aria-pressed="false">
