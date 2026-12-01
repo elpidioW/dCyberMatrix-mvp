@@ -14,7 +14,10 @@ Este guia explica o que é cada arquivo de `conteudo/`, como os ids se ligam e c
 | `assess/questionario.json` | 25 perguntas do Assess (escala 0–4), camadas, lacunas e ações de prevenção | back (cálculo do M e Guide), front | `Q01`–`Q25`, `L01`–`L25` |
 | `playbooks/catalogo.json` | 109 ações com `catalogo_id` e os 4 playbooks do MVP (PB-PIX-BOLETO, PB-SEN, PB-RAN, PB-VAZ) | back (plano do Cartão), pipeline (escolha de itens) | `PIX-C01`…, `PV-01`…, `GER-01`…, `PB-…` |
 | `conjunto-ouro/relatos.json` | 30 relatos fictícios com rótulos: detecção, família, estágio, fatores, score esperado, normas, primeira ação e erro grave | pipeline (avaliação dos classificadores), back (testes de integração) | `R01`–`R30` |
-| `chatbot/` | Textos do chat guiado. Ainda vazio (outra demanda) | — | — |
+| `chatbot/fluxo.json` | Textos das telas do chat, perfis, os 8 tipos de relato e as 6 perguntas fixas com a condição de exibição (`mostrar_se`). Chaves e valores iguais aos de `docs/contrato-cartao.json` | front (chat) | — |
+| `chatbot/consentimento.json` | Texto de consentimento; a `versao` do arquivo é a `versao_texto` enviada ao criar o caso. Seções sem fonte ficam com `verificar: true` | front (chat), back (grava a versão) | — |
+| `chatbot/resumos.json` | Frases do fim do chat por estado do cartão e por família (F0–F8) | front (chat) | — |
+| `chatbot/limites.json` | O que a ferramenta não faz (resumo curto e itens) | front (chat), Cartão | `LIM-01`… |
 
 Cada arquivo tem um JSON Schema em `_schemas/` (Draft 2020-12; `comum.schema.json` guarda as definições compartilhadas). O validador recusa qualquer JSON em `conteudo/` que não tenha schema registrado.
 
