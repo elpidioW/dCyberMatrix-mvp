@@ -74,7 +74,7 @@ export const paginaRelatar: Pagina = (main) => {
       <p class="dc-campo__ajuda" id="relato-ajuda">${esc(T.relatar.ajuda_relato)} ${preencher(esc(T.relatar.contador), { atual: `<span data-contador>${estado.relato.length}</span>`, maximo: MAX_RELATO })}</p>
     </div>
     <label class="dc-marcar"><input type="checkbox" id="consentimento"${estado.consentimento ? ' checked' : ''}><span>${esc(CONSENT.rotulo_caixa)}</span></label>
-    <details class="dc-legenda"><summary>${esc(CONSENT.rotulo_ler)}</summary><p><b>${esc(CONSENT.titulo)}</b></p>${SECOES_CONSENTIMENTO.map((s) => `<p><b>${esc(s.titulo)}.</b> ${esc(s.texto)}</p>`).join('')}</details>
+    <details class="dc-legenda"><summary>${esc(CONSENT.rotulo_ler)}</summary><div class="pilha" style="gap: var(--e-2); margin-top: var(--e-2)"><p><b>${esc(CONSENT.titulo)}</b></p>${SECOES_CONSENTIMENTO.map((s) => `<p><b>${esc(s.titulo)}.</b> ${esc(s.texto)}</p>`).join('')}</div></details>
     <p class="dc-campo__erro" role="alert" data-erro hidden></p>
     <div class="dc-linha"><button class="dc-botao" type="submit">${esc(T.relatar.botao)}</button></div>
   </form>
