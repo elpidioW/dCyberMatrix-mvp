@@ -1,0 +1,57 @@
+/* Complementos do front. Só usa tokens de design/tokens.css (nenhuma cor solta). */
+
+main:focus { outline: none; }
+.topo { padding-top: var(--e-6); }
+
+/* Navegação no cabeçalho */
+.nav { display: flex; gap: var(--e-1); flex-wrap: wrap; margin-left: auto; }
+.nav a {
+  display: inline-flex; align-items: center; min-height: var(--alvo-min);
+  padding: 0 var(--e-3); color: var(--cor-texto); text-decoration: none; font-size: var(--t-sm);
+  border-bottom: var(--borda-grossa) solid transparent;
+}
+.nav a:hover { color: var(--cor-acento); }
+.nav a[aria-current="page"] { border-bottom-color: var(--cor-acento); font-weight: var(--peso-forte); }
+@media (max-width: 40rem) {
+  .dc-marca__servico { display: none; }
+  .nav { order: 3; width: 100%; margin-left: 0; }
+}
+
+/* Chat */
+.chat-entrada { display: flex; flex-direction: column; gap: var(--e-3); }
+.chat-entrada textarea { width: 100%; }
+.resumo {
+  padding: var(--e-5); background: var(--cor-superficie);
+  border: var(--borda-fina) solid var(--cor-regua); border-top: var(--borda-grossa) solid var(--cor-texto);
+}
+.dados-corrigir dd { display: flex; justify-content: space-between; gap: var(--e-2); align-items: baseline; flex-wrap: wrap; }
+.link-botao {
+  background: none; border: 0; padding: 0; color: var(--cor-acento); text-decoration: underline;
+  cursor: pointer; font-size: var(--t-sm); min-height: var(--alvo-min);
+}
+.link-botao:hover { color: var(--cor-acento-forte); }
+
+/* Assess: radial NIST CSF (igual a design/telas/assess.html) */
+.radial { width: 100%; max-width: 30rem; height: auto; overflow: visible; }
+.radial .anel { fill: none; stroke: var(--cor-regua); stroke-width: 1; }
+.radial .anel--limite { stroke: var(--cor-borda-controle); stroke-dasharray: 3 3; }
+.radial .eixo { stroke: var(--cor-regua); stroke-width: 1; }
+.radial .area { fill: var(--cor-acento-suave); stroke: var(--cor-acento); stroke-width: 2; stroke-linejoin: round; }
+.radial .ponto { fill: var(--cor-acento); stroke: var(--cor-superficie); stroke-width: 2; }
+.radial .alvo { fill: transparent; }
+.radial text { fill: var(--cor-texto); font-family: var(--fonte-texto); font-size: 16px; }
+.radial .valor { fill: var(--cor-texto-2); font-size: 15px; font-variant-numeric: tabular-nums; }
+.radial .marca-anel { fill: var(--cor-texto-2); font-size: 12px; }
+
+.etiqueta-critica { color: var(--sev-critico-tinta); border-color: currentColor; }
+
+/* Estados de carregamento e erro */
+.carregando { color: var(--cor-texto-2); padding-block: var(--e-6); }
+
+/* Nota de ação no acompanhamento */
+.nota-acao { display: flex; gap: var(--e-2); flex-wrap: wrap; align-items: stretch; margin-top: var(--e-2); }
+.nota-acao input { flex: 1 1 14rem; min-width: 0; }
+
+@media print {
+  .dc-cabecalho, .dc-rodape, .dc-faixa-exemplo, .nao-imprimir { display: none !important; }
+}
