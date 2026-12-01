@@ -2,7 +2,7 @@
 
 Ponto de partida do design v1: o que o protótipo web da raiz (`dCyberMatrix Protótipo Web.html`, do Wallace) já define, o que funciona, o que falha e o que levar de cada site de referência. O protótipo não foi alterado.
 
-Capturas "antes" em `design/capturas/antes/` (painel, relatar e cartão; claro e escuro; 390 e 1440 px), geradas por `design/_ferramentas/capturar-antes.mjs`. Nas capturas, a rolagem interna de `<main>` foi solta só no navegador da captura para caber a página inteira; o arquivo do protótipo continua igual.
+Capturas "antes" em `design/capturas/antes/` (painel, relatar e cartão; claro e escuro; 390 e 1440 px), geradas por um script local (Playwright). Nas capturas, a rolagem interna de `<main>` foi solta só no navegador da captura para caber a página inteira; o arquivo do protótipo continua igual.
 
 ## 1. Inventário de tokens do protótipo
 

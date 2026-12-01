@@ -16,11 +16,4 @@ Imagens estáticas do protótipo web (`design/prototipo/prototipo-v1.html`) para
 
 No protótipo, os três casos abrem pelo histórico (Chat › Incidentes) ou direto pelo endereço: `#cartao/INC-2026-0018`, `#cartao/INC-2026-0035`, `#acompanhamento/INC-2026-0018`.
 
-Regerar depois de mudar o protótipo ou o design:
-
-```bash
-cd design/_ferramentas
-npm ci
-npm run apresentacao             # todas
-node gerar-apresentacao.mjs caso2  # só as que contêm "caso2" no nome
-```
+As imagens são geradas por um script local, fora do repositório. Para regerar depois de mudar o protótipo ou o design, fale com o Brunno.

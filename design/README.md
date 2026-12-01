@@ -15,16 +15,8 @@ Identidade visual v1 do dCyberMatrix: tokens, componentes e o protótipo web rep
 | `marca/simbolo.svg` | Símbolo provisório |
 | `prototipo/prototipo-v1.html` | **Referência de layout e de telas do produto**: o protótipo web da equipe com a identidade v1 |
 | `apresentacao/` | Imagens de uso fictício do protótipo para reunião (`imagens/`, três casos) |
-| `_revisar/` | Material fora de uso, guardado em vez de apagado: telas de referência antigas e a primeira versão das imagens (ver o README da pasta) |
 | `capturas/` | `antes/` (protótipo original) e `depois/` (catálogo de componentes), 390 e 1440 px, claro e escuro |
-| `_ferramentas/` | `contraste.mjs`, `validar.mjs`, `capturar-antes.mjs`, `gerar-apresentacao.mjs` (Node + Playwright 1.65.1) |
 
 Abrir: dê dois cliques em `prototipo/prototipo-v1.html` ou em `componentes.html` (funciona direto do disco, sem servidor).
 
-Verificar:
-
-```bash
-cd design/_ferramentas
-npm ci
-npm run verificar
-```
+As ferramentas de verificação (contraste, validação de layout, capturas e geração das imagens) e o material fora de uso ficam fora do repositório, na máquina de quem mantém o design. Mudou algo em `tokens.css` ou `componentes.css`? Avise o Brunno para rodar a verificação.
