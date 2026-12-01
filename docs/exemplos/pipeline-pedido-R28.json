@@ -1,0 +1,12 @@
+{
+  "versao_contrato": "1.0.0",
+  "analise_id": "b8e4d0c2-71a5-4f3e-8c96-0a2b5e7d9f14",
+  "relato": "recebi uma mensagem do banco falando de uma compra de 2.300 e pra ligar num numero se eu nao reconhecer. o q eu faço",
+  "tipo_relato": "mensagem_suspeita",
+  "respostas": {},
+  "perfil": "empresa",
+  "versoes_conteudo": {
+    "taxonomia": "1.0.0",
+    "regra_score": "1.0.0"
+  }
+}

@@ -1,0 +1,160 @@
+{
+  "versao_contrato": "1.0.0",
+  "protocolo": "DCM-2026-R2D8-04TB",
+  "criado_em": "2026-11-26T09:15:00-03:00",
+  "concluido_em": "2026-11-26T09:17:00-03:00",
+  "estado": "inconclusivo",
+  "titulo": "Não deu para concluir o tipo de golpe",
+  "perfil": "empresa",
+  "relato_mascarado": "recebi uma mensagem do banco falando de uma compra de 2.300 e pra ligar num numero se eu nao reconhecer. o q eu faço",
+  "tipo_relato": "mensagem_suspeita",
+  "respostas": {},
+  "deteccao": {
+    "confianca": "0.72",
+    "limiar": "0.60",
+    "limiar_provisorio": true,
+    "acima_do_limiar": true,
+    "motivos": [
+      "Mensagem pede para ligar para um número informado nela"
+    ]
+  },
+  "classificacao": null,
+  "score": null,
+  "playbook": null,
+  "faca_agora": {
+    "catalogo_id": "GER-01",
+    "horizonte": "contingencia",
+    "prazo_ate": "2026-11-26T09:45:00-03:00"
+  },
+  "plano": [
+    {
+      "horizonte": "contingencia",
+      "nome": "Primeiros 30 minutos",
+      "prazo_ate": "2026-11-26T09:45:00-03:00",
+      "acoes": [
+        {
+          "catalogo_id": "GER-01",
+          "texto": "Não clique, não pague, não responda e não instale nada até confirmar a origem.",
+          "porque": "Medida segura para qualquer hipótese.",
+          "quem_executa": "Quem recebeu",
+          "como_verificar": "Nenhuma interação feita",
+          "irreversivel": false,
+          "verificar": false,
+          "feita": false,
+          "feita_em": null,
+          "nota": null
+        },
+        {
+          "catalogo_id": "GER-02",
+          "texto": "Confirme a origem por um canal que você já conhecia: aplicativo oficial, telefone do verso do cartão, site digitado por você, telefone antigo do fornecedor.",
+          "porque": "Separa comunicação legítima de golpe sem depender da mensagem recebida.",
+          "quem_executa": "Quem recebeu",
+          "como_verificar": "Confirmação obtida pelo canal conhecido",
+          "irreversivel": false,
+          "verificar": false,
+          "feita": false,
+          "feita_em": null,
+          "nota": null
+        },
+        {
+          "catalogo_id": "GER-03",
+          "texto": "Guarde a mensagem, o e-mail original e os prints.",
+          "porque": "Evidência, se o caso se confirmar.",
+          "quem_executa": "Quem recebeu",
+          "como_verificar": "Arquivos salvos",
+          "irreversivel": false,
+          "verificar": false,
+          "feita": false,
+          "feita_em": null,
+          "nota": null
+        },
+        {
+          "catalogo_id": "GER-04",
+          "texto": "Responda à pergunta de esclarecimento do Cartão (o que falta saber para classificar).",
+          "porque": "O sistema se absteve por falta de informação.",
+          "quem_executa": "Usuário",
+          "como_verificar": "Pergunta respondida",
+          "irreversivel": false,
+          "verificar": false,
+          "feita": false,
+          "feita_em": null,
+          "nota": null
+        }
+      ]
+    }
+  ],
+  "nao_faca": [
+    {
+      "catalogo_id": "GER-N01",
+      "texto": "Revidar, invadir ou expor o suposto autor.",
+      "porque": null
+    },
+    {
+      "catalogo_id": "GER-N02",
+      "texto": "Destruir evidências (apagar mensagens, e-mails, arquivos ou registros).",
+      "porque": null
+    },
+    {
+      "catalogo_id": "GER-N03",
+      "texto": "Executar ação que não pode ser desfeita (formatar, apagar, reinstalar) sem confirmar antes.",
+      "porque": null
+    }
+  ],
+  "prevencao": [],
+  "encaminhamentos": [],
+  "enquadramento": [],
+  "limites": [
+    "A ferramenta orienta; quem executa é o usuário. Nenhuma ação é feita no ambiente ou na conta dele.",
+    "Nenhuma ação pede que o usuário informe senha, código ou dados bancários à ferramenta.",
+    "A ferramenta não emite parecer jurídico."
+  ],
+  "abstencao": {
+    "motivo": "abstencao",
+    "condicoes": [
+      {
+        "id": "A4",
+        "descricao": "Duas famílias são igualmente compatíveis e levam a primeiras ações diferentes."
+      }
+    ],
+    "hipoteses": [
+      {
+        "familia": {
+          "codigo": "F1",
+          "nome": "Engenharia social e fraude"
+        },
+        "descricao": "Falsa central de atendimento"
+      },
+      {
+        "familia": {
+          "codigo": "F0",
+          "nome": "Sem ameaça ou fora de escopo"
+        },
+        "descricao": "Alerta legítimo do banco"
+      },
+      {
+        "familia": {
+          "codigo": "F7",
+          "nome": "Fraude financeira digital"
+        },
+        "descricao": "Compra indevida real, se a mensagem for legítima"
+      }
+    ],
+    "pergunta": "A mensagem chegou por SMS ou aplicativo de mensagens, ou dentro do aplicativo do banco? Você já ligou para o número ou informou algum dado?"
+  },
+  "progresso": {
+    "feitas": 0,
+    "total": 4
+  },
+  "modelo": {
+    "nome": "classificador-regras",
+    "versao": "0.1.0",
+    "modo": "regras"
+  },
+  "versoes_conteudo": {
+    "taxonomia": "1.0.0",
+    "regra_score": "1.0.0",
+    "catalogo": "1.0.0",
+    "normas": "1.0.0",
+    "questionario": "1.0.0"
+  }
+}

@@ -1,0 +1,55 @@
+{
+  "versao_contrato": "1.0.0",
+  "analise_id": "b8e4d0c2-71a5-4f3e-8c96-0a2b5e7d9f14",
+  "modelo": {
+    "nome": "classificador-regras",
+    "versao": "0.1.0",
+    "modo": "regras"
+  },
+  "deteccao": {
+    "confianca": "0.72",
+    "motivos": [
+      "Mensagem pede para ligar para um número informado nela"
+    ]
+  },
+  "classificacao": {
+    "estado": "inconclusivo",
+    "familia": null,
+    "tipo": null,
+    "estagio": null,
+    "dimensoes_impacto": [],
+    "fatores": null,
+    "condicoes_piso": [],
+    "motivos": [],
+    "regras_aplicadas": [
+      "R8"
+    ],
+    "abstencao": {
+      "condicoes": [
+        "A4"
+      ],
+      "hipoteses": [
+        {
+          "familia": "F1",
+          "descricao": "Falsa central de atendimento"
+        },
+        {
+          "familia": "F0",
+          "descricao": "Alerta legítimo do banco"
+        },
+        {
+          "familia": "F7",
+          "descricao": "Compra indevida real, se a mensagem for legítima"
+        }
+      ],
+      "pergunta": "A mensagem chegou por SMS ou aplicativo de mensagens, ou dentro do aplicativo do banco? Você já ligou para o número ou informou algum dado?"
+    }
+  },
+  "sinais": {
+    "pedido_senha_ou_codigo": false,
+    "pedido_pagamento": false,
+    "pedido_instalacao": false,
+    "clique_ou_download": false
+  },
+  "avisos": []
+}

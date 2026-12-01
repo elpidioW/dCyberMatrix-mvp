@@ -1,0 +1,454 @@
+{
+  "versao_contrato": "1.0.0",
+  "protocolo": "DCM-2026-7K3Q-9XHM",
+  "criado_em": "2026-11-25T14:02:00-03:00",
+  "concluido_em": "2026-11-25T14:04:00-03:00",
+  "estado": "classificado",
+  "titulo": "Boleto adulterado pago a falso fornecedor",
+  "perfil": "empresa",
+  "relato_mascarado": "paguei um boleto de 4.800 hj umas 10h pro fornecedor de tinta, ele mandou mensagem de um numero novo dizendo q trocou de banco e q era pra usar o boleto novo. agora a tarde o vendedor de verdade me ligou cobrando e disse que nao mandou nada disso!! o boleto ta no nome de uma pessoa que eu nunca vi. somos uma loja pequena, 9 funcionarios",
+  "tipo_relato": "pagamento",
+  "respostas": {
+    "pagamento_feito": "sim",
+    "quando": "hoje",
+    "meio_pagamento": "boleto",
+    "pediu_senha_codigo_ou_app": "nao",
+    "canal_de_sempre": "nao",
+    "dados_de_clientes": "nao"
+  },
+  "deteccao": {
+    "confianca": "0.91",
+    "limiar": "0.60",
+    "limiar_provisorio": true,
+    "acima_do_limiar": true,
+    "motivos": [
+      "Pedido de pagamento por canal novo, com troca de banco do fornecedor",
+      "O fornecedor verdadeiro negou a cobrança"
+    ]
+  },
+  "classificacao": {
+    "familia": {
+      "codigo": "F1",
+      "nome": "Engenharia social e fraude"
+    },
+    "tipo": "Boleto adulterado / falso fornecedor",
+    "estagio": {
+      "codigo": "E4",
+      "nome": "Impacto materializado"
+    },
+    "dimensoes_impacto": [
+      {
+        "id": "financeiro",
+        "nome": "Financeiro"
+      }
+    ],
+    "motivos": [
+      {
+        "texto": "Personificação de fornecedor por número novo, com pedido de pagamento (R2: o mecanismo é engenharia social; o dinheiro entra como impacto).",
+        "trecho": "ele mandou mensagem de um numero novo dizendo q trocou de banco"
+      },
+      {
+        "texto": "Pagamento já feito: estágio E4.",
+        "trecho": "paguei um boleto de 4.800"
+      }
+    ]
+  },
+  "score": {
+    "valor": 70,
+    "faixa": {
+      "id": "alto",
+      "nome": "Alto",
+      "minimo": 55,
+      "maximo": 79,
+      "comportamento": "\"Faça agora\" em destaque e prazos legais."
+    },
+    "fatores": [
+      {
+        "id": "I",
+        "nome": "Impacto potencial",
+        "nivel": 3,
+        "peso": "0.30",
+        "pontos": "22.5",
+        "o_que_pesou": "Fraude de pagamento de valor limitado, sem parar a operação"
+      },
+      {
+        "id": "E",
+        "nome": "Estágio",
+        "nivel": 4,
+        "peso": "0.25",
+        "pontos": "25.0",
+        "o_que_pesou": "O dano já aconteceu: o boleto foi pago"
+      },
+      {
+        "id": "D",
+        "nome": "Dados pessoais",
+        "nivel": 1,
+        "peso": "0.20",
+        "pontos": "5.0",
+        "o_que_pesou": "Só nome e contato comercial de poucas pessoas"
+      },
+      {
+        "id": "A",
+        "nome": "Alcance",
+        "nivel": 2,
+        "peso": "0.15",
+        "pontos": "7.5",
+        "o_que_pesou": "Um setor afetado (o financeiro)"
+      },
+      {
+        "id": "U",
+        "nome": "Urgência",
+        "nivel": 4,
+        "peso": "0.10",
+        "pontos": "10.0",
+        "o_que_pesou": "Janela de horas para o banco tentar bloquear o valor"
+      }
+    ],
+    "soma_ponderada": "2.8",
+    "bruto": "70",
+    "arredondado": 70,
+    "M": "1.00",
+    "M_origem": {
+      "motivo": "sem_formulario",
+      "avaliacao": null,
+      "piso_aplicado_por": []
+    },
+    "pisos_acionados": [
+      "perda_financeira_em_andamento"
+    ],
+    "piso_efetivo": null,
+    "teto_familia_aplicado": false,
+    "limite_aplicado": false
+  },
+  "playbook": {
+    "id": "PB-PIX-BOLETO",
+    "nome": "Pix ou boleto pago a golpista",
+    "variante": null
+  },
+  "faca_agora": {
+    "catalogo_id": "PIX-C03",
+    "horizonte": "contingencia",
+    "prazo_ate": "2026-11-25T14:32:00-03:00"
+  },
+  "plano": [
+    {
+      "horizonte": "contingencia",
+      "nome": "Primeiros 30 minutos",
+      "prazo_ate": "2026-11-25T14:32:00-03:00",
+      "acoes": [
+        {
+          "catalogo_id": "PIX-C03",
+          "texto": "Fale com o seu banco pelo canal oficial (número no verso do cartão ou dentro do aplicativo), diga que foi fraude, peça a contestação e o bloqueio possível, e anote o protocolo.",
+          "porque": "O banco é quem pode tentar reter ou contestar o valor. Fora do Pix, não há mecanismo de devolução equivalente conhecido [verificar].",
+          "quem_executa": "Titular da conta que pagou",
+          "como_verificar": "Número de protocolo, data e hora anotados",
+          "irreversivel": false,
+          "verificar": true,
+          "feita": false,
+          "feita_em": null,
+          "nota": null
+        },
+        {
+          "catalogo_id": "PIX-C01",
+          "texto": "Pare de pagar e de responder a quem pediu o pagamento. Não apague a conversa nem bloqueie o contato ainda.",
+          "porque": "Golpes de pagamento costumam pedir um segundo valor; a conversa é evidência.",
+          "quem_executa": "Quem fez o pagamento",
+          "como_verificar": "Nenhum novo pagamento feito; conversa intacta",
+          "irreversivel": false,
+          "verificar": false,
+          "feita": false,
+          "feita_em": null,
+          "nota": null
+        },
+        {
+          "catalogo_id": "PIX-C04",
+          "texto": "Guarde as provas: comprovante do pagamento, o boleto (arquivo original), prints da conversa mostrando número e horário, e o e-mail original (sem encaminhar).",
+          "porque": "Sem evidência não há contestação nem boletim de ocorrência consistentes.",
+          "quem_executa": "Quem fez o pagamento",
+          "como_verificar": "Arquivos salvos em uma pasta e copiados para outro lugar",
+          "irreversivel": false,
+          "verificar": false,
+          "feita": false,
+          "feita_em": null,
+          "nota": null
+        }
+      ]
+    },
+    {
+      "horizonte": "intervencao",
+      "nome": "Até 24 horas",
+      "prazo_ate": "2026-11-26T14:02:00-03:00",
+      "acoes": [
+        {
+          "catalogo_id": "PIX-I01",
+          "texto": "Registre boletim de ocorrência (delegacia ou delegacia virtual do seu estado) com os comprovantes.",
+          "porque": "Formaliza o crime (CP art. 171, § 2º-A) e costuma ser pedido pelo banco na análise.",
+          "quem_executa": "Responsável pela empresa",
+          "como_verificar": "Número do boletim anotado",
+          "irreversivel": false,
+          "verificar": true,
+          "feita": false,
+          "feita_em": null,
+          "nota": null
+        },
+        {
+          "catalogo_id": "PIX-I02",
+          "texto": "Confirme com o fornecedor ou a pessoa verdadeira, por um telefone que você já tinha, se a cobrança era deles. Avise que alguém está usando o nome deles.",
+          "porque": "Confirma a fraude, evita novos pagamentos e esclarece que a dívida original pode continuar em aberto.",
+          "quem_executa": "Financeiro ou responsável",
+          "como_verificar": "Contato feito por canal conhecido; resposta anotada",
+          "irreversivel": false,
+          "verificar": false,
+          "feita": false,
+          "feita_em": null,
+          "nota": null
+        },
+        {
+          "catalogo_id": "PIX-I03",
+          "texto": "Verifique se o e-mail ou o aplicativo de mensagens da empresa foi invadido: acessos recentes, aparelhos conectados e regras de encaminhamento de e-mail. Se houver sinal, siga também o plano para senha exposta ou conta invadida.",
+          "porque": "Em golpe de falso fornecedor, a conversa verdadeira pode ter sido lida ou alterada por um invasor.",
+          "quem_executa": "Responsável de TI ou dono da conta",
+          "como_verificar": "Lista de acessos e de regras revisada; nada desconhecido, ou PB-SEN iniciado",
+          "irreversivel": false,
+          "verificar": false,
+          "feita": false,
+          "feita_em": null,
+          "nota": null
+        },
+        {
+          "catalogo_id": "PIX-I04",
+          "texto": "Avise quem paga contas na empresa que nenhum pagamento para aquele beneficiário ou conta até a confirmação.",
+          "porque": "Evita repetição do golpe por outro funcionário.",
+          "quem_executa": "Responsável pela empresa",
+          "como_verificar": "Equipe avisada por escrito",
+          "irreversivel": false,
+          "verificar": false,
+          "feita": false,
+          "feita_em": null,
+          "nota": null
+        },
+        {
+          "catalogo_id": "PIX-I05",
+          "texto": "Entregue ao banco o número do boletim e as provas, se ele pedir, e acompanhe o protocolo.",
+          "porque": "Completa a análise da contestação.",
+          "quem_executa": "Titular da conta",
+          "como_verificar": "Banco confirmou o recebimento",
+          "irreversivel": false,
+          "verificar": false,
+          "feita": false,
+          "feita_em": null,
+          "nota": null
+        }
+      ]
+    },
+    {
+      "horizonte": "depois",
+      "nome": "Até 72 horas",
+      "prazo_ate": "2026-11-28T14:02:00-03:00",
+      "acoes": [
+        {
+          "catalogo_id": "PIX-I06",
+          "texto": "Acompanhe a resposta do banco. Sem resposta ou com negativa que você considere indevida, veja a lista de quando encaminhar.",
+          "porque": "A análise tem prazo, e a decisão é do banco, não da ferramenta.",
+          "quem_executa": "Titular da conta",
+          "como_verificar": "Resposta registrada no checklist",
+          "irreversivel": false,
+          "verificar": false,
+          "feita": false,
+          "feita_em": null,
+          "nota": null
+        },
+        {
+          "catalogo_id": "PIX-I08",
+          "texto": "Registre o caso: o que aconteceu, quando, o que foi feito e o resultado.",
+          "porque": "Serve de histórico, de lição aprendida e de registro de incidente.",
+          "quem_executa": "Responsável pela empresa",
+          "como_verificar": "Registro salvo na pasta de incidentes",
+          "irreversivel": false,
+          "verificar": false,
+          "feita": false,
+          "feita_em": null,
+          "nota": null
+        }
+      ]
+    }
+  ],
+  "nao_faca": [
+    {
+      "catalogo_id": "PIX-N01",
+      "texto": "Negociar com o golpista ou fazer novo pagamento para \"liberar\", \"estornar\" ou \"desbloquear\" o anterior.",
+      "porque": null
+    },
+    {
+      "catalogo_id": "PIX-N02",
+      "texto": "Pagar \"taxa de desbloqueio\", \"taxa de devolução\" ou serviço que promete recuperar o dinheiro.",
+      "porque": null
+    },
+    {
+      "catalogo_id": "PIX-N03",
+      "texto": "Informar senha, código recebido por SMS ou aplicativo, ou número do cartão a quem ligar ou escrever dizendo ser do banco, da polícia ou de um \"setor de devolução\".",
+      "porque": null
+    },
+    {
+      "catalogo_id": "PIX-N04",
+      "texto": "Instalar aplicativo de acesso remoto ou \"de segurança\" a pedido de quem entrou em contato.",
+      "porque": null
+    },
+    {
+      "catalogo_id": "PIX-N05",
+      "texto": "Clicar em link recebido para \"contestar o Pix\" ou \"acompanhar a devolução\".",
+      "porque": null
+    },
+    {
+      "catalogo_id": "PIX-N06",
+      "texto": "Apagar a conversa, o e-mail ou o boleto antes de salvar cópias.",
+      "porque": null
+    },
+    {
+      "catalogo_id": "PIX-N07",
+      "texto": "Fazer um Pix \"de teste\" ou devolver valores recebidos por transferência comum a pedido de desconhecido.",
+      "porque": null
+    },
+    {
+      "catalogo_id": "PIX-N08",
+      "texto": "Expor nome, telefone ou conta do suposto golpista em redes sociais, ou tentar invadir a conta dele.",
+      "porque": null
+    },
+    {
+      "catalogo_id": "GER-N01",
+      "texto": "Revidar, invadir ou expor o suposto autor.",
+      "porque": null
+    },
+    {
+      "catalogo_id": "GER-N02",
+      "texto": "Destruir evidências (apagar mensagens, e-mails, arquivos ou registros).",
+      "porque": null
+    },
+    {
+      "catalogo_id": "GER-N03",
+      "texto": "Executar ação que não pode ser desfeita (formatar, apagar, reinstalar) sem confirmar antes.",
+      "porque": null
+    }
+  ],
+  "prevencao": [
+    {
+      "catalogo_id": "PV-04",
+      "texto": "Adotar a regra de dupla confirmação: toda conta bancária nova ou alterada é confirmada por telefone já cadastrado antes do pagamento.",
+      "porque": null
+    },
+    {
+      "catalogo_id": "PV-05",
+      "texto": "Exigir duas pessoas (quem prepara e quem aprova) para pagamentos acima de um valor definido pela empresa.",
+      "porque": null
+    },
+    {
+      "catalogo_id": "PV-13",
+      "texto": "Fazer uma orientação curta para a equipe sobre golpes mais comuns (falso fornecedor, link falso, falso suporte) e repetir a cada 6 meses.",
+      "porque": null
+    },
+    {
+      "catalogo_id": "PV-10",
+      "texto": "Ativar a verificação em duas etapas no e-mail, banco, redes sociais e sistema de gestão, preferindo aplicativo autenticador a SMS.",
+      "porque": null
+    },
+    {
+      "catalogo_id": "PV-19",
+      "texto": "Ativar alertas de novo acesso nas contas e de movimentação no banco, e definir quem os lê todos os dias.",
+      "porque": null
+    }
+  ],
+  "encaminhamentos": [
+    {
+      "situacao": "Sempre, de imediato",
+      "destino": "Banco de quem pagou (aplicativo ou canal oficial)",
+      "observacao": "É onde a contestação é aberta.",
+      "verificar": false
+    },
+    {
+      "situacao": "Sempre, até 24 h",
+      "destino": "Boletim de ocorrência (delegacia ou delegacia virtual do estado)",
+      "observacao": "A ferramenta não registra o boletim; prepara o roteiro.",
+      "verificar": false
+    },
+    {
+      "situacao": "Banco não responde ou nega e o usuário discorda",
+      "destino": "Ouvidoria do banco; depois, Banco Central, Procon ou consumidor.gov.br",
+      "observacao": "Procedimento de cada canal não conferido em fonte oficial [verificar].",
+      "verificar": true
+    },
+    {
+      "situacao": "Valor alto, dados pessoais envolvidos ou score a partir de 55 com dados pessoais",
+      "destino": "Assessoria jurídica ou encarregado (DPO)",
+      "observacao": "Regra do protótipo (seção 4.1).",
+      "verificar": false
+    },
+    {
+      "situacao": "Sinais de conta invadida",
+      "destino": "Plano PB-SEN",
+      "observacao": "Ver PIX-I03.",
+      "verificar": false
+    },
+    {
+      "situacao": "Dados de clientes expostos",
+      "destino": "Plano PB-VAZ",
+      "observacao": "Ver PIX-I07.",
+      "verificar": false
+    },
+    {
+      "situacao": "Pessoa física em situação de vulnerabilidade, fora do contexto da empresa",
+      "destino": "SaferNet (canal de ajuda)",
+      "observacao": "Encaminhamento previsto no protótipo.",
+      "verificar": false
+    }
+  ],
+  "enquadramento": [
+    {
+      "norma_id": "CP-ART171-P2A",
+      "titulo": "Código Penal, art. 171, § 2º-A (fraude eletrônica)",
+      "situacao": "a_conferir"
+    },
+    {
+      "norma_id": "CP-ART307",
+      "titulo": "Código Penal, art. 307 (falsa identidade)",
+      "situacao": "a_conferir"
+    },
+    {
+      "norma_id": "CP-ART154A",
+      "titulo": "Código Penal, art. 154-A (invasão de dispositivo informático)",
+      "situacao": "a_conferir"
+    },
+    {
+      "norma_id": "LGPD-ART46",
+      "titulo": "LGPD, art. 46",
+      "situacao": "aplica_se"
+    },
+    {
+      "norma_id": "LGPD-ART47",
+      "titulo": "LGPD, art. 47",
+      "situacao": "a_conferir"
+    }
+  ],
+  "limites": [
+    "A ferramenta orienta; quem executa é o usuário. Nenhuma ação é feita no ambiente ou na conta dele.",
+    "Nenhuma ação pede que o usuário informe senha, código ou dados bancários à ferramenta.",
+    "A ferramenta não emite parecer jurídico.",
+    "Nenhum texto promete recuperar o dinheiro: a devolução depende de haver saldo nas contas alcançadas e pode ser parcial ou total."
+  ],
+  "abstencao": null,
+  "progresso": {
+    "feitas": 0,
+    "total": 10
+  },
+  "modelo": {
+    "nome": "classificador-regras",
+    "versao": "0.1.0",
+    "modo": "regras"
+  },
+  "versoes_conteudo": {
+    "taxonomia": "1.0.0",
+    "regra_score": "1.0.0",
+    "catalogo": "1.0.0",
+    "normas": "1.0.0",
+    "questionario": "1.0.0"
+  }
+}
