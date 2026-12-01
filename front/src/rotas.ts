@@ -33,7 +33,7 @@ ${modoDemonstracao ? '<div class="dc-faixa-exemplo"><div class="dc-pagina">Modo 
     <a class="dc-marca" href="/">
       ${SIMBOLO}
       <span class="dc-marca__nome">dCyberMatrix</span>
-      <span class="dc-marca__servico">Atendimento a golpes e ataques digitais</span>
+      <span class="dc-marca__servico">Inteligência em Assistência e Recomendação em Cibersegurança</span>
     </a>
     <nav class="nav" aria-label="Principal">
       <a href="/" data-secao="relatar">Chat</a>

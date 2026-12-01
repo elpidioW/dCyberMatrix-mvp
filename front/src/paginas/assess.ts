@@ -7,6 +7,9 @@ import { avaliacaoLembrada, data, decimal, esc, lembrarAvaliacao } from '../util
 
 const NOMES_FUNCAO: Record<string, string> = { GV: 'Governar', ID: 'Identificar', PR: 'Proteger', DE: 'Detectar', RS: 'Responder', RC: 'Recuperar' };
 
+const TIER1 = 'Tier 1 - Triagem';
+const TIER2 = 'Tier 2 - Panorama';
+
 // ---------- radial NIST CSF ----------
 
 function radial(r: ResultadoAssess): string {
@@ -112,9 +115,9 @@ function resultado(r: ResultadoAssess): string {
         }</p>
       </div>
       <p class="dc-legenda">${
-        camada2 ? 'Triagem e aprofundamento respondidos.' : r.camadas.camada_2_liberada ? 'Só a triagem foi respondida. O aprofundamento deixa o resultado mais preciso.' : 'Triagem abaixo de 40%: comece pelas orientações básicas abaixo.'
+        camada2 ? `${TIER1} e ${TIER2} respondidos.` : r.camadas.camada_2_liberada ? `Só o ${TIER1} foi respondido. O ${TIER2} deixa o resultado mais preciso.` : `${TIER1} abaixo de 40%: comece pelas orientações básicas abaixo.`
       }</p>
-      ${!camada2 && r.camadas.camada_2_liberada ? `<button class="dc-botao dc-botao--secundario" type="button" data-aprofundar style="align-self: flex-start">Responder o aprofundamento</button>` : ''}
+      ${!camada2 && r.camadas.camada_2_liberada ? `<button class="dc-botao dc-botao--secundario" type="button" data-aprofundar style="align-self: flex-start">Responder o ${TIER2}</button>` : ''}
     </div>
   </div>
 
@@ -191,13 +194,12 @@ export const paginaAssess: Pagina = (main, params) => {
   function introducao(): void {
     const ultima = avaliacaoLembrada();
     const c1 = q!.camadas.find((c) => c.id === 1)!;
-    const c2 = q!.camadas.find((c) => c.id === 2)!;
     main.innerHTML = `
 <div class="dc-pilha dc-pilha--larga topo">
   <div class="dc-pilha">
-    <p class="dc-sobretitulo">Maturidade de segurança · cerca de ${c1.tempo_estimado_min + c2.tempo_estimado_min} minutos</p>
+    <p class="dc-sobretitulo">${TIER1} · cerca de ${c1.tempo_estimado_min} minutos</p>
     <h1 class="dc-titulo-pagina">Quão preparada está a sua empresa?</h1>
-    <p class="dc-lead">${c1.perguntas.length} perguntas de triagem e, se a triagem liberar, mais ${c2.perguntas.length} de aprofundamento. No fim você recebe as lacunas que mais pesam e um plano de prevenção.</p>
+    <p class="dc-lead">${c1.perguntas.length} perguntas. No fim você recebe as lacunas que mais pesam e um plano de prevenção.</p>
   </div>
   <div class="dc-grade dc-grade--lateral">
     <div class="dc-pilha">
@@ -229,17 +231,17 @@ export const paginaAssess: Pagina = (main, params) => {
 <section class="dc-pilha dc-pilha--larga topo" aria-labelledby="pergunta-titulo">
   <div class="dc-pilha">
     <p class="dc-sobretitulo">Maturidade de segurança</p>
-    <div class="dc-progresso" role="group" aria-label="Progresso: camada ${camada}, pergunta ${indice + 1} de ${perguntas.length}">
+    <div class="dc-progresso" role="group" aria-label="Progresso: ${camada === 1 ? TIER1 : TIER2}, pergunta ${indice + 1} de ${perguntas.length}">
       <div class="dc-progresso__camadas">
-        <div class="dc-progresso__camada"><div class="dc-progresso__barra" style="--feito: ${Math.round((respondidas1 / c1.perguntas.length) * 100)}"><span></span></div><p class="dc-progresso__rotulo"><b>1 · ${esc(c1.nome)}</b><span class="dc-num">${respondidas1} de ${c1.perguntas.length} respondidas</span></p></div>
-        <div class="dc-progresso__camada"><div class="dc-progresso__barra" style="--feito: ${Math.round((respondidas2 / c2.perguntas.length) * 100)}"><span></span></div><p class="dc-progresso__rotulo"><b>2 · ${esc(c2.nome)}</b><span${camada === 2 ? ' class="dc-num"' : ''}>${camada === 2 ? `${respondidas2} de ${c2.perguntas.length} respondidas` : 'se a triagem liberar'}</span></p></div>
+        <div class="dc-progresso__camada"><div class="dc-progresso__barra" style="--feito: ${Math.round((respondidas1 / c1.perguntas.length) * 100)}"><span></span></div><p class="dc-progresso__rotulo"><b>${TIER1}</b><span class="dc-num">${respondidas1} de ${c1.perguntas.length} respondidas</span></p></div>
+        ${camada === 2 ? `<div class="dc-progresso__camada"><div class="dc-progresso__barra" style="--feito: ${Math.round((respondidas2 / c2.perguntas.length) * 100)}"><span></span></div><p class="dc-progresso__rotulo"><b>${TIER2}</b><span class="dc-num">${respondidas2} de ${c2.perguntas.length} respondidas</span></p></div>` : ''}
       </div>
     </div>
   </div>
   <div class="dc-grade dc-grade--lateral">
     <div class="dc-pilha dc-pilha--larga">
       <div class="dc-pilha">
-        <p class="dc-legenda"><span class="dc-mono">${esc(p.id)}</span> · ${esc(NOMES_FUNCAO[p.funcao] ?? p.funcao)} · pergunta ${indice + 1} de ${perguntas.length}</p>
+        <p class="dc-legenda">${esc(NOMES_FUNCAO[p.funcao] ?? p.funcao)} · pergunta ${indice + 1} de ${perguntas.length}</p>
         <h1 class="dc-titulo-pagina" id="pergunta-titulo" tabindex="-1" style="font-size: var(--t-xl)">${esc(p.texto)}</h1>
       </div>
       <div class="dc-pilha">
@@ -260,16 +262,16 @@ export const paginaAssess: Pagina = (main, params) => {
       <p class="dc-legenda" role="alert" data-erro hidden></p>
       <div class="dc-linha">
         <button class="dc-botao dc-botao--secundario" type="button" data-voltar>${indice === 0 ? 'Sair' : 'Voltar'}</button>
-        <button class="dc-botao" type="button" data-proxima${atual === undefined ? ' disabled' : ''}>${ultima ? (camada === 1 ? 'Ver o resultado da triagem' : 'Ver o resultado') : 'Próxima pergunta'}</button>
+        <button class="dc-botao" type="button" data-proxima${atual === undefined ? ' disabled' : ''}>${ultima ? (camada === 1 ? `Ver o resultado do ${TIER1}` : 'Ver o resultado') : 'Próxima pergunta'}</button>
       </div>
     </div>
     <aside class="dc-pilha" aria-label="Sobre esta pergunta">
       <div class="dc-limites" style="border-top-color: var(--cor-acento)">
         <p class="dc-limites__titulo">Por que perguntamos</p>
         <p>${esc(p.lacuna.descricao)}</p>
-        <p class="dc-legenda">${p.referencias.nist_csf ? `NIST CSF 2.0 · ${esc(p.referencias.nist_csf)}. ` : ''}Peso ${p.peso} de 3.${p.critica ? ' Pergunta crítica.' : ''}</p>
+        <p class="dc-legenda">${p.referencias.nist_csf ? `NIST CSF 2.0 · ${esc(p.referencias.nist_csf)}.` : ''}${p.critica ? ' Pergunta crítica.' : ''}</p>
       </div>
-      <p class="dc-legenda">"Não sei" conta como resposta e vira um item para verificar com quem cuida da TI. As respostas valem por 180 dias. Use as teclas 0 a 4 para responder.</p>
+      <p class="dc-legenda">As respostas valem por até 180 dias.</p>
     </aside>
   </div>
 </section>`;
@@ -301,11 +303,11 @@ export const paginaAssess: Pagina = (main, params) => {
       if (camada === 1 && r.camadas.camada_2_liberada) {
         main.innerHTML = `
 <div class="dc-pilha dc-pilha--larga topo">
-  <p class="dc-sobretitulo">Triagem concluída · código <span class="dc-mono">${esc(r.codigo)}</span></p>
-  <h1 class="dc-titulo-pagina" tabindex="-1">Triagem: ${r.maturidade_percentual}%</h1>
-  <p class="dc-lead">A triagem passou de 40%, então vale aprofundar: mais ${q!.camadas[1].perguntas.length} perguntas, cerca de ${q!.camadas[1].tempo_estimado_min} minutos. O resultado fica mais preciso.</p>
+  <p class="dc-sobretitulo">${TIER1} concluído · código <span class="dc-mono">${esc(r.codigo)}</span></p>
+  <h1 class="dc-titulo-pagina" tabindex="-1">${TIER1}: ${r.maturidade_percentual}%</h1>
+  <p class="dc-lead">O resultado passou de 40%, então vale seguir para o ${TIER2}: mais ${q!.camadas[1].perguntas.length} perguntas, cerca de ${q!.camadas[1].tempo_estimado_min} minutos. O resultado fica mais preciso.</p>
   <div class="dc-linha">
-    <button class="dc-botao" type="button" data-camada2>Continuar com o aprofundamento</button>
+    <button class="dc-botao" type="button" data-camada2>Continuar com o ${TIER2}</button>
     <a class="dc-botao dc-botao--secundario" href="/maturidade/${encodeURIComponent(r.codigo)}">Ver o resultado agora</a>
   </div>
 </div>`;
