@@ -93,15 +93,21 @@ Legenda: ☐ a fazer · ◐ em andamento · ☑ feito · ⚠ depende de decisão
 ### Kezer — arquitetura, back e integração
 | Status | Demanda | Prazo |
 |---|---|---|
-| ☑ | Esqueleto do back (Node + Express + TypeScript + PostgreSQL) e Docker Compose (`back/`, `docker-compose.yml`; só a rota `GET /api/v1/saude` por enquanto) | 26/11 (feito 29/11) |
+| ☑ | Esqueleto do back (Node + Express + TypeScript + PostgreSQL) e Docker Compose (`back/`, `docker-compose.yml`) | 26/11 (feito 29/11) |
 | ☑ | Motor de score como função pura, testado com `conteudo/score/casos-teste.json` (aritmética decimal, arredondamento meio para cima) (`back/src/regras/score.ts`) | 27/11 (feito 29/11) |
 | ☑ | Cálculo do M a partir das respostas do Assess (mesma regra, mesmos casos de teste) (`back/src/regras/fator-m.ts`) | 30/11 (feito 29/11) |
-| ◐ | **API para o front**: criar caso, consultar andamento, cartão por protocolo, enviar e ler o Assess. Formato proposto em `docs/api.md` (1.0.0, 29/11); **rotas ainda não implementadas**. É o que falta para o front sair do modo demonstração | 27/11 → 03/12 |
-| ◐ | Contrato do Cartão do Incidente (`docs/contrato-cartao.json`, proposta de 29/11); falta fechar com o Jaime (§4 da `api.md`) e com o Brunno (§3) | 26/11 |
+| ☑ | **API para o front**: criar caso, andamento, cartão por protocolo, marcar ação, questionário e resultado do Assess (com o plano do Guide) e saúde, como em `docs/api.md` (1.1.0). Testada com o front apontando para o back (`VITE_API_URL=http://localhost:3100`): chat, cartão, acompanhamento, Assess e Guide | 27/11 → 03/12 (feito 01/12) |
+| ☑ | Contrato do Cartão do Incidente (`docs/contrato-cartao.json` 1.1.0), o mesmo que o front usa. Com a pipeline, vale o contrato do Jaime (`docs/contrato-pipeline.md` v0.1); a `api.md` §4 diz como o back o usa | 26/11 (feito 01/12) |
 | ☑ | Carga do conteúdo de `conteudo/` no banco (seed) e revalidação de `catalogo_id` e `registro_id`; o back não sobe com conteúdo inválido (`back/src/conteudo/`) | 28/11 (feito 29/11) |
-| ☑ | Ler os decimais de `conteudo/` como texto (`"1.15"`), nunca como número; não exibir como "Aplica-se" norma com `verificar: true`; MED só quando o meio é Pix (guia em `docs/conteudo.md`, seção 4) *(conferir: há teste sem ponto flutuante e a regra está na `api.md`)* | 28/11 (feito 29/11) |
-| ◐ | Fila para a chamada à pipeline: desenhada na `api.md` (estado `na_fila`, posição); sem código ainda. Latência atual da pipeline: 5–7 s por chamada, 71 s na primeira | 28/11 → 03/12 |
-| ☐ | Ligar o back à pipeline (`POST /v1/analisar` e `/v1/recomendar`) e montar o cartão | 03/12 |
+| ☑ | Ler os decimais de `conteudo/` como texto (`"1.15"`), nunca como número; não exibir como "Aplica-se" norma com `verificar: true`; MED só quando o meio é Pix (guia em `docs/conteudo.md`, seção 4) | 28/11 (feito 29/11) |
+| ☑ | Fila da análise, no próprio banco: até 3 tentativas (espera de 5 s e 20 s); se a pipeline seguir fora, o caso termina inconclusivo com "análise indisponível" e só ações seguras | 28/11 → 03/12 (feito 01/12) |
+| ☑ | Back ligado à pipeline (`/v1/analisar` e `/v1/recomendar`): o back confere a resposta, aplica limiar e R8 com as respostas do chat, calcula score e M e revalida o plano (só catálogo, MED só com Pix, PIX-C05 e PIX-I07 conforme o chat, norma com `verificar` sempre "a conferir"). Se `/v1/recomendar` falhar, o back monta o plano com a mesma regra. Os 30 relatos do conjunto-ouro passaram pela API com a pipeline real (modo regras) | 03/12 (feito 01/12) |
+| ☑ | Pipeline simulada no back (sem `PIPELINE_URL`): rótulos do conjunto-ouro e regras simples, no formato do Jaime. Plano B da demonstração se a VPN falhar | 01/12 |
+| ☐ | Deploy da demonstração: back e banco; pipeline numa máquina com VPN; front publicado com `VITE_API_URL`. Subir os limites de uso por IP (`LIMITE_CASOS_POR_HORA`, `LIMITE_CONSULTAS_POR_MINUTO`), porque na apresentação todos usam a mesma rede | 02/12 |
+| ☐ | Ensaio de ponta a ponta com o caso da demonstração (R03) e vídeo reserva | 03/12 |
+| ☐ | Esclarecimento de caso inconclusivo (`POST /casos/{protocolo}/esclarecimento`, uma rodada), se der tempo | 03/12 |
+| ☐ | Apoio à revisão de segurança do Brunno | 05–06/12 |
+| ☐ | Parte técnica do Anexo III, se pedirem | 09/12 |
 
 ### Jaime — classificadores, corpus e recomendação
 | Status | Demanda | Prazo |
@@ -137,7 +143,7 @@ Legenda: ☐ a fazer · ◐ em andamento · ☑ feito · ⚠ depende de decisão
 | ⚠ | Canal do MVP: só web, ou também Telegram/WhatsApp? (proposta: só web) | 27/11 |
 | ⚠ | Identificação do usuário: login simples ou só protocolo? (a grade de ocorrências precisa saber de quem é o caso) | 27/11 |
 | ☐ | Ensaiar o pitch de 3 min em 03/12 | 03/12 |
-| ☐ | **MVP de ponta a ponta** (front → back → pipeline → cartão). Hoje cada parte funciona sozinha; falta a API do back e a ligação com a pipeline | 03/12 |
+| ◐ | **MVP de ponta a ponta** (front → back → pipeline → cartão). Funciona localmente desde 01/12 (front com `VITE_API_URL`, back e pipeline do Jaime em modo regras); falta o deploy e o ensaio | 03/12 |
 
 ## 6. Pontos em conflito para resolver
 
@@ -157,6 +163,7 @@ Legenda: ☐ a fazer · ◐ em andamento · ☑ feito · ⚠ depende de decisão
 | 25/11 | Taxonomia do MVP: famílias F0–F8 | equipe |
 | 25/11 | Formato final do formulário e das perguntas do Assess: Wallace | equipe |
 | 01/12 | Formato do Assess: escala 0–4 com "Não sei" e "Não se aplica"; as 25 perguntas do Brunno (completas e mapeadas no NIST CSF 2.0 e no CIS v8.1); camadas do Brunno com limiar m ≥ 0,40 (fronteira entre os níveis Inicial e Básico); críticas Q05, Q09 e Q23, que cumprem o papel das eliminatórias; camadas chamadas "Triagem" e "Mapeamento" (na tela, "Tier 1 - Triagem" e "Tier 2 - Mapeamento"). Tier 1 do Wallace fora do MVP: saem do schema o campo `eliminatoria` e a origem `wallace-tier1`. PV-26 segue como pendência do Brunno | equipe |
+| 01/12 | Contrato com a pipeline: vale o do Jaime (`docs/contrato-pipeline.md` v0.1). `/v1/analisar` detecta e classifica; `/v1/recomendar` monta o plano e o enquadramento por regra; o back confere, calcula score e M e revalida o plano. O contrato do back com o front segue `docs/contrato-cartao.json` (1.1.0) | Kezer (a confirmar com o Jaime) |
 | 24/11 | Conteúdo curado em JSON com schema e validador (`python conteudo/_ferramentas/validar.py`); decisões e divergências em `docs/progresso-conteudo.md` (proposta, a validar) | Brunno |
 
 ## 8. Antes de publicar no repositório oficial
