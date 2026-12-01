@@ -1,11 +1,10 @@
 {
   "versao": "1.0.0",
-  "atualizado_em": "2026-11-24",
-  "situacao": "proposta",
+  "atualizado_em": "2026-12-01",
+  "situacao": "validado",
   "fonte": "Rascunho Questionário Assess (16/11/2026), 25 perguntas; Proposta Score e Fator M (24/11/2026), seções 3, 5 e 6",
-  "descricao": "Formulário de maturidade (Assess) que alimenta o fator M e o plano de prevenção (Guide). Cada pergunta traz os campos que o cálculo do M exige (id, funcao, peso, critica, familias) e a ligação com o catálogo (lacuna e acoes). Perguntas de outra origem (ex.: Tier 1 do Wallace) entram com os mesmos campos obrigatórios.",
+  "descricao": "Formulário de maturidade (Assess) que alimenta o fator M e o plano de prevenção (Guide). Cada pergunta traz os campos que o cálculo do M exige (id, funcao, peso, critica, familias) e a ligação com o catálogo (lacuna e acoes). Formato definido em 01/12/2026: escala 0–4 com \"Não sei\" e \"Não se aplica\", as 25 perguntas, duas camadas com limiar m ≥ 0,40 e 3 perguntas críticas (Q05, Q09, Q23). Perguntas de outra origem entram com os mesmos campos obrigatórios.",
   "pendencias": [
-    "TODO(wallace): alinhar com o Tier 1 (20 perguntas Sim/Parcial/Não, 5 eliminatórias, 80%). Cada pergunta nova precisa de id, funcao, peso, critica, familias, lacuna e acoes; origem 'wallace-tier1'. Sim/Parcial/Não equivale aos níveis 4/2/0.",
     "TODO(brunno): confirmar se PV-26 (privilégios mínimos) vira a 26ª pergunta ou fica só no playbook de ransomware."
   ],
   "escala_resposta": {
@@ -83,7 +82,7 @@
     },
     {
       "id": 2,
-      "nome": "Aprofundamento",
+      "nome": "Mapeamento",
       "tempo_estimado_min": 6,
       "perguntas": [
         "Q02",

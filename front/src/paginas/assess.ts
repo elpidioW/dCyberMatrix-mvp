@@ -10,7 +10,7 @@ import { avaliacaoLembrada, esc, lembrarAvaliacao } from '../util';
 export const NOMES_FUNCAO: Record<string, string> = { GV: 'Governar', ID: 'Identificar', PR: 'Proteger', DE: 'Detectar', RS: 'Responder', RC: 'Recuperar' };
 
 export const TIER1 = 'Tier 1 - Triagem';
-export const TIER2 = 'Tier 2 - Panorama';
+export const TIER2 = 'Tier 2 - Mapeamento';
 
 const SUB = 'Responda pelo que acontece hoje, não pelo que deveria acontecer. Não é preciso conhecer termos técnicos.';
 
