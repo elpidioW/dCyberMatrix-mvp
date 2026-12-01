@@ -1,0 +1,2 @@
+# opcional: busca por semelhança no bloco de apoio (PIPELINE_EMBEDDINGS=ligado)
+fastembed==0.9.1

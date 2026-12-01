@@ -1,0 +1,521 @@
+{
+ "versao": "0.1",
+ "fonte": "Taxonomia Ilícitos Cibernéticos (levantamento da equipe), via categorias.csv da base de conhecimento",
+ "tipos": [
+  {
+   "id": "1.1",
+   "rotulo": "Código malicioso e comprometimento de endpoints",
+   "pai": null
+  },
+  {
+   "id": "1.1.1",
+   "rotulo": "Vírus",
+   "pai": "1.1"
+  },
+  {
+   "id": "1.1.2",
+   "rotulo": "Worm",
+   "pai": "1.1"
+  },
+  {
+   "id": "1.1.3",
+   "rotulo": "Trojan",
+   "pai": "1.1"
+  },
+  {
+   "id": "1.1.4",
+   "rotulo": "Ransomware",
+   "pai": "1.1"
+  },
+  {
+   "id": "1.1.5",
+   "rotulo": "Spyware",
+   "pai": "1.1"
+  },
+  {
+   "id": "1.1.6",
+   "rotulo": "Infostealer",
+   "pai": "1.1"
+  },
+  {
+   "id": "1.1.7",
+   "rotulo": "Keylogger",
+   "pai": "1.1"
+  },
+  {
+   "id": "1.1.8",
+   "rotulo": "Rootkit",
+   "pai": "1.1"
+  },
+  {
+   "id": "1.1.9",
+   "rotulo": "RAT",
+   "pai": "1.1"
+  },
+  {
+   "id": "1.1.10",
+   "rotulo": "Backdoor",
+   "pai": "1.1"
+  },
+  {
+   "id": "1.1.11",
+   "rotulo": "Botnet",
+   "pai": "1.1"
+  },
+  {
+   "id": "1.1.12",
+   "rotulo": "Wiper",
+   "pai": "1.1"
+  },
+  {
+   "id": "1.1.13",
+   "rotulo": "Cryptojacking",
+   "pai": "1.1"
+  },
+  {
+   "id": "1.2",
+   "rotulo": "Engenharia social e fraude",
+   "pai": null
+  },
+  {
+   "id": "1.2.1",
+   "rotulo": "Phishing",
+   "pai": "1.2"
+  },
+  {
+   "id": "1.2.2",
+   "rotulo": "Spear phishing",
+   "pai": "1.2"
+  },
+  {
+   "id": "1.2.3",
+   "rotulo": "Whaling",
+   "pai": "1.2"
+  },
+  {
+   "id": "1.2.4",
+   "rotulo": "Smishing",
+   "pai": "1.2"
+  },
+  {
+   "id": "1.2.5",
+   "rotulo": "Vishing",
+   "pai": "1.2"
+  },
+  {
+   "id": "1.2.6",
+   "rotulo": "Quishing",
+   "pai": "1.2"
+  },
+  {
+   "id": "1.2.7",
+   "rotulo": "BEC",
+   "pai": "1.2"
+  },
+  {
+   "id": "1.2.8",
+   "rotulo": "Roubo de credenciais",
+   "pai": "1.2"
+  },
+  {
+   "id": "1.2.9",
+   "rotulo": "Credential stuffing",
+   "pai": "1.2"
+  },
+  {
+   "id": "1.2.10",
+   "rotulo": "Brute force (Ataque de Força Bruta)",
+   "pai": "1.2"
+  },
+  {
+   "id": "1.2.11",
+   "rotulo": "Password spraying",
+   "pai": "1.2"
+  },
+  {
+   "id": "1.2.12",
+   "rotulo": "MFA fatigue",
+   "pai": "1.2"
+  },
+  {
+   "id": "1.2.13",
+   "rotulo": "Account takeover (ATO)",
+   "pai": "1.2"
+  },
+  {
+   "id": "1.2.14",
+   "rotulo": "SIM swapping",
+   "pai": "1.2"
+  },
+  {
+   "id": "1.2.15",
+   "rotulo": "Roubo de identidade",
+   "pai": "1.2"
+  },
+  {
+   "id": "1.2.16",
+   "rotulo": "Deepfake para fraude",
+   "pai": "1.2"
+  },
+  {
+   "id": "1.2.17",
+   "rotulo": "Romance scam",
+   "pai": "1.2"
+  },
+  {
+   "id": "1.2.18",
+   "rotulo": "Investment scam / pig butchering",
+   "pai": "1.2"
+  },
+  {
+   "id": "1.2.19",
+   "rotulo": "Tech support scam",
+   "pai": "1.2"
+  },
+  {
+   "id": "1.2.20",
+   "rotulo": "Marketplace/non-delivery scam",
+   "pai": "1.2"
+  },
+  {
+   "id": "1.3",
+   "rotulo": "Rede e comunicação",
+   "pai": null
+  },
+  {
+   "id": "1.3.1",
+   "rotulo": "DoS",
+   "pai": "1.3"
+  },
+  {
+   "id": "1.3.2",
+   "rotulo": "DDoS",
+   "pai": "1.3"
+  },
+  {
+   "id": "1.3.3",
+   "rotulo": "MitM",
+   "pai": "1.3"
+  },
+  {
+   "id": "1.3.4",
+   "rotulo": "MitB",
+   "pai": "1.3"
+  },
+  {
+   "id": "1.3.5",
+   "rotulo": "Sniffing",
+   "pai": "1.3"
+  },
+  {
+   "id": "1.3.6",
+   "rotulo": "Spoofing",
+   "pai": "1.3"
+  },
+  {
+   "id": "1.3.7",
+   "rotulo": "ARP spoofing",
+   "pai": "1.3"
+  },
+  {
+   "id": "1.3.8",
+   "rotulo": "DNS poisoning",
+   "pai": "1.3"
+  },
+  {
+   "id": "1.3.9",
+   "rotulo": "DNS hijacking",
+   "pai": "1.3"
+  },
+  {
+   "id": "1.3.10",
+   "rotulo": "Session hijacking",
+   "pai": "1.3"
+  },
+  {
+   "id": "1.3.11",
+   "rotulo": "Evil twin",
+   "pai": "1.3"
+  },
+  {
+   "id": "1.4",
+   "rotulo": "Exploração de software/web/API",
+   "pai": null
+  },
+  {
+   "id": "1.4.1",
+   "rotulo": "Exploração de vulnerabilidade conhecida",
+   "pai": "1.4"
+  },
+  {
+   "id": "1.4.2",
+   "rotulo": "Zero-day",
+   "pai": "1.4"
+  },
+  {
+   "id": "1.4.3",
+   "rotulo": "SQL Injection",
+   "pai": "1.4"
+  },
+  {
+   "id": "1.4.4",
+   "rotulo": "XSS",
+   "pai": "1.4"
+  },
+  {
+   "id": "1.4.5",
+   "rotulo": "CSRF",
+   "pai": "1.4"
+  },
+  {
+   "id": "1.4.6",
+   "rotulo": "SSRF",
+   "pai": "1.4"
+  },
+  {
+   "id": "1.4.7",
+   "rotulo": "Command Injection",
+   "pai": "1.4"
+  },
+  {
+   "id": "1.4.8",
+   "rotulo": "Path Traversal",
+   "pai": "1.4"
+  },
+  {
+   "id": "1.4.9",
+   "rotulo": "Broken Access Control / falha de autorização",
+   "pai": "1.4"
+  },
+  {
+   "id": "1.4.10",
+   "rotulo": "Authentication failures",
+   "pai": "1.4"
+  },
+  {
+   "id": "1.4.11",
+   "rotulo": "XXE",
+   "pai": "1.4"
+  },
+  {
+   "id": "1.4.12",
+   "rotulo": "Malicious file upload",
+   "pai": "1.4"
+  },
+  {
+   "id": "1.5",
+   "rotulo": "Nuvem e SaaS",
+   "pai": null
+  },
+  {
+   "id": "1.5.1",
+   "rotulo": "Supply-chain attack",
+   "pai": "1.5"
+  },
+  {
+   "id": "1.5.2",
+   "rotulo": "Dependency confusion",
+   "pai": "1.5"
+  },
+  {
+   "id": "1.5.3",
+   "rotulo": "Typosquatting de pacote",
+   "pai": "1.5"
+  },
+  {
+   "id": "1.5.4",
+   "rotulo": "CI/CD compromise",
+   "pai": "1.5"
+  },
+  {
+   "id": "1.5.5",
+   "rotulo": "Cloud misconfiguration",
+   "pai": "1.5"
+  },
+  {
+   "id": "1.5.6",
+   "rotulo": "Cloud credential/token theft",
+   "pai": "1.5"
+  },
+  {
+   "id": "1.5.7",
+   "rotulo": "OAuth abuse",
+   "pai": "1.5"
+  },
+  {
+   "id": "1.6",
+   "rotulo": "Dispositivos móveis, IoT e ambientes físicos conectados",
+   "pai": null
+  },
+  {
+   "id": "1.6.1",
+   "rotulo": "Mobile banking trojan",
+   "pai": "1.6"
+  },
+  {
+   "id": "1.6.2",
+   "rotulo": "Stalkerware",
+   "pai": "1.6"
+  },
+  {
+   "id": "1.6.3",
+   "rotulo": "Malicious mobile app",
+   "pai": "1.6"
+  },
+  {
+   "id": "1.6.4",
+   "rotulo": "IoT botnet",
+   "pai": "1.6"
+  },
+  {
+   "id": "1.6.5",
+   "rotulo": "Firmware compromise",
+   "pai": "1.6"
+  },
+  {
+   "id": "1.6.6",
+   "rotulo": "Roteadores expostos",
+   "pai": "1.6"
+  },
+  {
+   "id": "1.6.7",
+   "rotulo": "ICS/SCADA compromise",
+   "pai": "1.6"
+  },
+  {
+   "id": "1.6.8",
+   "rotulo": "Manipulação de processo industrial",
+   "pai": "1.6"
+  },
+  {
+   "id": "1.6.9",
+   "rotulo": "Ataque à infraestrutura crítica",
+   "pai": "1.6"
+  },
+  {
+   "id": "1.7",
+   "rotulo": "Dados, privacidade e impacto",
+   "pai": null
+  },
+  {
+   "id": "1.7.1",
+   "rotulo": "Data breach",
+   "pai": "1.7"
+  },
+  {
+   "id": "1.7.2",
+   "rotulo": "Exfiltração",
+   "pai": "1.7"
+  },
+  {
+   "id": "1.7.3",
+   "rotulo": "Insider threat",
+   "pai": "1.7"
+  },
+  {
+   "id": "1.7.4",
+   "rotulo": "Defacement",
+   "pai": "1.7"
+  },
+  {
+   "id": "1.7.5",
+   "rotulo": "Doxxing",
+   "pai": "1.7"
+  },
+  {
+   "id": "1.7.6",
+   "rotulo": "Extorsão digital",
+   "pai": "1.7"
+  },
+  {
+   "id": "1.7.7",
+   "rotulo": "Sextorsão",
+   "pai": "1.7"
+  },
+  {
+   "id": "1.7.8",
+   "rotulo": "Destruição de dados",
+   "pai": "1.7"
+  },
+  {
+   "id": "1.8",
+   "rotulo": "Ciberespionagem, cyberwarfare e hacktivismo",
+   "pai": null
+  },
+  {
+   "id": "1.8.1",
+   "rotulo": "Cyberespionage",
+   "pai": "1.8"
+  },
+  {
+   "id": "1.8.2",
+   "rotulo": "Cyberwarfare / operações cibernéticas de conflito",
+   "pai": "1.8"
+  },
+  {
+   "id": "1.8.3",
+   "rotulo": "Ataques contra infraestrutura crítica",
+   "pai": "1.8"
+  },
+  {
+   "id": "1.8.4",
+   "rotulo": "Hacktivismo",
+   "pai": "1.8"
+  },
+  {
+   "id": "1.8.5",
+   "rotulo": "FIMI/operação de influência",
+   "pai": "1.8"
+  },
+  {
+   "id": "1.9",
+   "rotulo": "Ameaças emergentes associadas à IA",
+   "pai": null
+  },
+  {
+   "id": "1.9.1",
+   "rotulo": "Phishing assistido por IA",
+   "pai": "1.9"
+  },
+  {
+   "id": "1.9.2",
+   "rotulo": "Deepfake de voz",
+   "pai": "1.9"
+  },
+  {
+   "id": "1.9.3",
+   "rotulo": "Deepfake de vídeo",
+   "pai": "1.9"
+  },
+  {
+   "id": "1.9.4",
+   "rotulo": "AI-assisted impersonation",
+   "pai": "1.9"
+  },
+  {
+   "id": "1.9.5",
+   "rotulo": "Prompt injection",
+   "pai": "1.9"
+  },
+  {
+   "id": "1.9.6",
+   "rotulo": "Data poisoning",
+   "pai": "1.9"
+  },
+  {
+   "id": "1.9.7",
+   "rotulo": "Model poisoning",
+   "pai": "1.9"
+  },
+  {
+   "id": "1.9.8",
+   "rotulo": "Model theft/extraction",
+   "pai": "1.9"
+  },
+  {
+   "id": "1.9.9",
+   "rotulo": "AI supply-chain attack",
+   "pai": "1.9"
+  }
+ ]
+}
