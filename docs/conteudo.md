@@ -111,7 +111,7 @@ python -m pytest conteudo/_ferramentas/tests
 ```
 
 - Os campos `esperado` não são editados à mão: saem de `--regenerar`. O campo `valor_da_fonte` (número publicado num documento) é o oráculo independente: se a regra mudar e o documento não, o validador acusa.
-- Pergunta nova (por exemplo, do Tier 1): preencha `id`, `funcao`, `peso`, `critica`, `familias`, `lacuna`, `acoes`, `camada` e `origem: "wallace-tier1"`; inclua a lacuna nas ações de prevenção correspondentes.
+- Pergunta nova: preencha `id`, `funcao`, `peso`, `critica`, `familias`, `lacuna`, `acoes`, `camada` e `origem`; uma origem nova precisa entrar na lista do schema (`_schemas/questionario.schema.json`). Inclua a lacuna nas ações de prevenção correspondentes.
 - Arquivo novo em `conteudo/`: registre o schema em `ARQUIVOS`, no topo de `validar.py`.
 
 ## 7. Ferramentas

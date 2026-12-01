@@ -154,7 +154,7 @@ Legenda: ☐ a fazer · ◐ em andamento · ☑ feito · ⚠ depende de decisão
 | 25/11 | Brunno implementa o front: chat guiado (devolve resumo + protocolo) e página do incidente com o resultado completo; também assume o front antes atribuído ao Kezer | equipe |
 | 25/11 | Taxonomia do MVP: famílias F0–F8 | equipe |
 | 25/11 | Formato final do formulário e das perguntas do Assess: Wallace | equipe |
-| 01/12 | Formato do Assess: escala 0–4 com "Não sei" e "Não se aplica"; as 25 perguntas do Brunno (completas e mapeadas no NIST CSF 2.0 e no CIS v8.1); camadas do Brunno com limiar m ≥ 0,40 (fronteira entre os níveis Inicial e Básico); críticas Q05, Q09 e Q23. Tier 1 fora do MVP. PV-26 segue como pendência do Brunno | equipe |
+| 01/12 | Formato do Assess: escala 0–4 com "Não sei" e "Não se aplica"; as 25 perguntas do Brunno (completas e mapeadas no NIST CSF 2.0 e no CIS v8.1); camadas do Brunno com limiar m ≥ 0,40 (fronteira entre os níveis Inicial e Básico); críticas Q05, Q09 e Q23, que cumprem o papel das eliminatórias; camadas chamadas "Triagem" e "Mapeamento" (na tela, "Tier 1 - Triagem" e "Tier 2 - Mapeamento"). Tier 1 do Wallace fora do MVP: saem do schema o campo `eliminatoria` e a origem `wallace-tier1`. PV-26 segue como pendência do Brunno | equipe |
 | 24/11 | Conteúdo curado em JSON com schema e validador (`python conteudo/_ferramentas/validar.py`); decisões e divergências em `docs/progresso-conteudo.md` (proposta, a validar) | Brunno |
 
 ## 8. Antes de publicar no repositório oficial
