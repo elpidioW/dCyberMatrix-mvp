@@ -2,7 +2,7 @@
 
 > Repositório de trabalho da equipe (não é o repositório oficial da ferramenta). Serve para juntar as produções de cada um e dar corpo ao MVP até o pitch.
 > Qualquer membro pode editar: atualize o status e acrescente tarefas **na sua própria seção**; decisões vão no registro (seção 7), com data. Mudança na seção de outra pessoa: avise no Discord. Edite em branch curta + PR, para evitar conflito.
-> Última atualização: 25/11/2026, após a reunião da equipe (divisão de tarefas confirmada; MVP inclui o Assess).
+> Última atualização: 01/12/2026. O Brunno conferiu o repositório (código e commits até o merge do PR #7) e atualizou o status de todas as seções; nas seções do Kezer, do Jaime e do Wallace, cada um confirma no Discord se está correto. Itens marcados com *(conferir)* foram deduzidos do código, sem rodar os testes.
 
 ## 1. Calendário oficial (comunicado da coordenação PIEMP/UFG)
 
@@ -73,16 +73,19 @@ Legenda: ☐ a fazer · ◐ em andamento · ☑ feito · ⚠ depende de decisão
 | ☑ | Playbook Pix/boleto | 25/11 | `conteudo/playbooks/` |
 | ☑ | Catálogo completo de playbooks e ações de prevenção (com `catalogo_id`) | 27/11 | `conteudo/playbooks/` |
 | ☑ | Conjunto-ouro de 30 relatos (inclui casos sem ataque e inconclusivos) | 30/11 | `conteudo/conjunto-ouro/` |
-| ☐ | Conteúdo do chat guiado: perguntas fixas, orientações por família, textos de consentimento | 01–02/12 | `conteudo/chatbot/` |
-| ☐ | Texto de limites (orienta, não é parecer jurídico) | 03/12 | `conteudo/chatbot/` |
+| ☑ | Conteúdo do chat guiado: textos das telas, 6 perguntas fixas com condição de exibição, consentimento versionado (1.0.0) e resumo por estado e por família, com schema e validação contra o contrato do back | 01–02/12 (feito 01/12) | `conteudo/chatbot/` |
+| ☑ | Texto de limites (orienta, não é parecer jurídico; LIM-01 a LIM-06) | 03/12 (feito 01/12) | `conteudo/chatbot/limites.json` |
+| ☑ | Chat do front lendo `conteudo/chatbot/` (textos, perguntas, consentimento, resumo e limites); sem texto fixo no código | 02/12 (feito 01/12) | `front/src/chat-conteudo.ts` |
+| ⚠ | Consentimento: definir prazo de guarda do relato, como pedir exclusão e o artigo da LGPD da base legal (seções com `verificar: true`, que o chat ainda não mostra) | junto da revisão de segurança (05–06/12) | `conteudo/chatbot/consentimento.json` |
 | ☑ | Design visual v1 (tokens, componentes e telas de referência: chat, incidente, acompanhamento e Assess), com contraste AA e validação automatizados. Guia em `docs/design.md`; decisões da equipe pendentes em `docs/progresso-design.md` (símbolo, tipografia, F0). Protótipo web repaginado em `design/prototipo/` (com 3 casos fictícios) e 17 imagens de uso fictício em `design/apresentacao/imagens/` | 28/11 (feito 25/11) | `design/` |
 | ☑ | Referência de layout única: telas de página única (`design/telas/`) tiradas do repositório; o front segue `design/prototipo/prototipo-v1.html` (decisão D26 em `docs/progresso-design.md`) | 01/12 | `design/` |
 | ☑ | `design/_revisar/` e `design/_ferramentas/` fora do repositório (`.gitignore`), mantidos só localmente (D27) | 01/12 | `design/` |
-| ☐ | **Front: chat guiado** (web). Ao fim da análise, o chat devolve só um resumo curto e o número do protocolo | 02/12 | `front/` |
-| ☐ | **Front: página do incidente** (resultado completo por protocolo: score, justificativa, ações e prazos) e acompanhamento | 02/12 | `front/` |
-| ☐ | **Front: telas do Assess** (formulário em camadas, resultado da maturidade) | 02/12 | `front/` |
-| ⚠ | Decidir se a página do incidente mostra o número do score de F0 (teto 15) ou só "sem ameaça" (dúvida 3 de `docs/progresso-conteudo.md`) | 28/11 | `front/` |
-| ◐ | Adaptar `conteudo/assess/` ao formato final de formulário e perguntas definido pelo Wallace (25 perguntas e schema prontos) | 1 dia após a definição | `conteudo/assess/` |
+| ☑ | **Front: chat guiado** (web). Ao fim da análise, o chat devolve só um resumo curto e o número do protocolo. Base feita pelo Wallace (Vite/TS) e refeita no layout do protótipo v1 (barra lateral com Assess, Guide e Chat), PR #7 em 01/12 | 02/12 (feito 01/12) | `front/` |
+| ☑ | **Front: página do incidente** (resultado completo por protocolo: score, justificativa, ações e prazos) e acompanhamento | 02/12 (feito 01/12) | `front/` |
+| ☑ | **Front: telas do Assess** (`/assess`) e resultado da maturidade na seção Guide (`/guide`) | 02/12 (feito 01/12) | `front/` |
+| ◐ | **Front ligado ao back.** Hoje o front roda em modo demonstração (sem `VITE_API_URL`, usa `front/src/api/demonstracao.ts`); depende das rotas da API (Kezer) | 03/12 | `front/` |
+| ☑ | Score de F0 na página do incidente: selo "sem ameaça" em destaque e o número só na legenda ("teto de 15 para casos sem ameaça"), como está em `front/src/paginas/incidente.ts` (dúvida 3 de `docs/progresso-conteudo.md`) | 28/11 (feito 01/12) | `front/` |
+| ☑ | Adaptar `conteudo/assess/` ao formato final (definido em 01/12: mantém as 25 perguntas, a escala 0–4 e as camadas; questionário marcado como `validado`) | 01/12 | `conteudo/assess/` |
 | ☐ | Revisão de segurança do MVP + parecer | 05–06/12 | `docs/revisao-seguranca.md` |
 | ☐ | Anexo III: seções 3, 4 e 8 | 07/12 | fora do repo |
 | ☐ | Remarcar com o desenvolvedor do dFrui (fluxo guiado apontando para os nossos modelos) e contatar a equipe do IA Hub sobre o cálculo do percentual | esta semana | `docs/` |
@@ -90,53 +93,57 @@ Legenda: ☐ a fazer · ◐ em andamento · ☑ feito · ⚠ depende de decisão
 ### Kezer — arquitetura, back e integração
 | Status | Demanda | Prazo |
 |---|---|---|
-| ☐ | Esqueleto do back (Node + Express + TypeScript + PostgreSQL) e Docker Compose | 26/11 |
-| ☐ | Motor de score como função pura, testado com `conteudo/score/casos-teste.json` (aritmética decimal, arredondamento meio para cima) | 27/11 |
-| ☐ | Cálculo do M a partir das respostas do Assess (mesma regra, mesmos casos de teste) | 30/11 |
-| ☐ | **API para o front**: criar caso, consultar andamento, cartão por protocolo, enviar e ler o Assess; formato em `docs/api.md` (o front começa com dados de exemplo até lá) | 27/11 |
-| ☐ | Contrato do Cartão do Incidente fechado com o Jaime (`docs/contrato-cartao.json`) | 26/11 |
-| ☐ | Carga do conteúdo de `conteudo/` no banco (seed) e revalidação de `catalogo_id` e `registro_id` | 28/11 |
-| ☐ | Ler os decimais de `conteudo/` como texto (`"1.15"`), nunca como número; não exibir como "Aplica-se" norma com `verificar: true`; MED só quando o meio é Pix (guia em `docs/conteudo.md`, seção 4) | 28/11 |
-| ☐ | Fila para a chamada à pipeline (latência do modelo local de 78–85 s) | 28/11 |
+| ☑ | Esqueleto do back (Node + Express + TypeScript + PostgreSQL) e Docker Compose (`back/`, `docker-compose.yml`; só a rota `GET /api/v1/saude` por enquanto) | 26/11 (feito 29/11) |
+| ☑ | Motor de score como função pura, testado com `conteudo/score/casos-teste.json` (aritmética decimal, arredondamento meio para cima) (`back/src/regras/score.ts`) | 27/11 (feito 29/11) |
+| ☑ | Cálculo do M a partir das respostas do Assess (mesma regra, mesmos casos de teste) (`back/src/regras/fator-m.ts`) | 30/11 (feito 29/11) |
+| ◐ | **API para o front**: criar caso, consultar andamento, cartão por protocolo, enviar e ler o Assess. Formato proposto em `docs/api.md` (1.0.0, 29/11); **rotas ainda não implementadas**. É o que falta para o front sair do modo demonstração | 27/11 → 03/12 |
+| ◐ | Contrato do Cartão do Incidente (`docs/contrato-cartao.json`, proposta de 29/11); falta fechar com o Jaime (§4 da `api.md`) e com o Brunno (§3) | 26/11 |
+| ☑ | Carga do conteúdo de `conteudo/` no banco (seed) e revalidação de `catalogo_id` e `registro_id`; o back não sobe com conteúdo inválido (`back/src/conteudo/`) | 28/11 (feito 29/11) |
+| ☑ | Ler os decimais de `conteudo/` como texto (`"1.15"`), nunca como número; não exibir como "Aplica-se" norma com `verificar: true`; MED só quando o meio é Pix (guia em `docs/conteudo.md`, seção 4) *(conferir: há teste sem ponto flutuante e a regra está na `api.md`)* | 28/11 (feito 29/11) |
+| ◐ | Fila para a chamada à pipeline: desenhada na `api.md` (estado `na_fila`, posição); sem código ainda. Latência atual da pipeline: 5–7 s por chamada, 71 s na primeira | 28/11 → 03/12 |
+| ☐ | Ligar o back à pipeline (`POST /v1/analisar` e `/v1/recomendar`) e montar o cartão | 03/12 |
 
 ### Jaime — classificadores, corpus e recomendação
 | Status | Demanda | Prazo |
 |---|---|---|
 | ◐ | Anotação Attack Flow (MITRE) + CISA ligada às categorias | em andamento |
-| ☐ | **Classificador de detecção** (confiança de ser golpe/ataque), mesmo que simples | 30/11 |
-| ☐ | **Classificador de família** restrito à taxonomia F0–F8, com motivos (explicabilidade) e fatores I/E/D/A/U de 0 a 4 | 30/11 |
-| ☐ | Expor como serviço HTTP (`pipeline/`), endpoints analisar / classificar / chat | 01/12 |
-| ☐ | Plano B: classificador por regras/palavra-chave caso o treino não fique pronto até 30/11 | 28/11 |
-| ☐ | Mascaramento de dados pessoais (CPF, cartão, e-mail, telefone, CNPJ, RG) antes do modelo | 30/11 |
-| ☐ | Corpus normativo (1.293 dispositivos, 7.070 itens técnicos) exportado como base normativa com `registro_id` | 30/11 |
-| ☐ | Preencher `registro_id` em `conteudo/normas/normas.json` com os dispositivos do corpus; usar o `dev` do conjunto-ouro para ajustar e o `teste` só para medir (rótulo `deteccao` para o classificador 1) | 30/11 |
-| ⚠ | Decidir modelo local (GPU da UFG) ou API na demonstração e registrar aqui, com a URL estável | 27/11 |
+| ☑ | **Classificador de detecção** (confiança de ser golpe/ataque): regras + `gemma2:9b` combinados (`POST /v1/analisar`). No `teste` de 29/11: detecção 16/18, estado 14/18 | 30/11 (feito 29/11) |
+| ☑ | **Classificador de família** restrito à taxonomia F0–F8, com motivos e fatores. No `teste` de 29/11: família 9/16, estágio 8/16 (ponto fraco para a demonstração) | 30/11 (feito 29/11) |
+| ☑ | Serviço HTTP (`pipeline/`): `GET /v1/saude`, `POST /v1/analisar`, `POST /v1/recomendar` (ações por playbook e fundamentação). Não há endpoint de chat nem autenticação (só rede confiável) | 01/12 (feito 29/11) |
+| ☑ | Plano B por regras: `PIPELINE_MOTOR=regras`, que também é a resposta automática quando o modelo falha | 28/11 (feito 29/11) |
+| ☑ | Mascaramento de dados pessoais antes do modelo (`pipeline/app/mascaramento.py`) *(conferir quais tipos de dado cobre)* | 30/11 (feito 29/11) |
+| ◐ | Base normativa: RAG embrionário com 758 artigos e 901 referências (`pipeline/dados/base_conhecimento.json`); 21 das 30 normas de `normas.json` estão no corpus (faltam as Leis 12.737 e 14.155, seis artigos do CP e o MED) | 30/11 |
+| ◐ | `registro_id` em `conteudo/normas/normas.json` continua `null` nas 30 normas: o vínculo hoje fica dentro da pipeline. Avaliação feita com o `dev` para ajustar e o `teste` para medir | 30/11 |
+| ◐ | Modelo na demonstração: na prática, local (`gemma2:9b` no Ollama do servidor da UFG, exige VPN). Falta registrar a decisão e a URL estável, e definir o plano se a VPN falhar no dia (modo `regras`) | 27/11 → 03/12 |
 | ⚠ | ISOs sem fonte oficial: não entram no corpus até haver acesso legítimo | — |
 
 ### Wallace — negócio, Assess e roadmap
 | Status | Demanda | Prazo |
 |---|---|---|
-| ◐ | **Definir o formato final do formulário e das perguntas** do Assess (escala, camadas, eliminatórias, limiar) e subir em `conteudo/assess/` | 27/11 |
+| ☑ | **Definir o formato final do formulário e das perguntas** do Assess: definido em 01/12 (seção 7) | 01/12 |
 | ☐ | Conferir no texto oficial as normas com `verificar: true` em `conteudo/normas/normas.json` (artigos do CP, LGPD arts. 41, 44, 47 e 49, artigos da Res. CD/ANPD 15/2024, prazo em dobro, MED) | 28/11 |
 | ☐ | Tabela de equivalência entre as famílias F0–F8 e a taxonomia da Wiki (`conteudo/taxonomia/equivalencia.json`), para a integração depois do MVP | depois do MVP |
-| ☐ | Roteiro do pitch de 3 min (04/12) e de 5 min (Demoday) | 02/12 |
+| ☐ | Roteiro do pitch de 3 min (04/12) e de 5 min (Demoday) *(nada no repositório; pode estar fora dele)* | 02/12 |
+| ◐ | Merge do branch `feat/assess-formato` (formato final do Assess, 01/12) | 02/12 |
+| ☑ | Front: base do chat, cartão, acompanhamento e Assess com Vite; módulos renomeados para Chat, Assess e Guide (`/assess`, `/guide`) | feito 01/12 |
 
 ### Equipe (decisões em conjunto)
 | Status | Decisão | Até |
 |---|---|---|
 | ☑ | Corte do MVP: inclui o Assess (decidido em 25/11, vale até alguém revogar) | 25/11 |
 | ☑ | Chat guiado, página do incidente e front: Brunno | 25/11 |
-| ⚠ | Modelo local ou API na demonstração: com o Jaime (seção dele) | 27/11 |
+| ◐ | Modelo local ou API na demonstração: na prática, local (seção do Jaime); falta registrar | 27/11 |
 | ⚠ | Público do MVP: empresa (PME) ou pessoa comum? (pessoa física usa M = 1,00). Levar ao professor na sexta | 27/11 |
 | ⚠ | Canal do MVP: só web, ou também Telegram/WhatsApp? (proposta: só web) | 27/11 |
 | ⚠ | Identificação do usuário: login simples ou só protocolo? (a grade de ocorrências precisa saber de quem é o caso) | 27/11 |
 | ☐ | Ensaiar o pitch de 3 min em 03/12 | 03/12 |
+| ☐ | **MVP de ponta a ponta** (front → back → pipeline → cartão). Hoje cada parte funciona sozinha; falta a API do back e a ligação com a pipeline | 03/12 |
 
 ## 6. Pontos em conflito para resolver
 
-1. **Dois formatos de questionário.** O Tier 1 do Wallace usa Sim/Parcial/Não (2/1/0), 20 perguntas, 5 eliminatórias e libera o Tier 2 com 80%. A proposta do Brunno (24/11) usa escala 0–4, 11 de triagem + 14 de aprofundamento e libera a camada 2 com maturidade ≥ 40%. As duas podem conviver: Sim/Parcial/Não equivale aos níveis 4/2/0 da escala, e o cálculo do M só precisa que cada pergunta tenha `id`, `funcao`, `peso`, `critica` e `familias`. **Encaminhado em 25/11:** o Wallace define o formato final; o Brunno adapta o conteúdo e o Kezer, o cálculo.
+1. **Dois formatos de questionário.** O Tier 1 do Wallace usa Sim/Parcial/Não (2/1/0), 20 perguntas, 5 eliminatórias e libera o Tier 2 com 80%. A proposta do Brunno (24/11) usa escala 0–4, 11 de triagem + 14 de aprofundamento e libera a camada 2 com maturidade ≥ 40%. As duas podem conviver: Sim/Parcial/Não equivale aos níveis 4/2/0 da escala, e o cálculo do M só precisa que cada pergunta tenha `id`, `funcao`, `peso`, `critica` e `familias`. **Resolvido em 01/12:** vale a proposta do Brunno (escala 0–4 com "Não sei" e "Não se aplica", 25 perguntas, triagem de 11 + aprofundamento de 14, limiar m ≥ 0,40, críticas Q05, Q09 e Q23). O Tier 1 (feito com o COBIT como referência) não entra no MVP. Sem mudança no cálculo do M.
 2. **Duas taxonomias.** F0–F8 (usada no score, no conjunto-ouro e no protótipo) e a do padrão Diego (Wiki). **Resolvido em 25/11:** vale a de famílias (F0–F8). A equivalência com a Wiki fica para a integração.
-3. **Classificadores ainda não treinados** a 10 dias do pitch. Por isso o plano B por regras (seção 5, Jaime).
+3. **Classificadores ainda não treinados** a 10 dias do pitch. Por isso o plano B por regras (seção 5, Jaime). **Atualizado em 01/12:** a pipeline roda com regras + modelo e tem o modo só regras como reserva; o ponto fraco agora é a família (9/16 no `teste`).
 
 ## 7. Registro de decisões
 
@@ -149,6 +156,7 @@ Legenda: ☐ a fazer · ◐ em andamento · ☑ feito · ⚠ depende de decisão
 | 25/11 | Brunno implementa o front: chat guiado (devolve resumo + protocolo) e página do incidente com o resultado completo; também assume o front antes atribuído ao Kezer | equipe |
 | 25/11 | Taxonomia do MVP: famílias F0–F8 | equipe |
 | 25/11 | Formato final do formulário e das perguntas do Assess: Wallace | equipe |
+| 01/12 | Formato do Assess: escala 0–4 com "Não sei" e "Não se aplica"; as 25 perguntas do Brunno (completas e mapeadas no NIST CSF 2.0 e no CIS v8.1); camadas do Brunno com limiar m ≥ 0,40 (fronteira entre os níveis Inicial e Básico); críticas Q05, Q09 e Q23, que cumprem o papel das eliminatórias; camadas chamadas "Triagem" e "Mapeamento" (na tela, "Tier 1 - Triagem" e "Tier 2 - Mapeamento"). Tier 1 do Wallace fora do MVP: saem do schema o campo `eliminatoria` e a origem `wallace-tier1`. PV-26 segue como pendência do Brunno | equipe |
 | 24/11 | Conteúdo curado em JSON com schema e validador (`python conteudo/_ferramentas/validar.py`); decisões e divergências em `docs/progresso-conteudo.md` (proposta, a validar) | Brunno |
 
 ## 8. Antes de publicar no repositório oficial

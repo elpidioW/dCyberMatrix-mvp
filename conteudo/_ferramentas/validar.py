@@ -41,7 +41,14 @@ ARQUIVOS: dict[str, str] = {
     "playbooks/catalogo.json": "catalogo.schema.json",
     "assess/questionario.json": "questionario.schema.json",
     "conjunto-ouro/relatos.json": "relatos.schema.json",
+    "chatbot/fluxo.json": "chatbot-fluxo.schema.json",
+    "chatbot/consentimento.json": "chatbot-consentimento.schema.json",
+    "chatbot/resumos.json": "chatbot-resumos.schema.json",
+    "chatbot/limites.json": "chatbot-limites.schema.json",
 }
+
+# Contrato do back: as chaves e os valores do chat precisam bater com ele.
+CONTRATO = CONTEUDO.parent / "docs" / "contrato-cartao.json"
 
 # Padrões de id procurados dentro de qualquer texto. Um id citado em texto
 # também precisa existir (ex.: "siga o PB-SEN" exige o playbook PB-SEN).
@@ -676,10 +683,117 @@ def textos_com_relato(no: Any, caminho: str = "") -> Iterator[tuple[str, str]]:
         yield caminho, no
 
 
+# ---------------------------------------------------------------- chatbot
+
+# Marcadores {nome} aceitos nos textos do chat; o front substitui cada um.
+MARCADORES_CHAT = {"atual", "maximo", "minimo", "total", "respondidas", "hora", "posicao", "titulo"}
+PADRAO_MARCADOR = re.compile(r"\{([^{}]*)\}")
+ARQUIVOS_CHAT = ("chatbot/fluxo.json", "chatbot/consentimento.json", "chatbot/resumos.json", "chatbot/limites.json")
+
+
+def ler_contrato(caminho: Path = CONTRATO) -> dict[str, Any] | None:
+    if not caminho.exists():
+        return None
+    return json.loads(caminho.read_text(encoding="utf-8"))
+
+
+def enums_do_contrato(contrato: dict[str, Any]) -> tuple[set[str], set[str], dict[str, set[str]]]:
+    """Perfis, tipos de relato e, para cada resposta guiada, os valores aceitos."""
+    d = contrato["$defs"]
+    respostas: dict[str, set[str]] = {}
+    for chave, prop in d["respostasGuiadas"]["properties"].items():
+        if "$ref" in prop:
+            prop = d[prop["$ref"].rsplit("/", 1)[-1]]
+        respostas[chave] = set(prop["enum"])
+    return set(d["perfil"]["enum"]), set(d["tipoRelato"]["enum"]), respostas
+
+
+def checar_chatbot(docs: dict[str, Any], contrato: dict[str, Any] | None = None) -> Erros:
+    fluxo = docs.get("chatbot/fluxo.json")
+    if fluxo is None:
+        return []
+    erros: Erros = []
+    onde = "chatbot/fluxo.json"
+    contrato = contrato if contrato is not None else ler_contrato()
+
+    perfis = [o["valor"] for o in fluxo["perfis"]]
+    tipos = [o["valor"] for o in fluxo["tipos_relato"]]
+    chaves = [q["chave"] for q in fluxo["perguntas"]]
+    for nome, lista in (("perfil", perfis), ("tipo_relato", tipos), ("pergunta", chaves)):
+        for d in sorted(duplicados(lista)):
+            erros.append(f"{onde}: {nome} repetido: {d}")
+
+    if contrato is None:
+        AVISOS.add("chatbot: docs/contrato-cartao.json ausente; chaves do chat não conferidas com o contrato")
+    else:
+        c_perfis, c_tipos, c_resp = enums_do_contrato(contrato)
+        if set(perfis) != c_perfis:
+            erros.append(f"{onde}: perfis {sorted(perfis)} diferem do contrato {sorted(c_perfis)}")
+        if set(tipos) != c_tipos:
+            erros.append(f"{onde}: tipos_relato {sorted(tipos)} diferem do contrato {sorted(c_tipos)}")
+        for q in fluxo["perguntas"]:
+            aceitos = c_resp.get(q["chave"])
+            if aceitos is None:
+                erros.append(f"{onde}: pergunta '{q['chave']}' não existe em respostasGuiadas do contrato")
+                continue
+            valores = {o["valor"] for o in q["opcoes"]}
+            if valores != aceitos:
+                erros.append(f"{onde}: opções de '{q['chave']}' {sorted(valores)} diferem do contrato {sorted(aceitos)}")
+        for chave in sorted(set(c_resp) - set(chaves)):
+            erros.append(f"{onde}: resposta '{chave}' do contrato sem pergunta no chat")
+
+    # condições de exibição: só valores conhecidos e só respostas de perguntas anteriores
+    opcoes_por_chave = {q["chave"]: {o["valor"] for o in q["opcoes"]} for q in fluxo["perguntas"]}
+    anteriores: set[str] = set()
+    for q in fluxo["perguntas"]:
+        cond = q["mostrar_se"]
+        for v in cond.get("perfil", []):
+            if v not in perfis:
+                erros.append(f"{onde}: '{q['chave']}' mostrar_se.perfil cita '{v}', que não existe")
+        for v in cond.get("tipo_relato", []):
+            if v not in tipos:
+                erros.append(f"{onde}: '{q['chave']}' mostrar_se.tipo_relato cita '{v}', que não existe")
+        for chave, valores in cond.get("respostas", {}).items():
+            if chave not in anteriores:
+                erros.append(f"{onde}: '{q['chave']}' depende de '{chave}', que não é pergunta anterior")
+                continue
+            for v in valores:
+                if v not in opcoes_por_chave[chave]:
+                    erros.append(f"{onde}: '{q['chave']}' depende de '{chave}' = '{v}', opção inexistente")
+        anteriores.add(q["chave"])
+
+    if fluxo["relato"]["minimo"] > fluxo["relato"]["maximo"]:
+        erros.append(f"{onde}: relato.minimo maior que relato.maximo")
+
+    consent = docs.get("chatbot/consentimento.json")
+    if consent:
+        pendente = any(sec["verificar"] for sec in consent["secoes"])
+        if consent["verificar"] != pendente:
+            erros.append("chatbot/consentimento.json: 'verificar' da raiz precisa ser true enquanto alguma seção tiver verificar: true")
+
+    resumos = docs.get("chatbot/resumos.json")
+    if resumos:
+        fams = [f["familia"] for f in resumos["familias"]]
+        for d in sorted(duplicados(fams)):
+            erros.append(f"chatbot/resumos.json: família repetida: {d}")
+        faltam = {f"F{i}" for i in range(9)} - set(fams)
+        if faltam:
+            erros.append(f"chatbot/resumos.json: faltam as famílias {sorted(faltam)}")
+
+    for rel in ARQUIVOS_CHAT:
+        if rel not in docs:
+            continue
+        for caminho, texto in textos(docs[rel]):
+            for nome in PADRAO_MARCADOR.findall(texto):
+                if nome not in MARCADORES_CHAT:
+                    erros.append(f"{rel}:{caminho}: marcador {{{nome}}} desconhecido (aceitos: {sorted(MARCADORES_CHAT)})")
+    return erros
+
+
 # ---------------------------------------------------------------- execução
 
 CHECAGENS: list[Callable[[dict[str, Any]], Erros]] = [
-    checar_schemas, checar_referencias, checar_score, checar_privacidade,
+    checar_schemas, checar_referencias, checar_score, checar_privacidade, checar_chatbot,
 ]
 
 
@@ -828,7 +942,32 @@ def _defeitos() -> list[tuple[str, Callable[[dict[str, Any]], Erros]]]:
     def divisao_declarada_errada(d: dict[str, Any]) -> None:
         d["conjunto-ouro/relatos.json"]["relatos"][0]["conjunto"] = "teste"
 
+    def opcao_fora_do_contrato(d: dict[str, Any]) -> None:
+        q = next(q for q in d["chatbot/fluxo.json"]["perguntas"] if q["chave"] == "meio_pagamento")
+        q["opcoes"].append({"valor": "cripto", "rotulo": "Criptomoeda"})
+
+    def tipo_relato_faltando(d: dict[str, Any]) -> None:
+        d["chatbot/fluxo.json"]["tipos_relato"].pop()
+
+    def condicao_com_pergunta_posterior(d: dict[str, Any]) -> None:
+        d["chatbot/fluxo.json"]["perguntas"][0]["mostrar_se"]["respostas"] = {"quando": ["hoje"]}
+
+    def resumo_sem_familia(d: dict[str, Any]) -> None:
+        d["chatbot/resumos.json"]["familias"][4]["familia"] = "F1"
+
+    def consentimento_sem_verificar(d: dict[str, Any]) -> None:
+        d["chatbot/consentimento.json"]["verificar"] = False
+
+    def marcador_desconhecido(d: dict[str, Any]) -> None:
+        d["chatbot/fluxo.json"]["telas"]["perguntas"]["progresso"] = "{feitas} de {total} respondidas"
+
     defeitos: list[tuple[str, Callable[[dict[str, Any]], Erros]]] = [
+        ("chat: opção de meio de pagamento fora do contrato", _mutacao(opcao_fora_do_contrato)),
+        ("chat: tipo de relato do contrato sem opção", _mutacao(tipo_relato_faltando)),
+        ("chat: pergunta condicionada a uma pergunta posterior", _mutacao(condicao_com_pergunta_posterior)),
+        ("chat: resumos com família repetida e outra faltando", _mutacao(resumo_sem_familia)),
+        ("chat: consentimento com seção a verificar e raiz sem verificar", _mutacao(consentimento_sem_verificar)),
+        ("chat: marcador {feitas} desconhecido", _mutacao(marcador_desconhecido)),
         ("score do conjunto-ouro editado à mão (R03 = 75)", _mutacao(score_do_ouro_editado)),
         ("CPF dentro de um relato", _mutacao(cpf_no_relato)),
         ("relato trocado de conjunto sem atualizar a divisão declarada", _mutacao(divisao_declarada_errada)),

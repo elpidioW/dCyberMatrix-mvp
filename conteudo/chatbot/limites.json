@@ -1,0 +1,42 @@
+{
+  "versao": "1.0.0",
+  "atualizado_em": "2026-12-01",
+  "situacao": "proposta",
+  "fonte": "Orientação de 24/11 (o modelo não decide o número; ações só do catálogo); docs/api.md 1.0.0 (enquadramento \"a conferir\"); conteudo/taxonomia/taxonomia.json (abstencao.comportamento); texto provisório do front de 01/12",
+  "descricao": "O que a ferramenta faz e não faz. O resumo_curto aparece no chat; os itens podem ser repetidos no Cartão.",
+  "titulo": "O que a ferramenta não faz",
+  "resumo_curto": "Orienta; quem executa é você. Não age na sua conta, nunca pede senha, código ou dados bancários, não emite parecer jurídico e não promete recuperar dinheiro.",
+  "itens": [
+    {
+      "id": "LIM-01",
+      "texto": "Orienta, mas quem executa as ações é você. A ferramenta não entra na sua conta, no seu banco nem nos seus sistemas.",
+      "fonte": "Texto provisório do front de 01/12 (cartão \"O que a ferramenta não faz\")"
+    },
+    {
+      "id": "LIM-02",
+      "texto": "Nunca pede senha, código de verificação ou dados bancários. Se alguém pedir isso em nome da ferramenta, é golpe.",
+      "fonte": "Texto provisório do front de 01/12; ação GER-02 do catálogo (confirmar a origem por canal conhecido)"
+    },
+    {
+      "id": "LIM-03",
+      "texto": "Não é parecer jurídico. As leis aparecem como \"pode se aplicar\" ou \"a conferir\"; para decidir, procure um advogado ou o encarregado de dados da empresa.",
+      "fonte": "docs/api.md 1.0.0, seção 3.3 (enquadramento com situacao a_conferir)"
+    },
+    {
+      "id": "LIM-04",
+      "texto": "Não promete recuperar dinheiro. A devolução depende do banco e das regras do meio de pagamento.",
+      "fonte": "Texto provisório do front de 01/12; playbook PB-PIX-BOLETO (contestação feita pelo banco)"
+    },
+    {
+      "id": "LIM-05",
+      "texto": "Não substitui o banco, a polícia nem a autoridade de proteção de dados. O Cartão indica quando e como procurar cada um.",
+      "fonte": "Catálogo de ações (PIX-C03, PIX-I01 e playbook PB-VAZ)"
+    },
+    {
+      "id": "LIM-06",
+      "texto": "A análise é automática e pode errar. Quando não dá para concluir, o Cartão traz só ações seguras para qualquer hipótese e uma pergunta para esclarecer.",
+      "fonte": "conteudo/taxonomia/taxonomia.json, abstencao.comportamento; orientação de 24/11"
+    }
+  ],
+  "emergencia": "Se houver ameaça à vida ou à integridade de alguém, ou um crime acontecendo agora, chame a polícia antes de usar a ferramenta."
+}

@@ -1,0 +1,70 @@
+{
+  "versao": "1.0.0",
+  "atualizado_em": "2026-12-01",
+  "situacao": "proposta",
+  "fonte": "conteudo/taxonomia/taxonomia.json (definição de cada família); docs/api.md 1.0.0, seção 3.2 (resumo do andamento)",
+  "descricao": "Frases do fim do chat, antes do protocolo. A orientação completa e o \"faça agora\" vêm do Cartão (catálogo); aqui não entra ação nova. As frases por família dependem de o back incluir a família no resumo do andamento; até lá o chat usa as frases por estado.",
+  "titulo": "Resumo da análise",
+  "rotulo_faca_agora": "Faça agora",
+  "estados": {
+    "classificado": {"frase": "Parece ser: {titulo}."},
+    "sem_ameaca": {"frase": "Não encontramos sinal de golpe ou ataque no que foi relatado. Veja no Cartão o que conferir por segurança."},
+    "inconclusivo": {"frase": "Não deu para concluir o tipo de problema com segurança. O Cartão traz as ações seguras para qualquer hipótese e uma pergunta para esclarecer."}
+  },
+  "familias": [
+    {
+      "familia": "F1",
+      "nome_simples": "Golpe com alguém se passando por outra pessoa ou empresa",
+      "frase": "Alguém se passou por uma pessoa, empresa ou órgão de confiança para conseguir um clique, um dado, um pagamento ou uma instalação.",
+      "fonte": "taxonomia.json, F1 (definicao)"
+    },
+    {
+      "familia": "F2",
+      "nome_simples": "Programa malicioso",
+      "frase": "Um programa malicioso parece estar rodando em um equipamento, travando arquivos, roubando dados ou controlando a máquina.",
+      "fonte": "taxonomia.json, F2 (definicao)"
+    },
+    {
+      "familia": "F3",
+      "nome_simples": "Conta invadida ou senha roubada",
+      "frase": "Alguém usou, tentou usar ou tomou uma conta legítima com a senha, a sessão ou o número de telefone de quem é dono dela.",
+      "fonte": "taxonomia.json, F3 (definicao)"
+    },
+    {
+      "familia": "F4",
+      "nome_simples": "Vazamento de dados",
+      "frase": "Dados da empresa, de clientes ou de funcionários ficaram acessíveis a quem não deveria, por ação de alguém ou por erro.",
+      "fonte": "taxonomia.json, F4 (definicao)"
+    },
+    {
+      "familia": "F5",
+      "nome_simples": "Falha explorada em site ou sistema",
+      "frase": "Uma falha em site, sistema, plugin ou fornecedor de software pode ter sido usada para alterar, acessar ou controlar a aplicação.",
+      "fonte": "taxonomia.json, F5 (definicao)"
+    },
+    {
+      "familia": "F6",
+      "nome_simples": "Serviço fora do ar ou desviado",
+      "frase": "Um serviço, site ou conexão ficou fora do ar, foi desviado ou interceptado por ação sobre a rede ou o endereço do site.",
+      "fonte": "taxonomia.json, F6 (definicao)"
+    },
+    {
+      "familia": "F7",
+      "nome_simples": "Fraude no pagamento",
+      "frase": "O prejuízo está no próprio meio de pagamento: uma transação indevida, adulterada ou feita sob pressão.",
+      "fonte": "taxonomia.json, F7 (definicao)"
+    },
+    {
+      "familia": "F8",
+      "nome_simples": "Ameaça, chantagem ou uso indevido do nome",
+      "frase": "Alguém ameaça, persegue, chantageia ou usa sem autorização a imagem ou o nome de uma pessoa ou empresa, sem invasão confirmada.",
+      "fonte": "taxonomia.json, F8 (definicao)"
+    },
+    {
+      "familia": "F0",
+      "nome_simples": "Sem ameaça",
+      "frase": "O relato não descreve uma ameaça digital: pode ser comunicação legítima, propaganda, alarme falso ou assunto que a ferramenta não cobre.",
+      "fonte": "taxonomia.json, F0 (definicao)"
+    }
+  ]
+}

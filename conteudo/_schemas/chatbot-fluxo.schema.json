@@ -1,0 +1,127 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://dcybermatrix.local/schemas/chatbot-fluxo.schema.json",
+  "title": "Fluxo do chat guiado",
+  "description": "Textos, opções e perguntas fixas do chat. As chaves e os valores seguem docs/contrato-cartao.json ($defs.tipoRelato e $defs.respostasGuiadas); validar.py confere.",
+  "type": "object",
+  "allOf": [{"$ref": "comum.schema.json#/$defs/cabecalho"}],
+  "required": ["contrato", "relato", "telas", "laterais", "validacao", "perfis", "tipos_relato", "perguntas"],
+  "additionalProperties": false,
+  "properties": {
+    "versao": true,
+    "atualizado_em": true,
+    "situacao": true,
+    "fonte": true,
+    "descricao": true,
+    "contrato": {"$ref": "comum.schema.json#/$defs/texto"},
+    "relato": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["minimo", "maximo"],
+      "properties": {
+        "minimo": {"type": "integer", "minimum": 1},
+        "maximo": {"type": "integer", "minimum": 1}
+      }
+    },
+    "telas": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["relatar", "perguntas", "analise", "erro"],
+      "properties": {
+        "relatar": {"$ref": "#/$defs/textos"},
+        "perguntas": {"$ref": "#/$defs/textos"},
+        "analise": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["textos", "etapas", "estados_etapa"],
+          "properties": {
+            "textos": {"$ref": "#/$defs/textos"},
+            "etapas": {
+              "type": "array",
+              "minItems": 1,
+              "items": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": ["id", "texto"],
+                "properties": {
+                  "id": {"enum": ["recebido", "fila", "classificacao", "score", "entrega"]},
+                  "texto": {"$ref": "comum.schema.json#/$defs/texto"}
+                }
+              }
+            },
+            "estados_etapa": {"$ref": "#/$defs/textos"}
+          }
+        },
+        "erro": {"$ref": "#/$defs/textos"}
+      }
+    },
+    "laterais": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["id", "titulo", "texto"],
+        "properties": {
+          "id": {"$ref": "#/$defs/chave"},
+          "titulo": {"$ref": "comum.schema.json#/$defs/texto"},
+          "texto": {"$ref": "comum.schema.json#/$defs/texto"}
+        }
+      }
+    },
+    "validacao": {"$ref": "#/$defs/textos"},
+    "perfis": {"$ref": "#/$defs/opcoes"},
+    "tipos_relato": {"$ref": "#/$defs/opcoes"},
+    "perguntas": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["chave", "texto", "porque", "opcoes", "mostrar_se"],
+        "properties": {
+          "chave": {"$ref": "#/$defs/chave"},
+          "texto": {"$ref": "comum.schema.json#/$defs/texto"},
+          "legenda": {"$ref": "comum.schema.json#/$defs/texto"},
+          "porque": {"$ref": "comum.schema.json#/$defs/texto", "description": "Uso interno: por que a pergunta existe (o que muda na análise). Não é mostrado ao usuário."},
+          "opcoes": {"$ref": "#/$defs/opcoes"},
+          "mostrar_se": {
+            "type": "object",
+            "description": "Todas as condições presentes precisam valer. Objeto vazio: sempre.",
+            "additionalProperties": false,
+            "properties": {
+              "perfil": {"type": "array", "minItems": 1, "items": {"$ref": "#/$defs/chave"}},
+              "tipo_relato": {"type": "array", "minItems": 1, "items": {"$ref": "#/$defs/chave"}},
+              "respostas": {
+                "type": "object",
+                "minProperties": 1,
+                "additionalProperties": {"type": "array", "minItems": 1, "items": {"$ref": "#/$defs/chave"}}
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "$defs": {
+    "chave": {"type": "string", "pattern": "^[a-z][a-z0-9_]*$"},
+    "textos": {
+      "type": "object",
+      "minProperties": 1,
+      "propertyNames": {"pattern": "^[a-z][a-z0-9_]*$"},
+      "additionalProperties": {"$ref": "comum.schema.json#/$defs/texto"}
+    },
+    "opcoes": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["valor", "rotulo"],
+        "properties": {
+          "valor": {"$ref": "#/$defs/chave"},
+          "rotulo": {"$ref": "comum.schema.json#/$defs/texto"}
+        }
+      }
+    }
+  }
+}
