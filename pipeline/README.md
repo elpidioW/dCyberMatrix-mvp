@@ -41,6 +41,23 @@ levou 71 s (inclui carregar o modelo); as seguintes, cerca de 5 a 7 s.
 
 **Servidor compartilhado:** o código só usa `list` e `chat`; não envia `keep_alive` nem `num_ctx`, e não baixa nem apaga modelos.
 
+## Publicar (Docker / Railway)
+
+A imagem é construída a partir da **raiz do repositório**, porque a pipeline lê `conteudo/`:
+
+```bash
+docker build -f pipeline/Dockerfile -t dcybermatrix-pipeline .
+```
+
+A imagem já vem com `PIPELINE_MOTOR=regras` (não precisa do Ollama nem da VPN) e `PIPELINE_HOST=::`, que escuta em IPv6 e IPv4;
+se a máquina não tiver IPv6, o serviço segue só em IPv4. Para usar o modelo, troque para `PIPELINE_MOTOR=auto` e defina `OLLAMA_HOST`.
+
+No Railway, no mesmo projeto do back:
+
+1. **New → GitHub Repo** com este repositório; deixe **Root Directory** vazio e defina `RAILWAY_DOCKERFILE_PATH=pipeline/Dockerfile`.
+2. Chame o serviço de `pipeline` e **não gere domínio público**: o serviço não tem autenticação e só deve ser alcançado pela rede privada.
+3. No back, `PIPELINE_URL=http://pipeline.railway.internal:8770`. Em `GET /api/v1/saude` do back, `"pipeline":"ok"` confirma a ligação.
+
 ## Recomendação e RAG
 
 ```

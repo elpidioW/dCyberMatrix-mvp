@@ -6,3 +6,7 @@
 !back/src
 !back/migracoes
 !conteudo/*/*.json
+!pipeline/requirements.txt
+!pipeline/app
+!pipeline/dados
+**/__pycache__
