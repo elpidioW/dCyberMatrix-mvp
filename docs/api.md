@@ -1,8 +1,8 @@
 # API do back e contrato com a pipeline
 
-Situação: **proposta 1.0.0 (29/11/2026)**. Responsável: Kezer. Falta fechar com o Jaime (seção 4) e com o Brunno (seção 3).
+Situação: **1.1.0 (01/12/2026), implementada no back**. Responsável: Kezer. O contrato com a pipeline é o do Jaime (`docs/contrato-pipeline.md`, v0.1); a seção 4 diz como o back o usa.
 
-O schema formal está em `docs/contrato-cartao.json` (JSON Schema Draft 2020-12). Este documento explica o schema e lista os endpoints. Os exemplos estão em `docs/exemplos/` e passam no schema. Eles foram montados com o conteúdo de `conteudo/`, a partir dos relatos R03 e R28 do conjunto `dev`. O front pode usar esses exemplos como dados até a API subir.
+O schema formal do cartão está em `docs/contrato-cartao.json` (JSON Schema Draft 2020-12). Este documento explica o schema e lista os endpoints. Os exemplos estão em `docs/exemplos/` e passam no schema; o front os usa no modo demonstração.
 
 ## 1. Visão geral
 
@@ -13,21 +13,23 @@ Front (chat guiado, cartão, acompanhamento, Assess)
 Back (Node + Express + TS + PostgreSQL)
    │  1. mascara o relato e grava só o texto mascarado
    │  2. põe a análise na fila e devolve o protocolo na hora
-   │  3. worker: POST /v1/analisar na pipeline (até 180 s)
-   │  4. aplica limiar e R8, calcula score e M, monta o plano a partir do catálogo
+   │  3. fila: POST /v1/analisar na pipeline (até 180 s)
+   │  4. confere limiar e R8, calcula M e score
+   │  5. POST /v1/recomendar; revalida o plano (ou monta pelo catálogo se falhar)
    v
-Pipeline (Python, HTTP/JSON): detecção (confiança) + família, estágio e fatores
+Pipeline (Python, HTTP/JSON, docs/contrato-pipeline.md): detecção, classificação e plano por regra
 ```
 
 Quem faz o quê:
 
 | Decisão | Quem |
 |---|---|
-| Confiança da detecção, família, estágio, dimensões, fatores I/E/D/A/U, condições de piso, motivos | pipeline |
-| Limiar (0,60) e regra R8, ou seja, F0 ou inconclusivo abaixo do limiar | back |
+| Detecção (`resultado`, confiança, sinais), família, estágio, dimensões, fatores, condições de piso | pipeline (`/v1/analisar`) |
+| Conferência final do limiar (0,60) e da R8 com as respostas do chat | back |
 | Score, faixa, M | back (regra fixa, `conteudo/score/regra-score.json`) |
-| Playbook, ações, "não faça", encaminhamentos, normas, limites | back (só itens de `conteudo/`) |
-| Texto do usuário | o back não gera texto: tudo o que o cartão mostra vem do catálogo, da taxonomia ou dos motivos da pipeline |
+| Playbook, ações, "não faça" e enquadramento | pipeline (`/v1/recomendar`, por regra), revalidados pelo back; se a rota falhar, o back monta com a mesma regra |
+| Encaminhamentos, limites, ações condicionais pelas respostas do chat | back (só itens de `conteudo/`) |
+| Texto do usuário | o back não gera texto: tudo o que o cartão mostra vem do catálogo, da taxonomia ou dos sinais da pipeline |
 
 ## 2. Convenções
 
@@ -37,7 +39,7 @@ Quem faz o quê:
 - **Protocolo:** `DCM-2026-7K3Q-9XHM`, com 8 caracteres aleatórios em base32 de Crockford (sem I, L, O, U; o back aceita minúsculas e hífen faltando).
   - Não há login no MVP: **o protocolo é a única chave de acesso ao caso**. Por isso ele não pode ser sequencial. O exemplo `DCM-2026-000123` das telas de referência deixaria qualquer pessoa ler os casos dos outros só trocando o número.
 - **Código do Assess:** `AVA-2026-3F9W-KQ2M`, mesmo alfabeto do protocolo. Liga a avaliação da empresa aos casos dela, sem login.
-- **Limites de uso por IP:** criar caso, 10 por hora; criar Assess, 10 por hora; consultas, 120 por minuto. Acima disso, `429`.
+- **Limites de uso por IP:** criar caso, 10 por hora; criar Assess, 10 por hora; consultas, 120 por minuto. Acima disso, `429` com `Retry-After`. Os três valores são configuráveis (`LIMITE_*` em `back/.env.example`); na demonstração, com todos na mesma rede, aumente.
 - **Erros:** sempre no formato abaixo.
 
   ```json
@@ -100,7 +102,7 @@ O chat consulta esta rota a cada 3 s até `estado = concluido`, mostrando "Pode 
 Não existe estado de erro para o usuário. Se a pipeline falhar 3 vezes, o caso termina como **inconclusivo** com `abstencao.motivo = "analise_indisponivel"`, e o cartão mostra só as ações gerais seguras (GER-01 a GER-04). Ninguém fica sem orientação.
 
 Quando o caso está concluído, a resposta traz:
-- o `resumo` (título, score, faixa, "faça agora"), usado no fim do chat;
+- o `resumo` (título, estado do cartão, `familia` — código F0–F8 ou `null` no inconclusivo —, score, faixa, "faça agora"), usado no fim do chat; a `familia` escolhe a frase de `conteudo/chatbot/resumos.json`;
 - `proximo_prazo`, `progresso` e `linha_do_tempo`;
 - o `plano` resumido com as marcações.
 
@@ -117,8 +119,10 @@ O que o front precisa saber:
   - `inconclusivo`: `classificacao`, `score` e `enquadramento` vazios, `abstencao` preenchida com as hipóteses e a pergunta.
 - `faca_agora` aponta para uma ação que também está dentro de `plano`.
 - `plano[].prazo_ate` é contado a partir de `criado_em` (decisão D11 do design). A prevenção não tem prazo e vem à parte, em `prevencao`.
-- `score.fatores[].pontos` já vem pronto (`"22.5"`), assim como `soma_ponderada`, `bruto`, `M` e `M_origem`. Não faça conta no front.
-- `enquadramento[].situacao = "a_conferir"` corresponde à etiqueta "A conferir na norma". Norma com `verificar: true` nunca sai como `aplica_se`.
+- `score.fatores[].pontos` já vem pronto (`"22.5"`, `"3.75"`: uma ou duas casas), assim como `soma_ponderada`, `bruto`, `M` e `M_origem`. Não faça conta no front. `o_que_pesou` é o critério do nível em `regra-score.json`.
+- `enquadramento[].situacao = "a_conferir"` corresponde à etiqueta "A conferir na norma". Só sai `aplica_se` quando a pipeline marca `aplica_se` e a norma não tem `verificar: true` (hoje, só a LGPD art. 46 com dados pessoais no caso). Os selos `pode_se_aplicar` e `contexto` da pipeline viram `a_conferir`.
+- `modelo` é `null` quando a análise não foi feita (`abstencao.motivo = "analise_indisponivel"`). Com a pipeline simulada, `modelo.nome` é `pipeline-simulada`.
+- `prevencao` traz até 4 ações.
 - `acao.verificar = true`: o texto tem um prazo ou norma marcado `[verificar]`.
 - `limites`: sempre mostrar.
 
@@ -173,77 +177,51 @@ Devolve as perguntas de `conteudo/assess/questionario.json` só com o que a tela
 
 ## 4. Serviço da pipeline (Jaime)
 
-O back usa duas rotas. Outras rotas que a pipeline tiver (classificar, chat) não são chamadas no MVP.
+O contrato é `docs/contrato-pipeline.md` (v0.1), implementado em `pipeline/`. O back usa três rotas: `GET /v1/saude`, `POST /v1/analisar` e `POST /v1/recomendar`.
 
-### 4.1 `POST {PIPELINE_URL}/v1/analisar`
-
-- **Pedido:** `$defs.PedidoAnalise`. **Resposta 200:** `$defs.RespostaAnalise`. Exemplos: `docs/exemplos/pipeline-pedido-R03.json` e `pipeline-resposta-R03.json` (classificado), e o par R28 (inconclusivo).
-- **Chamada:** síncrona, com tempo limite de **180 s** no back (o modelo local leva de 78 a 85 s).
-- **Tentativas:** até 3 (falha de rede, 5xx, tempo esgotado ou resposta fora do schema), com espera de 5 s e 20 s entre elas. Depois disso, o caso termina como inconclusivo com motivo `analise_indisponivel`.
-- **Idempotência:** o `analise_id` é o mesmo nas três tentativas.
-- **Relato:** a pipeline recebe o relato já mascarado pelo back. Se ela mascarar de novo antes do modelo, os marcadores precisam ser os mesmos.
-- **Respostas de erro:** `422` para entrada que a pipeline recusa e `503` quando o modelo está indisponível. O back trata os dois como falha e tenta de novo.
-
-O que a resposta precisa respeitar (o back confere, e uma resposta fora disso conta como falha):
-
-1. **Só a taxonomia.**
-   - `familia` de F0 a F8 e `estagio` de E0 a E4;
-   - `dimensoes_impacto` pelos ids de `taxonomia.json`;
-   - `condicoes_piso` só com `ransomware_ativo`, `vazamento_sensivel_confirmado` ou `perda_financeira_em_andamento`.
-2. **Fatores inteiros de 0 a 4**, pelo critério de cada nível em `regra-score.json`, com **E igual ao número do estágio** (E4 → `"E": 4`).
-3. **Decimais como texto, com duas casas:** `"confianca": "0.91"`. Um `0.91` numérico é recusado.
-4. **`estado = classificado`** exige família, estágio, fatores e pelo menos um motivo, com `abstencao: null`.
-5. **`estado = inconclusivo`** exige família e fatores nulos, `condicoes_piso` vazio e `abstencao` com as condições A1–A6, até 3 hipóteses e a pergunta. É o caso do R28: confiança acima do limiar, mas duas famílias possíveis (A4).
-6. **Com confiança abaixo do limiar, a classificação vem do mesmo jeito.** Quem decide é o back: sai F0 só se a família for F0 e nenhum sinal de `sinais` (nem das respostas do chat) for verdadeiro; senão, inconclusivo com A1 (regra R8). A confiança nunca entra no score.
-7. **Sem texto de ação, de norma nem de score.** Quem monta isso é o back, a partir do catálogo.
-8. **`motivos` e `justificativas_fatores`** aparecem para o usuário: são frases curtas e em linguagem simples, sem nomes nem dados.
-
-### 4.2 `GET {PIPELINE_URL}/v1/saude`
-
-```json
-{"status": "ok", "modelo": {"nome": "classificador-regras", "versao": "0.1.0", "modo": "regras"}}
-```
-
-`modo`: `regras` no plano B, `modelo` no classificador treinado, `misto` quando combina os dois. O valor vai para o cartão (`modelo`), para a banca saber o que gerou o resultado.
-
-### 4.3 Para fechar com o Jaime
-
-1. Formato das rotas e do JSON acima, principalmente decimais como texto, E igual ao estágio e `sinais`.
-2. Quem mascara: a proposta é que o back mascare antes de gravar e a pipeline mascare de novo antes do modelo, com os mesmos marcadores (a lista de demandas dele já prevê o mascaramento).
-3. URL estável da demonstração e se é modelo local ou API. Só muda o tempo limite.
-4. Enquanto a pipeline não sobe, o back usa um **simulador** com o mesmo contrato: devolve os rótulos do conjunto-ouro (`dev`) quando o relato bate e, nos demais casos, aplica regras simples. Assim, front e back se integram sem esperar.
+- **`protocolo`:** o back manda o id interno do caso (UUID), não o protocolo, que é a chave de acesso do usuário.
+- **`contexto`:** `meio_pagamento` vem do chat (`nao_sei` vira `null`); `trata_dados_pessoais` é `true` quando o chat diz que houve dados de clientes; `setor` vai `null`.
+- **`respostas_triagem`:** só as respostas "sim" do chat, como frase (ex.: `chat.pagamento_feito`: "Já fiz o pagamento."). Respostas "não" não vão, para não virar sinal falso nas regras.
+- **Chamada:** síncrona, com tempo limite de 180 s (`PIPELINE_TEMPO_LIMITE_MS`). Até 3 tentativas (rede, HTTP diferente de 200, tempo esgotado, resposta fora do contrato), com espera de 5 s e 20 s. Depois disso, o caso termina inconclusivo com `analise_indisponivel` e só as ações GER-01 a GER-04.
+- **`/v1/recomendar`:** chamado só em caso classificado, com o score já calculado. Se falhar, o back monta o plano com a mesma regra (`back/src/cartao/plano.ts`, cópia de `pipeline/app/selecao.py`), e o caso não perde a tentativa.
+- **O que o back confere na resposta:** `contrato = "0.1"`, família, estágio, dimensões e condições de piso da taxonomia, fatores inteiros de 0 a 4, confiança como texto com duas casas. Fora disso, conta como falha. O fator E é sempre o número do estágio, mesmo que venha outro.
+- **O que o back confere no plano:** ação do catálogo, sem `nao_faca` nem prevenção no plano, MED e ações só de Pix apenas com Pix, PIX-C05 fora se o chat disse que não houve senha nem instalação, PIX-I07 fora se não houve dados de clientes. Playbook ou variante inexistente, ou plano vazio depois da conferência: vale o plano do back.
+- **Sem `PIPELINE_URL`:** o back usa a pipeline simulada (`back/src/pipeline/simulada.ts`), no mesmo formato: rótulos do conjunto-ouro quando o relato é um dos 30 e regras simples nos demais.
 
 ## 5. O que o back faz com a resposta (resumo)
 
 Detalhe da regra em `docs/conteudo.md`, seção 4.
 
-1. **Limiar e R8:**
-   - abaixo do limiar, sem família F0 ou com algum sinal: inconclusivo (A1);
-   - abaixo do limiar, com F0 e sem nenhum sinal: `sem_ameaca`.
+1. **Limiar e R8** (a pipeline já aplica; o back confere de novo):
+   - classificado com família diferente de F0 e confiança abaixo do limiar: inconclusivo (A1);
+   - F0 (ou `resultado = sem_ameaca`) com pagamento feito ou senha/instalação no chat: inconclusivo (A1);
+   - F0 sem esses sinais: `sem_ameaca`, com score até o teto de 15 e só GER-05.
 2. **M:**
    - pessoa física: 1,00;
    - empresa sem avaliação, com avaliação vencida ou com cobertura abaixo de 80%: 1,00;
    - nos demais casos, a regra do M com a família do incidente, que pode acionar o piso de 1,05.
 3. **Score**, na ordem: fórmula, arredondamento meio para cima, pisos, teto de F0 e limite de 100. Aritmética decimal, sem `Number` nem `toFixed`.
-4. **Playbook pelo gatilho:**
-   - dimensão `financeiro` com E4: PB-PIX-BOLETO;
-   - F2 em E3 ou E4: PB-RAN;
-   - F4 em E3 ou E4, ou exposição de dados pessoais confirmada: PB-VAZ;
-   - F1 em E3, ou F3 em E3 ou E4: PB-SEN.
+4. **Playbook pelo gatilho** (mesma ordem da pipeline):
+   - F2 em E3 ou E4: PB-RAN (sem sinal de ransomware, só RAN-C01, RAN-C03 e GER-03);
+   - F1, F2, F3 ou F7 em E4 com impacto financeiro (ou F7): PB-PIX-BOLETO;
+   - F4 em E3 ou E4, ou F5 em E4 com dados pessoais expostos: PB-VAZ;
+   - F1 em E3, ou F3 em E3 ou E4: PB-SEN;
+   - F1 ou F7 em E1 ou E2 com Pix ou boleto: PB-PIX-BOLETO, variante `sem-pagamento`;
+   - F1 em E2: PB-SEN, variante `so-clique`.
 
-   Variante pelo estágio (ex.: PB-PIX-BOLETO sem pagamento em E1 ou E2). Família sem playbook: ações gerais.
+   Família sem playbook: ações gerais (F5/F6: GER-07; F8: GER-08 e GER-09; demais: GER-01 a GER-03).
 5. **Ações condicionais pelas respostas do chat:**
    - `meio_pagamento = pix`: PIX-C02 como primeira ação. Nos outros meios, e em "não sei", PIX-C03.
    - Encaminhamento do MED só quando o meio é Pix.
    - Senha, código ou app: PIX-C05.
    - Dados de clientes: PIX-I07.
    - "Não sei" mantém a ação quando ela é segura em qualquer hipótese (ex.: PIX-I03).
-6. **Normas:** as da família somadas às das ações incluídas. Norma com `verificar: true` sai como `a_conferir`.
-7. **Versões:** grava com o caso a versão de cada arquivo de `conteudo/` usado.
+6. **Normas:** as da família somadas às das ações incluídas; LGPD art. 48 e ANPD Res. 15 só com dados pessoais; normas setoriais ficam fora (o chat não pergunta o setor). Norma com `verificar: true` sai como `a_conferir`.
+7. **Versões:** grava com o caso a versão de cada arquivo de `conteudo/` usado e a resposta completa da pipeline (`caso.analise`), para auditoria.
 
 ## 6. Pendências com o Brunno (front e conteúdo do chat)
 
 1. Os ids de `tipo_relato` e de `respostas` são provisórios. Quando sair `conteudo/chatbot/`, o schema muda junto.
 2. Trocar o protocolo de exemplo das telas (`DCM-2026-000123`) pelo formato aleatório (seção 2).
-3. O texto do chat diz que **nomes** e números de conta são mascarados. O back mascara números de conta, mas nomes não: isso exige reconhecimento de entidades e fica fora do MVP. A proposta é tirar "nomes" do texto, ou o Jaime confirmar que a pipeline cobre nomes.
-4. Os limites padrão (casos sem playbook ou inconclusivos) usam por enquanto as três primeiras frases dos limites do PB-PIX-BOLETO, até sair o texto de limites de `conteudo/chatbot/` (demanda de 03/12).
+3. O back usa o mesmo mascaramento da pipeline (mesmos marcadores). Nomes só são mascarados quando vêm depois de "meu nome é", "me chamo" ou "aqui é o/a"; nomes soltos no texto passam. O texto do chat não deve prometer mascarar nomes.
+4. Os limites dos casos sem playbook (inconclusivos, F0, F5, F6 e F8) vêm de `conteudo/chatbot/limites.json`; com playbook, valem os `limites` do próprio playbook.

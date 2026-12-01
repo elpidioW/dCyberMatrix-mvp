@@ -8,7 +8,7 @@ const poolFalso = (bancoNoAr: boolean) =>
   ({ query: async () => (bancoNoAr ? { rows: [] } : Promise.reject(new Error('sem conexão'))) }) as unknown as Pool;
 
 const app = async (bancoNoAr = true, origemFront: string | null = 'http://localhost:5173') =>
-  criarApp({ pool: poolFalso(bancoNoAr), conteudo: await conteudoReal(), origemFront });
+  criarApp({ pool: poolFalso(bancoNoAr), conteudo: await conteudoReal(), origemFront, pipeline: null });
 
 describe('app', () => {
   it('GET /api/v1/saude responde ok com as versões do conteúdo', async () => {
@@ -18,7 +18,7 @@ describe('app', () => {
       status: 'ok',
       banco: 'ok',
       pipeline: 'nao_configurada',
-      versoes_conteudo: { taxonomia: '1.0.0', regra_score: '1.0.0', catalogo: '1.0.0', normas: '1.0.0', questionario: '1.0.0' },
+      versoes_conteudo: { taxonomia: '1.0.0', regra_score: '1.0.0', catalogo: '1.0.0', normas: '1.0.0', questionario: '1.0.0', limites: '1.0.0' },
     });
   });
 

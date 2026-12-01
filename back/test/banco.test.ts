@@ -26,14 +26,14 @@ describe.skipIf(!databaseUrl)('banco (DATABASE_URL_TESTE)', () => {
   });
 
   it('aplica as migrações uma vez só', async () => {
-    expect(await migrar(pool, MIGRACOES)).toEqual(['001_conteudo.sql']);
+    expect(await migrar(pool, MIGRACOES)).toEqual(['001_conteudo.sql', '002_casos.sql']);
     expect(await migrar(pool, MIGRACOES)).toEqual([]);
   });
 
   it('carrega todo o conteúdo', async () => {
     const { conteudo } = carregado;
     const { alterados, linhas } = await semear(pool, carregado);
-    expect(alterados).toHaveLength(5);
+    expect(alterados).toHaveLength(6);
     expect(linhas).toEqual({
       familia: conteudo.taxonomia.familias.length,
       norma: conteudo.normas.normas.length,

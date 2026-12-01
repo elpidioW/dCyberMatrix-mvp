@@ -1,5 +1,5 @@
 {
-  "versao_contrato": "1.0.0",
+  "versao_contrato": "1.1.0",
   "protocolo": "DCM-2026-7K3Q-9XHM",
   "criado_em": "2026-11-25T14:02:00-03:00",
   "concluido_em": "2026-11-25T14:04:00-03:00",
@@ -420,7 +420,7 @@
     {
       "norma_id": "LGPD-ART46",
       "titulo": "LGPD, art. 46",
-      "situacao": "aplica_se"
+      "situacao": "a_conferir"
     },
     {
       "norma_id": "LGPD-ART47",

@@ -7,6 +7,7 @@
   "resumo": {
     "titulo": "Boleto adulterado pago a falso fornecedor",
     "estado_cartao": "classificado",
+    "familia": "F1",
     "score": 70,
     "faixa": "alto",
     "faca_agora": {

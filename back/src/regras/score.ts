@@ -137,3 +137,12 @@ function validarFatores(fatores: Fatores): void {
     }
   }
 }
+
+export function pontosDoFator(regra: RegraScore, fator: Fator, nivel: number): string {
+  const pontos = regra.pesos[fator].times(nivel).times(regra.escala);
+  return pontos.isInteger() ? `${pontos.toString()}.0` : pontos.toString();
+}
+
+export function abaixoDoLimiar(confianca: string, limiar: string): boolean {
+  return decimal(confianca).lessThan(decimal(limiar));
+}
