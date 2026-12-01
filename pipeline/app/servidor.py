@@ -5,6 +5,7 @@ Uso (a partir de pipeline/):  python -m app.servidor
 
 import json
 import logging
+import socket
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 
 from pydantic import ValidationError
@@ -15,6 +16,16 @@ from .contrato import CONTRATO, EntradaAnalisar, EntradaRecomendar
 
 LIMITE_CORPO = 64 * 1024
 log = logging.getLogger("pipeline")
+
+
+class ServidorIPv6(ThreadingHTTPServer):
+    """Escuta em IPv6 e também em IPv4 (pilha dupla). Usado quando PIPELINE_HOST é um endereço IPv6, como "::"."""
+
+    address_family = socket.AF_INET6
+
+    def server_bind(self) -> None:
+        self.socket.setsockopt(socket.IPPROTO_IPV6, socket.IPV6_V6ONLY, 0)
+        super().server_bind()
 
 
 def criar(config) -> ThreadingHTTPServer:
@@ -81,6 +92,14 @@ def criar(config) -> ThreadingHTTPServer:
         def log_message(self, *_):  # o log padrão é substituído pelo acima
             pass
 
+    if ":" in config.host:
+        try:
+            return ServidorIPv6((config.host, config.porta), Tratador)
+        except OSError:  # máquina sem IPv6: segue só em IPv4
+            if config.host != "::":
+                raise
+            log.warning("IPv6 indisponível: escutando só em IPv4 (0.0.0.0)")
+            return ThreadingHTTPServer(("0.0.0.0", config.porta), Tratador)
     return ThreadingHTTPServer((config.host, config.porta), Tratador)
 
 
@@ -88,7 +107,8 @@ def main() -> None:
     logging.basicConfig(level=logging.INFO, format="%(asctime)s %(message)s")
     config = configuracao.carregar()
     servidor = criar(config)
-    log.info("pipeline em http://%s:%d (motor=%s, modelo=%s, recomendacao=%s, embeddings=%s)", config.host, config.porta,
+    host, porta = servidor.server_address[:2]
+    log.info("pipeline em %s porta %d (motor=%s, modelo=%s, recomendacao=%s, embeddings=%s)", host, porta,
              config.motor, config.modelo, config.recomendacao, semantica.estado() if config.embeddings else "desligado")
     try:
         servidor.serve_forever()
