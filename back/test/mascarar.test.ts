@@ -14,11 +14,23 @@ const MESMA_SAIDA_DA_PIPELINE: [string, string, string[]][] = [
   ['abri https://user:senha@banco-falso.com/login?token=abc#x', 'abri https://[USUARIO]@banco-falso.com/login?[PARAMETROS]', ['url']],
   ['Meu nome é Maria da Silva e paguei R$ 4.800,00 em 25/11/2026', 'Meu nome é [NOME] e paguei R$ 4.800,00 em 25/11/2026', ['nome']],
   ['me chamo João e o telefone é 9876-5432', 'me chamo [NOME] e o telefone é 9876-5432', ['nome']],
+  // formatos alternativos (dados fictícios; 11.222.333/0001-81 é o CNPJ de exemplo com dígitos verificadores válidos)
+  ['CPF 123 456 789 09 ou 123.456.789 09', 'CPF [CPF] ou [CPF]', ['cpf']],
+  ['CNPJ 11222333000181 ou 11 222 333 0001 81', 'CNPJ [CNPJ] ou [CNPJ]', ['cnpj']],
+  ['joana arroba exemplo ponto com ponto br, depois', '[EMAIL], depois', ['email']],
+  ['joana (at) exemplo [dot] com e joão @ exemplo . com', '[EMAIL] e [EMAIL]', ['email']],
+  ['e-mail joana@exemplo.com. Depois cliquei', 'e-mail [EMAIL]. Depois cliquei', ['email']],
 ];
+
+const NAO_E_DADO_PESSOAL = ['pedido 20251130123456', 'cnpj 11222333000182', 'o ponto de ônibus', 'encontro at home ponto com amigos'];
 
 describe('mascaramento', () => {
   it.each(MESMA_SAIDA_DA_PIPELINE)('%s', (entrada, texto, tipos) => {
     expect(mascarar(entrada)).toEqual({ texto, tipos });
+  });
+
+  it.each(NAO_E_DADO_PESSOAL)('não mascara número de pedido, CNPJ com dígito errado nem "ponto" comum: %s', (texto) => {
+    expect(mascarar(texto)).toEqual({ texto, tipos: [] });
   });
 
   it('não altera texto sem dado pessoal e é idempotente', () => {
