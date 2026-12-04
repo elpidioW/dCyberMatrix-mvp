@@ -42,6 +42,26 @@ class MascaramentoTest(unittest.TestCase):
             self.assertNotIn(vazou, t)
         self.assertTrue({"nome", "cpf", "telefone", "email", "cartao", "cnpj", "conta_bancaria"} <= set(tipos))
 
+    def test_formatos_alternativos_sao_mascarados(self):
+        # dados fictícios; o CNPJ 11.222.333/0001-81 é o exemplo clássico com dígitos verificadores válidos
+        casos = {"CPF 123 456 789 09": "[CPF]", "cpf 123.456.789 09": "[CPF]", "CNPJ 11222333000181": "[CNPJ]",
+                 "cnpj 11 222 333 0001 81": "[CNPJ]", "joana arroba exemplo ponto com ponto br": "[EMAIL]",
+                 "joana (at) exemplo [dot] com": "[EMAIL]", "joana @ exemplo . com": "[EMAIL]",
+                 "joana ponto silva arroba exemplo ponto com": "[EMAIL]"}
+        for original, marcador in casos.items():
+            with self.subTest(original=original):
+                t, _ = mascarar(original)
+                self.assertIn(marcador, t)
+                self.assertFalse(any(c.isdigit() for c in t) or "joana" in t, t)
+
+    def test_numeros_e_palavras_comuns_nao_viram_documento(self):
+        for original in ("pedido 20251130123456", "cnpj 11222333000182", "o ponto de ônibus", "encontro at home ponto com amigos"):
+            with self.subTest(original=original):
+                self.assertEqual(mascarar(original), (original, []))
+
+    def test_email_no_fim_da_frase_nao_engole_a_proxima_palavra(self):
+        self.assertEqual(mascarar("e-mail joana@exemplo.com. Depois cliquei")[0], "e-mail [EMAIL]. Depois cliquei")
+
     def test_valores_datas_e_dominio_sao_preservados(self):
         original = "Paguei R$ 4.800,00 em 12/11/2026 no site http://pagina-estranha.com/login"
         self.assertEqual(mascarar(original), (original, []))
@@ -62,6 +82,11 @@ class RegrasTest(unittest.TestCase):
         s = analisar("Recebi um e-mail do suporte pedindo para clicar no link e confirmar a senha. Ninguém clicou.")
         self.assertEqual((s.deteccao.resultado, s.classificacao.familia, s.classificacao.estagio), ("ameaca", "F1", "E1"))
         self.assertIs(s.deteccao.incidente_confirmado, False)
+
+    def test_trecho_nao_e_cortado_no_ponto_do_valor(self):
+        texto = "Ontem paguei R$ 4.800,00 no boleto falso. Depois o fornecedor ligou."
+        ini = texto.index("paguei")
+        self.assertEqual(regras._trecho(texto, ini, ini + 6), "Ontem paguei R$ 4.800,00 no boleto falso")
 
     def test_negacao_nao_conta_como_acao(self):
         achados, _, _ = regras.casar("não cliquei e ninguém digitou a senha")
