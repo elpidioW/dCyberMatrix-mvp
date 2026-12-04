@@ -28,31 +28,34 @@ SINAIS = {
     # interação e dano
     "arquivos_cifrados": ("arquivos cifrados ou inacessíveis", r"(arquivo|documento|planilha|pasta|dado|sistema|servidor)s?\b.{0,60}\b(criptografad|cifrad|trancad|travad|bloquead|nao abre|extens)|extensao (estranha|diferente|trocada)|\.(locked|crypt)\b", False),
     "resgate": ("pedido de resgate", r"resgate|(pede|pedem|pedindo|exige|exigindo|cobrando)\b.{0,30}(bitcoin|btc|cripto|pagamento para)|(pagar|pague|bitcoin|btc|cripto).{0,60}(liberar|recuperar|destravar|chave)|(chave|recuperar).{0,40}(bitcoin|btc|pagamento)", False),
-    "malware_ativo": ("programa malicioso em execução ou detectado", r"antivirus.{0,40}(detectou|acusou|achou|encontrou|desativad|desligad)|(virus|trojan|spyware|malware|keylogger|infostealer)\b.{0,30}(no|na) (computador|pc|notebook|celular|servidor|maquina)|mouse.{0,25}(mex|mov).{0,15}sozinho|programa (estranho|desconhecido).{0,30}(rodando|instalad|abrindo)|tela do banco.{0,20}diferente", False),
+    "malware_ativo": ("programa malicioso em execução ou detectado", r"antivirus.{0,40}(detectou|acusou|achou|encontrou|avisou|alertou|apontou|desativad|desligad)|(virus|trojan|spyware|malware|keylogger|infostealer)\b.{0,30}(no|na) (computador|pc|notebook|celular|servidor|maquina)|mouse.{0,25}(mex|mov).{0,15}sozinho|programa (estranho|desconhecido).{0,30}(rodando|instalad|abrindo)|tela do banco.{0,20}diferente", False),
     "instalou": ("instalação de programa", r"\b(instalei|instalou|instalamos|instalaram|executei|executou|rodei|rodou)\b", False),
+    "anexo_executavel": ("anexo ou arquivo executável aberto", r"\b(abri|abriu|abrimos|abriram|executei|executou|cliquei|clicou|baixei|baixou)\b.{0,60}\b(anexo|arquivo)\b.{0,80}(\.exe|\.scr|\.vbs|\.js|\.bat|\.msi|\.iso|executavel)\b", False),
     "senha_informada": ("senha ou código informado", r"\b(digitei|digitou|digitamos|informei|informou|coloquei|colocou|passei|passou|mandei|mandou|enviei|enviou|preenchi|preencheu)\b.{0,40}\b(senha|codigo|token|dados|cartao)|\b(senha|codigo|dados)\b.{0,30}\b(digitad|informad|enviad)", False),
     "clicou": ("clique, download ou resposta", r"\b(cliquei|clicou|clicamos|clicaram|abri|abriu|abrimos|baixei|baixou|baixamos|respondi|respondeu|escaneei|escaneou|entrei no link|entrou no link)\b", False),
     "pagou": ("pagamento feito", r"\b(paguei|pagou|pagamos|pagaram|transferi|transferiu|transferimos|depositei|depositou)\b|\b(fiz|fez|fizemos|fizeram|mandei|mandou) (o |um )?(pix|pagamento|ted|transferencia)|\b(pix|boleto|pagamento|valor)\b.{0,30}\b(foi pago|pago|enviado|caiu na conta de outr)|perd(i|emos|eu)\b.{0,20}(dinheiro|r\$)", False),
+    "perda_financeira": ("dinheiro retirado da conta", r"\b(sumi\w*|tiraram|levaram|debitaram|descontaram|sacaram|transferiram)\b.{0,40}(r\$|reais|dinheiro|saldo|da (minha|nossa) conta)|(r\$|reais|dinheiro|saldo)\b.{0,40}\b(sumiu|sumiram|desapareceu|desapareceram|a menos|zerad)|conta (zerada|esvaziada|sem saldo)", False),
     "debito_nao_reconhecido": ("transação não reconhecida", r"(compra|transacao|debito|cobranca|pix|saque)s?\b.{0,50}(nao reconhec|ninguem reconhec|nao fiz|nao fizemos|desconhecid)|nao reconhec\w*.{0,30}(compra|transacao|debito)|(investimento|plataforma).{0,60}nao (deixa|consigo|libera).{0,15}sacar", True),
     # conta
-    "conta_invadida": ("acesso de terceiro à conta", r"(invadiram|invadid|hackearam|hackead|clonaram|clonad|roubaram|tomaram)\b.{0,40}(conta|e-?mail|whats|insta|rede social|perfil|numero|aplicativo)|(conta|e-?mail|whats\w*|perfil|insta\w*)\b.{0,30}(invadid|hackead|clonad|roubad)|(senha).{0,25}(trocada|mudada|alterada|trocaram|mudaram)|(login|acesso).{0,30}(desconhecid|estranh|de outro (lugar|pais|estado))|(chip|celular).{0,25}(sem sinal|parou de funcionar)|(nao consigo|nao conseguimos|perdi o acesso|perdemos o acesso).{0,30}(entrar|acessar|conta|e-?mail)|(contatos|clientes|amigos).{0,40}(pedido de dinheiro|pedindo dinheiro).{0,30}(meu nome|nosso nome)|(encaminhad|encaminhamento|regra).{0,30}sozinh|(e-?mails?).{0,30}sumindo", False),
+    "conta_invadida": ("acesso de terceiro à conta", r"(invadiram|invadid|hackearam|hackead|clonaram|clonad|roubaram|tomaram)\b.{0,40}(conta|e-?mail|whats|insta|rede social|perfil|numero|aplicativo)|(conta|e-?mail|whats\w*|perfil|insta\w*)\b.{0,30}(invadid|hackead|clonad|roubad)|(senha).{0,25}(trocada|mudada|alterada|trocaram|mudaram)|(login|acesso).{0,30}(desconhecid|estranh|de outro (lugar|pais|estado))|(chip|celular).{0,25}(sem sinal|parou de funcionar)|(nao consigo|nao conseguimos|perdi o acesso|perdemos o acesso).{0,30}(entrar|acessar|conta|e-?mail)|(contatos|clientes|amigos).{0,40}(pedido de dinheiro|pedindo dinheiro).{0,30}(meu nome|nosso nome)|(encaminhad|encaminhamento|regra).{0,30}sozinh|(e-?mails?).{0,30}sumindo|(perdi|perdemos|perdeu|perderam)\b.{0,5}acesso\b.{0,40}(conta|e-?mail|whats\w*|insta\w*|facebook|tiktok|perfil|rede social|gmail|outlook|hotmail)|(trocaram|mudaram|alteraram)\b.{0,30}\bsenha\b|whats\w*\b.{0,30}(saiu do (celular|aparelho)|desconect|deslog)", False),
     "tentativas_de_acesso": ("tentativas de acesso ou verificações em série", r"(varias|muitas|um monte de|dezenas de|seguidas)\b.{0,40}(notificac|codigo|tentativa|pedido)s?.{0,40}(verificacao|login|acesso|autenticacao|entrar)?|tentativas? de (login|acesso)|codigo de verificacao que (nao pedi|ninguem pediu)", True),
     # dados
     "dados_expostos": ("dados expostos a quem não devia", r"(vazou|vazaram|vazado|vazamento)|(dados|cadastro|planilha|lista|base|ficha|documento)s?\b.{0,80}(em (um )?(grupo|forum)|na internet|publicad|expost|aberta? para (qualquer|todo)|qualquer pessoa com o link)|qualquer (um|pessoa) com o link|(enviei|enviou|enviamos|mandei|mandou|mandamos)\b.{0,90}(destinatario errado|pessoa errada|cliente errado|e-?mail errado)|(ex[- ]?funcionari|funcionari|colaborador)\w*.{0,70}(levou|copiou|copia|baixou|acessou).{0,40}(base|lista|dados|clientes|cadastro)", False),
     # site e rede
     "exploracao_app": ("sinal de exploração do site ou sistema", r"(administrador|usuario admin\w*)\b.{0,30}(novo|desconhecid|que ninguem criou|estranho)|plugin.{0,30}(malicios|estranho|falso)|codigo (estranho|injetado|malicioso)|sql ?injection|\bxss\b|(site|loja (virtual|online)).{0,50}redirecionando|(falha|vulnerabilidade).{0,40}(explorad)", False),
     "alerta_vulnerabilidade": ("aviso de vulnerabilidade ou de fornecedor", r"(aviso|alerta|e-?mail)\b.{0,40}(fornecedor|hospedagem|provedor).{0,60}(falha|vulnerab|invas|comprometi)|(falha|vulnerabilidade).{0,40}(no|do|na) (plugin|sistema|site)", True),
-    "indisponivel_ou_desviado": ("serviço indisponível, desviado ou interceptado", r"(site|loja|servico|sistema)\b.{0,30}(fora do ar|caiu|nao carrega|derrubad)|(muitos|excesso de|milhares de|enxurrada de) acessos|\bddos\b|negacao de servico|(endereco|dominio|site)\b.{0,50}(levando|vai|abre|redireciona).{0,20}(outro|outra)|certificado invalido|wi-?fi.{0,60}(ninguem criou|falso|mesmo nome|nao e nosso)|(pagina|site).{0,30}(pichad|desfigurad|trocad|com outra (imagem|mensagem))", True),
+    "indisponivel_ou_desviado": ("serviço indisponível, desviado ou interceptado", r"(site|loja|servico|sistema)\b.{0,30}(fora do ar|caiu|nao carrega|derrubad)|(muitos|excesso de|milhares de|enxurrada de) acessos|\bddos\b|negacao de servico|(endereco|dominio|site)\b.{0,50}(levando|vai|abre|redireciona).{0,20}(outro|outra)|certificado invalido|wi-?fi.{0,60}(ninguem criou|falso|mesmo nome|nao e nosso)|(pagina|site).{0,30}(pichad|desfigurad|trocad|com outra (imagem|mensagem))|(entraram|invadiram|hackearam)\b.{0,30}\b(site|pagina)\b.{0,40}\b(trocaram|mudaram|alteraram|colocaram|substituiram)|(trocaram|mudaram|alteraram|substituiram)\b.{0,20}(pagina (inicial|principal)|conteudo do site|home do site)", True),
     # extorsão, ameaça, abuso
     "ameaca_extorsao": ("ameaça ou chantagem", r"chantag|extors|ameac\w+|(pague|paga|pagar|me pagar|se nao).{0,60}(divulg|publicar|expor|vazar|mostrar|mandar para)|(vou|vai|vao|iremos) (divulgar|publicar|expor|vazar)|(fotos?|videos?|imagens?).{0,40}(intim|nud)|persegu", True),
     "perfil_falso": ("perfil ou domínio falso em nome da empresa ou de pessoa", r"(perfil|conta|pagina|site|loja|dominio)\b.{0,30}(falso|fake|se passando|com (o )?(meu|nosso) nome|imitando|clonad[oa] da)|(usando|usaram)\b.{0,20}(meu|nosso) nome.{0,20}(foto|logo)?", True),
+    "loja_falsa": ("compra não entregue ou loja que sumiu", r"(produto|pedido|encomenda|compra|mercadoria|item)\b.{0,40}\b(nunca chegou|nao chegou|nunca foi entregue|nao foi entregue)|(site|loja|vendedor|anuncio)\b.{0,30}\b(sumiu|saiu do ar|desapareceu|me bloqueou|nos bloqueou|nao responde mais)|(preco|valor)\b.{0,15}\b(muito |bem )?abaixo do (mercado|normal)", True),
     # engenharia social
     "mensagem_recebida": ("contato recebido", r"\b(chegou|chegaram|recebi|recebemos|recebeu|mandaram|enviaram|apareceu|ligaram|ligou|me ligaram|veio)\b|(e-?mail|sms|mensagem|ligacao|whats\w*).{0,40}(dizendo|falando|pedindo|informando)", True),
-    "personificacao": ("alguém se passando por pessoa, empresa ou órgão de confiança", r"(se passando|passando-se|finge|fingindo|dizendo (ser|que e)|falando que e|disse que e|se diz)|\b(suporte|banco|fornecedor|receita|correios|administrador (do|da|de)|equipe de ti|gerente|diretor|chefe|dono|filh[oa]|parente|central de (atendimento|seguranca))\b|remetente.{0,50}(estranh|parecid|diferente)|(dominio|endereco|e-?mail).{0,30}parecid", True),
+    "personificacao": ("alguém se passando por pessoa, empresa ou órgão de confiança", r"(se passando|passando-se|finge|fingindo|dizendo (ser|que e\b)|dizia ser|falando que e\b|disse que e\b|se diz)|(ligac\w*|ligaram|ligou|sms|mensagem|e-?mail|whats\w*|central|gerente|atendente|funcionari\w*|seguranca)\b.{0,20}\bbanco\b|\bbanco\b.{0,20}\b(ligou|ligaram|mandou|mandaram|enviou|enviaram|dizendo|pedindo)|\b(suporte|fornecedor|receita|correios|administrador (do|da|de)|equipe de ti|gerente|diretor|chefe|dono|filh[oa]|parente|central de (atendimento|seguranca))\b|remetente.{0,50}(estranh|parecid|diferente)|(dominio|endereco|e-?mail).{0,30}parecid", True),
     "urgencia_ou_ameaca_de_bloqueio": ("urgência ou ameaça de bloqueio", r"urgen|imediat|hoje mesmo|ate hoje|(sera|vai ser|vao) (bloquead|cancelad|suspens|protestad)|ultim[oa] (aviso|chance)|prazo (acaba|termina|vence)", True),
     "pede_acao": ("pedido de senha, código, pagamento, instalação ou clique", r"(pedindo|pede|pediu|pedem|solicit\w+|manda\w*|para|pra)\b.{0,40}\b(clicar|clique|confirmar|validar|atualizar|pagar|transferir|instalar|baixar|informar|senha|codigo|dados|pix)|\b(clique|valide|confirme|atualize|pague|instale|baixe)\b|(link|botao|qr ?code|anexo|boleto)\b|(mudou|trocou|novos?)\b.{0,25}(banco|conta|dados bancarios|chave pix)", True),
     # benigno
-    "sinal_benigno": ("característica de comunicação legítima", r"propaganda|promocao|newsletter|oferta (da|de) loja|(dentro do|no) (aplicativo|app) oficial|sem link|conferi\w*.{0,50}(esta certo|e verdadeir|e legitim|confirmou)|(cobranca|boleto|valor).{0,40}(de sempre|que ja conhec|habitual)|atualizacao (do|de) (sistema|fabricante|windows|celular)|(duvida|queria saber|gostaria de saber|como (faco|fazer))\b", True),
+    "sinal_benigno": ("característica de comunicação legítima", r"propaganda|promocao|newsletter|oferta (da|de) loja|(dentro do|no) (aplicativo|app) oficial|sem link|conferi\w*.{0,50}(esta certo|e verdadeir|e legitim|confirmou)|(cobranca|boleto|valor).{0,40}(de sempre|que ja conhec|habitual)|como (todo mes|sempre|de costume)|atualizacao (do|de) (sistema|fabricante|windows|celular)|(duvida|queria saber|gostaria de saber|como (faco|fazer))\b", True),
 }
 COMPILADOS = {k: re.compile(v[1]) for k, v in SINAIS.items()}
 
@@ -132,6 +135,7 @@ def classificar(texto: str, contexto: dict | None = None) -> Leitura:
     r.sinais = [(SINAIS[k][0], v) for k, v in s.items() if k != "mensagem_recebida"]
     r.pede_acao = "pede_acao" in s
     tem = s.__contains__
+    dinheiro = tem("pagou") or tem("perda_financeira")  # pago pela vítima ou tirado da conta: dano financeiro (E4)
     sensivel = bool(PESSOAIS_SENSIVEIS.search(util))
     pessoais = sensivel or bool(PESSOAIS.search(util))
 
@@ -149,21 +153,30 @@ def classificar(texto: str, contexto: dict | None = None) -> Leitura:
     elif tem("indisponivel_ou_desviado"):
         r.familia, r.estagio, r.forca, r.tipo = "F6", "E4", "media", "Indisponibilidade ou desvio"
     elif tem("ameaca_extorsao"):
-        r.familia, r.estagio, r.forca, r.tipo = "F8", "E4" if tem("pagou") else "E1", "media", "Ameaça ou chantagem"
+        r.familia, r.estagio, r.forca, r.tipo = "F8", "E4" if dinheiro else "E1", "media", "Ameaça ou chantagem"
     elif tem("perfil_falso"):
         r.familia, r.estagio, r.forca, r.tipo = "F8", "E1", "media", "Perfil falso"
-    elif tem("debito_nao_reconhecido") and not tem("personificacao"):
+    elif tem("loja_falsa") and dinheiro and not tem("personificacao"):  # R4: sem personificação, F7
+        r.familia, r.estagio, r.forca, r.tipo = "F7", "E4", "media", "Loja ou anúncio falso"
+    elif (tem("debito_nao_reconhecido") or tem("perda_financeira")) and not tem("personificacao"):
         r.familia, r.estagio, r.forca, r.tipo = "F7", "E4", "media", "Transação não reconhecida"
     elif tem("alerta_vulnerabilidade"):
         r.familia, r.estagio, r.forca, r.tipo = "F5", "E1", "fraca", "Alerta de vulnerabilidade"
     elif tem("tentativas_de_acesso"):
         r.familia, r.estagio, r.forca, r.tipo = "F3", "E1", "media", "Tentativas de acesso"
     elif tem("senha_informada") and tem("mensagem_recebida"):  # senha entregue após um contato: F1 em E3 (R3)
-        r.familia, r.estagio, r.forca, r.tipo = "F1", "E3", "media", "Phishing"
+        r.familia, r.estagio, r.forca, r.tipo = "F1", "E4" if dinheiro else "E3", "media", "Phishing"
+    elif tem("anexo_executavel") and not dinheiro:  # aberto, sem efeito de malware no equipamento: F1 em E2 (fronteira F1 × F2)
+        r.familia, r.estagio, r.forca, r.tipo = "F1", "E2", "media", "Anexo executável aberto"
     elif (tem("personificacao") or tem("urgencia_ou_ameaca_de_bloqueio")) and (tem("pede_acao") or tem("pagou") or tem("senha_informada") or tem("clicou")):
         r.familia, r.tipo = "F1", "Phishing"
-        r.estagio = "E4" if tem("pagou") else "E3" if tem("senha_informada") or tem("instalou") else "E2" if tem("clicou") else "E1"
+        r.estagio = "E4" if dinheiro else "E3" if tem("senha_informada") or tem("instalou") else "E2" if tem("clicou") else "E1"
         r.forca = "media" if tem("personificacao") else "fraca"
+    elif tem("pagou") and tem("sinal_benigno") and not (tem("urgencia_ou_ameaca_de_bloqueio") or tem("senha_informada") or tem("instalou")
+                                                        or tem("clicou") or re.search(r"golpe|fraude|fals[oa]|beneficiario", util)):
+        # pagamento de rotina ("como todo mês"): não é golpe pelo texto, mas F0 com pagamento é decisão de quem conhece o caso (R8)
+        r.abstencao = {"condicoes": ["A1"], "hipoteses": ["F0", "F7"],
+                       "pergunta": "O pagamento foi para quem você já pagava antes, pelo mesmo canal e com o mesmo beneficiário de sempre?"}
     elif tem("pagou") and tem("pede_acao"):
         r.familia, r.estagio, r.forca, r.tipo = "F7", "E4", "fraca", "Pagamento indevido"
     elif tem("sinal_benigno") and not (tem("senha_informada") or tem("pagou") or tem("instalou") or tem("clicou")):
@@ -192,7 +205,7 @@ def classificar(texto: str, contexto: dict | None = None) -> Leitura:
 
 def estagio_minimo(achados: dict) -> str | None:
     """Menor estágio compatível com o que o relato **afirma** ter acontecido (definições da taxonomia)."""
-    if "pagou" in achados:
+    if "pagou" in achados or "perda_financeira" in achados:
         return "E4"
     if "senha_informada" in achados or "malware_ativo" in achados:
         return "E3"
@@ -206,7 +219,7 @@ def urgencia(estagio: str, ransomware: bool, achados: dict, util: str) -> int:
     if FATO_ANTIGO.search(util):
         return 0
     recente = re.search(r"agora|hoje|\bhj\b|ha (pouco|\d+ (minuto|hora))|acab(ei|ou|amos) de", util)
-    if ransomware or ("pagou" in achados and recente):
+    if ransomware or (("pagou" in achados or "perda_financeira" in achados) and recente):
         return 4
     return {"E4": 3, "E3": 3, "E2": 2}.get(estagio, 1)
 
@@ -214,7 +227,7 @@ def urgencia(estagio: str, ransomware: bool, achados: dict, util: str) -> int:
 def montar_fatores(r: Leitura, s: dict, util: str, pessoais: bool, sensivel: bool) -> None:
     f, e = r.familia, int(r.estagio[1])
     ransomware = r.tipo == "Ransomware"
-    pagou = "pagou" in s
+    pagou = "pagou" in s or "perda_financeira" in s
     if f == "F0":
         r.fatores = {"I": 0, "E": 0, "D": 0, "A": 0, "U": 0}
         return
@@ -293,6 +306,8 @@ def tipos_identificados(r: Leitura, s: dict, util: str) -> list[dict]:
         marca("1.1.4", "execucao", "confirmado", "arquivos_cifrados")
     elif "malware_ativo" in s:
         marca("1.1.5" if "spyware" in util else "1.1", "execucao", "confirmado", "malware_ativo")
+    elif "anexo_executavel" in s:
+        marca("1.1", "execucao", "suspeito", "anexo_executavel")
     elif r.familia == "F1" and re.search(r"anexo|baixar|instalar|aplicativo", util) and "pede_acao" in s:
         marca("1.1", "execucao", "suspeito", "pede_acao")
     if re.search(r"chip.{0,25}sem sinal|sim ?swap", util):
@@ -303,7 +318,7 @@ def tipos_identificados(r: Leitura, s: dict, util: str) -> list[dict]:
         marca("1.7.1", "impacto", "confirmado", "dados_expostos")
     if "indisponivel_ou_desviado" in s and re.search(r"(muitos|excesso de|milhares de) acessos|ddos", util):
         marca("1.3.2", "execucao", "suspeito", "indisponivel_ou_desviado")
-    if "indisponivel_ou_desviado" in s and re.search(r"pichad|desfigurad|outra (imagem|mensagem)", util):
+    if "indisponivel_ou_desviado" in s and re.search(r"pichad|desfigurad|outra (imagem|mensagem)|pagina (inicial|principal)|conteudo do site", util):
         marca("1.7.4", "impacto", "confirmado", "indisponivel_ou_desviado")
     if "ameaca_extorsao" in s:
         marca("1.7.7" if re.search(r"intim|nud", util) else "1.7.6", "impacto", "observado", "ameaca_extorsao")

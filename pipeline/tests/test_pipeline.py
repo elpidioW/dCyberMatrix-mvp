@@ -88,6 +88,44 @@ class RegrasTest(unittest.TestCase):
         ini = texto.index("paguei")
         self.assertEqual(regras._trecho(texto, ini, ini + 6), "Ontem paguei R$ 4.800,00 no boleto falso")
 
+    def test_pagamento_de_rotina_nao_vira_golpe(self):
+        r = regras.classificar("Paguei o boleto do aluguel pelo aplicativo do banco como todo mês, mas o comprovante demorou a aparecer.")
+        self.assertIsNone(r.familia)
+        self.assertNotIn("personificacao", r.achados)  # "aplicativo do banco" não é alguém se passando pelo banco
+        self.assertIn("mesmo beneficiário", r.abstencao["pergunta"])
+
+    def test_banco_so_conta_como_personificacao_quando_alguem_fala_em_nome_dele(self):
+        self.assertIn("personificacao", regras.casar("recebi um sms do banco dizendo que o cartão foi bloqueado")[0])
+        self.assertNotIn("personificacao", regras.casar("alguém puxou a tabela do banco de dados")[0])
+        self.assertNotIn("personificacao", regras.casar("a hospedagem disse que estamos recebendo muito acesso")[0])
+
+    def test_dinheiro_que_sumiu_da_conta_e_impacto_financeiro(self):
+        r = regras.classificar("Ligaram dizendo ser da central do banco e pediram para instalar um aplicativo. "
+                               "Instalei e depois sumiram R$ 3.000,00 da minha conta.")
+        self.assertEqual((r.familia, r.estagio), ("F1", "E4"))
+        self.assertIn("financeiro", r.dimensoes)
+        self.assertEqual(regras.classificar("Sumiram R$ 800,00 da conta da empresa e ninguém fez esse pix.").familia, "F7")
+
+    def test_conta_de_rede_social_invadida(self):
+        r = regras.classificar("Perdemos o acesso ao Instagram da loja. Trocaram o e-mail e a senha.")
+        self.assertEqual((r.familia, r.estagio), ("F3", "E3"))
+        self.assertIn("conta_invadida", regras.casar("passei o código e meu WhatsApp saiu do celular")[0])
+
+    def test_site_com_pagina_trocada_e_f6(self):  # R6: sem sinal de exploração da aplicação
+        r = regras.classificar("Entraram no site da clínica e trocaram a página inicial por uma mensagem de protesto.")
+        self.assertEqual((r.familia, r.estagio), ("F6", "E4"))
+        self.assertIn("1.7.4", [t["id"] for t in r.tipos])
+
+    def test_anexo_executavel_aberto(self):
+        r = regras.classificar("Um funcionário abriu um anexo que dizia ser nota fiscal, era um arquivo .exe. Não aconteceu nada visível.")
+        self.assertEqual((r.familia, r.estagio), ("F1", "E2"))
+        self.assertEqual(regras.classificar("Abri um anexo .exe e depois o antivírus avisou de um vírus.").familia, "F2")
+        self.assertNotIn("anexo_executavel", regras.casar("chegou um anexo .exe mas não abri o arquivo")[0])
+
+    def test_loja_falsa_com_pagamento_e_f7(self):
+        r = regras.classificar("Comprei uma geladeira num site com preço bem abaixo do mercado, paguei no pix e o produto nunca chegou. O site sumiu.")
+        self.assertEqual((r.familia, r.estagio, r.tipo), ("F7", "E4", "Loja ou anúncio falso"))
+
     def test_negacao_nao_conta_como_acao(self):
         achados, _, _ = regras.casar("não cliquei e ninguém digitou a senha")
         self.assertNotIn("clicou", achados)
