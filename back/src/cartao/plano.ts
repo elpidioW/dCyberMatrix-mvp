@@ -56,6 +56,17 @@ export function valePelasRespostas(catalogoId: string, respostas: RespostasChat)
   return CONDICOES_DO_CHAT[catalogoId]?.(respostas) ?? true;
 }
 
+// Ação trocada por outra conforme a resposta do chat. Vale também para o plano da pipeline, que não recebe as respostas.
+const quemJaPagou = (r: RespostasChat) => (r.pagamento_feito === 'sim' ? 'GER-10' : 'GER-08');
+const TROCAS_DO_CHAT: Record<string, (r: RespostasChat) => string> = {
+  'GER-08': quemJaPagou, // "Não pague" contradiz quem já pagou
+  'GER-10': quemJaPagou,
+};
+
+export function trocaPelasRespostas(catalogoId: string, respostas: RespostasChat): string {
+  return TROCAS_DO_CHAT[catalogoId]?.(respostas) ?? catalogoId;
+}
+
 export function meioDoCaso(respostas: RespostasChat, relatoMascarado: string): MeioPagamento | 'nao_sei' | undefined {
   if (respostas.meio_pagamento && respostas.meio_pagamento !== 'nao_sei') return respostas.meio_pagamento;
   const texto = relatoMascarado.normalize('NFD').replace(/\p{Diacritic}/gu, '').toLowerCase();
@@ -155,7 +166,8 @@ export class MontadorDePlano {
     meio: MeioPagamento | 'nao_sei' | undefined,
   ): { catalogo_id: string; horizonte: HorizontePlano }[] {
     const vistas = new Set<string>();
-    return acoes.filter(({ catalogo_id: id }) => {
+    const trocadas = acoes.map((a) => ({ ...a, catalogo_id: trocaPelasRespostas(a.catalogo_id, respostas) }));
+    return trocadas.filter(({ catalogo_id: id }) => {
       const acao = this.acoes.get(id);
       if (!acao || vistas.has(id) || acao.tipo === 'nao_faca' || acao.tipo === 'prevencao') return false;
       if (!valeParaMeio(acao, meio) || !valePelasRespostas(id, respostas)) return false;

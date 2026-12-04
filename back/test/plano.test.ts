@@ -102,6 +102,16 @@ describe('plano do cartão', () => {
     expect(ids(montador.classificado({ ...r03, familia: 'F8', estagio: 'E4' }, {}, undefined))).toEqual(['GER-08', 'GER-09', 'GER-03']);
   });
 
+  it('F8 com pagamento feito troca "não pague" (GER-08) por "não faça novos pagamentos" (GER-10)', () => {
+    const f8 = { ...r03, familia: 'F8', estagio: 'E4' };
+    expect(ids(montador.classificado(f8, { pagamento_feito: 'sim' }, undefined))).toEqual(['GER-10', 'GER-09', 'GER-03']);
+    expect(ids(montador.classificado(f8, { pagamento_feito: 'nao_sei' }, undefined))).toEqual(['GER-08', 'GER-09', 'GER-03']);
+    // o plano da pipeline não conhece a resposta do chat: a troca vale nos dois sentidos
+    const daPipeline = [{ catalogo_id: 'GER-08', horizonte: 'contingencia' as const }, { catalogo_id: 'GER-10', horizonte: 'contingencia' as const }];
+    expect(montador.filtrar(daPipeline, { pagamento_feito: 'sim' }, undefined).map((a) => a.catalogo_id)).toEqual(['GER-10']);
+    expect(montador.filtrar(daPipeline, { pagamento_feito: 'nao' }, undefined).map((a) => a.catalogo_id)).toEqual(['GER-08']);
+  });
+
   it('norma com verificar: true nunca sai como aplica_se; LGPD art. 46 só se aplica com dados pessoais', () => {
     const semDados = montador.classificado(r03, respostasR03, 'boleto').enquadramento;
     expect(semDados.every((e) => e.situacao === 'a_conferir')).toBe(true);
