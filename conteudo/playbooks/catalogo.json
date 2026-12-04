@@ -1978,6 +1978,36 @@
       "fonte": "Rascunho Catálogo de Playbooks e Prevenção (16/11/2026), seção 6.2"
     },
     {
+      "catalogo_id": "GER-10",
+      "tipo": "geral",
+      "playbooks": [],
+      "horizonte": "contingencia",
+      "familias": [
+        "F8"
+      ],
+      "condicao": "Quando o pagamento já foi feito.",
+      "texto": "Não faça novos pagamentos nem negocie. Guarde o comprovante, as mensagens e os prints, procure o banco e registre boletim de ocorrência.",
+      "porque": "Pagar de novo não encerra a chantagem; o comprovante e a conversa são evidência para o banco e para a polícia (CP art. 158).",
+      "quem_executa": "Quem recebeu",
+      "prazo": "Agora",
+      "como_verificar": "Comprovante e mensagens salvos; banco contatado; nenhum novo pagamento",
+      "referencias_tecnicas": [
+        "NIST CSF 2.0 · Respond (RS.AN-07)"
+      ],
+      "normas": [
+        "CP-ART158"
+      ],
+      "relacionadas": [
+        "GER-08"
+      ],
+      "irreversivel": false,
+      "proposta": true,
+      "verificar": true,
+      "versao": "1.0.0",
+      "atualizado_em": "2026-12-03",
+      "fonte": "Proposta da equipe (03/12/2026): variante da GER-08 para quem já pagou"
+    },
+    {
       "catalogo_id": "GER-N01",
       "tipo": "nao_faca",
       "playbooks": [],
