@@ -92,11 +92,14 @@ class Leitura:
     util: str = ""  # texto dobrado, sem as instruções dirigidas ao sistema
 
 
+FIM_DE_ORACAO = re.compile(r"[!?\n;]|\.(?!\d)|(?<!\d)\.")
+
+
 def _trecho(texto: str, ini: int, fim: int) -> str:
     """A oração em torno do trecho casado, do texto original (mascarado), com no máximo ~140 caracteres."""
-    a = max(texto.rfind(c, 0, ini) for c in ".!?\n;") + 1
-    fins = [p for p in (texto.find(c, fim) for c in ".!?\n;") if p >= 0]
-    b = min(fins) if fins else len(texto)
+    limites = [m.start() for m in FIM_DE_ORACAO.finditer(texto)]  # ponto entre dígitos (4.800, 12.11) não fecha a oração
+    a = max([p for p in limites if p < ini], default=-1) + 1
+    b = min([p for p in limites if p >= fim], default=len(texto))
     if b - a > 140:
         a, b = max(a, ini - 50), min(b, fim + 50)
     return texto[a:b].strip(" ,")
