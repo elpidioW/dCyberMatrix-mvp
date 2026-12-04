@@ -209,7 +209,7 @@ Detalhe da regra em `docs/conteudo.md`, seção 4.
    - F1 ou F7 em E1 ou E2 com Pix ou boleto: PB-PIX-BOLETO, variante `sem-pagamento`;
    - F1 em E2: PB-SEN, variante `so-clique`.
 
-   Família sem playbook: ações gerais (F5/F6: GER-07; F8: GER-08 e GER-09; demais: GER-01 a GER-03).
+   Família sem playbook: ações gerais (F5/F6: GER-07; F8: GER-08 e GER-09, com a GER-10 no lugar da GER-08 quando o chat diz que o pagamento foi feito; demais: GER-01 a GER-03).
 5. **Ações condicionais pelas respostas do chat:**
    - `meio_pagamento = pix`: PIX-C02 como primeira ação. Nos outros meios, e em "não sei", PIX-C03.
    - Encaminhamento do MED só quando o meio é Pix.
