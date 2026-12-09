@@ -49,6 +49,10 @@ revisado; onde a taxonomia admite mais de uma leitura, a lista tem mais de um va
 
 O prefixo do `id` agrupa o resumo (F0 a F8, INC para relatos vagos, ROB para robustez). Só dados fictícios.
 
+`"lote": 2` marca os 16 fluxos escritos em 08/12 **antes** da mudança de regras daquele dia (vocabulário por oração e
+estágio pelo que o relato afirma), para medir a mudança fora dos fluxos que a motivaram. Depois de medidos, passam a ser
+conjunto de ajuste como os demais.
+
 ## Cuidados
 
 - **Não ajuste o `esperado` para bater com a saída.** Se a expectativa estava errada pela taxonomia, corrija e registre o
