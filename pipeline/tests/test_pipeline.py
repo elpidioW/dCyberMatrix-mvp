@@ -126,6 +126,40 @@ class RegrasTest(unittest.TestCase):
         r = regras.classificar("Comprei uma geladeira num site com preço bem abaixo do mercado, paguei no pix e o produto nunca chegou. O site sumiu.")
         self.assertEqual((r.familia, r.estagio, r.tipo), ("F7", "E4", "Loja ou anúncio falso"))
 
+    def test_parente_alegado_e_personificacao(self):
+        r = regras.classificar("Alguém ligou dizendo que era meu primo, pediu um pix para o conserto do carro e eu transferi.")
+        self.assertEqual((r.familia, r.estagio), ("F1", "E4"))  # R4: com personificação, não é F7
+
+    def test_aviso_de_desativacao_com_link_e_phishing(self):
+        r = regras.classificar("Recebi um SMS avisando que minha linha seria desativada e pedindo para clicar no link. Não cliquei.")
+        self.assertEqual((r.familia, r.estagio), ("F1", "E1"))
+
+    def test_estagio_sobe_com_transacao_nao_autorizada(self):
+        r = regras.classificar("Hackearam a conta do meu aplicativo do banco e fizeram transferências que eu não autorizei.")
+        self.assertEqual((r.familia, r.estagio), ("F3", "E4"))
+
+    def test_conteudo_ja_publicado_e_f8_em_e4(self):
+        publicado = regras.classificar("Um colega publicou fotos íntimas minhas num fórum e ameaça mandar mais.")
+        so_ameaca = regras.classificar("Um colega ameaça publicar fotos íntimas minhas. Ainda não publicou nada.")
+        self.assertEqual((publicado.familia, publicado.estagio), ("F8", "E4"))
+        self.assertEqual((so_ameaca.familia, so_ameaca.estagio), ("F8", "E1"))
+
+    def test_ameaca_com_condicao_no_fim(self):
+        r = regras.classificar("Chegou um e-mail dizendo que vão mandar um vídeo meu para minha família se eu não depositar dinheiro.")
+        self.assertEqual((r.familia, r.estagio), ("F8", "E1"))
+
+    def test_aviso_no_canal_oficial_nao_vira_golpe(self):
+        oficial = regras.classificar("O app oficial da operadora mostrou um aviso pedindo para atualizar meus dados pelo próprio app. Isso é golpe?")
+        alegado = regras.classificar("Recebi um SMS dizendo ser do app oficial do banco, sem link, pedindo meu código.")
+        self.assertIsNone(oficial.familia)  # inconclusivo (R8): F0 só com confirmação
+        self.assertEqual(oficial.abstencao["hipoteses"], ["F0", "F1"])
+        self.assertEqual(alegado.familia, "F1")
+
+    def test_termos_casam_na_mesma_oracao(self):
+        self.assertIn("malware_ativo", regras.casar("O cursor do notebook da sala de reunião estava se movendo sozinho.")[0])
+        self.assertIn("conta_invadida", regras.casar("Achamos um filtro na caixa do diretor que redireciona as mensagens para um endereço desconhecido.")[0])
+        self.assertIn("indisponivel_ou_desviado", regras.casar("Quem acessa o endereço da clínica cai numa página de cassino.")[0])
+
     def test_negacao_nao_conta_como_acao(self):
         achados, _, _ = regras.casar("não cliquei e ninguém digitou a senha")
         self.assertNotIn("clicou", achados)
