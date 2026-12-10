@@ -1,12 +1,22 @@
 # Produção na EC2: banco, pipeline, back e Caddy (HTTPS). Rodar de infra/aws/app/:
 #   docker compose -f docker-compose.prod.yml --env-file .env up -d --build
 # Só o Caddy publica portas. Banco e pipeline ficam na rede interna (a pipeline não tem autenticação).
+# Todos sem escalada de privilégio e com teto de memória e processos; back e pipeline sem capabilities e com o
+# sistema de arquivos só de leitura.
 name: dcybermatrix
+
+x-endurecido: &endurecido
+  security_opt:
+    - no-new-privileges:true
+  pids_limit: 256
 
 services:
   banco:
+    <<: *endurecido
     image: postgres:16-alpine
     restart: unless-stopped
+    mem_limit: 768m
+    shm_size: 128m
     environment:
       POSTGRES_USER: dcm
       POSTGRES_PASSWORD: ${BANCO_SENHA:?defina BANCO_SENHA no .env}
@@ -20,10 +30,16 @@ services:
       retries: 30
 
   pipeline:
+    <<: *endurecido
     build:
       context: ../../..
       dockerfile: pipeline/Dockerfile
     restart: unless-stopped
+    mem_limit: 768m
+    cap_drop: [ALL]
+    read_only: true
+    tmpfs:
+      - /tmp:size=64m
     environment:
       # auto: regras + modelo na L40S (pela VPN do host); se o modelo falhar, responde só com regras.
       PIPELINE_MOTOR: ${PIPELINE_MOTOR:-auto}
@@ -31,10 +47,16 @@ services:
       PIPELINE_MODELO: ${PIPELINE_MODELO:-gemma2:9b}
 
   back:
+    <<: *endurecido
     build:
       context: ../../..
       dockerfile: back/Dockerfile
     restart: unless-stopped
+    mem_limit: 512m
+    cap_drop: [ALL]
+    read_only: true
+    tmpfs:
+      - /tmp:size=64m
     environment:
       DATABASE_URL: postgres://dcm:${BANCO_SENHA}@banco:5432/dcm
       PORTA: "3000"
@@ -54,14 +76,21 @@ services:
         condition: service_started
 
   caddy:
-    image: caddy:2-alpine
+    <<: *endurecido
+    build:
+      context: caddy
+    image: dcybermatrix-caddy-coraza
     restart: unless-stopped
+    mem_limit: 384m
+    cap_drop: [ALL]
+    cap_add: [NET_BIND_SERVICE]
     ports:
       - "80:80"
       - "443:443"
       - "443:443/udp"
     environment:
       DOMINIO_BACK: ${DOMINIO_BACK:?defina DOMINIO_BACK no .env}
+      WAF_MODO: ${WAF_MODO:-DetectionOnly}
     volumes:
       - ./Caddyfile:/etc/caddy/Caddyfile:ro
       - caddy_dados:/data

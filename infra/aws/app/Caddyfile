@@ -1,7 +1,47 @@
-# HTTPS automático (Let's Encrypt) para o back. Com o proxy da Cloudflare ligado, o certificado continua válido
-# para o modo SSL "Full (strict)".
+# HTTPS automático (Let's Encrypt) e Coraza WAF com o OWASP CRS na frente do back.
+# WAF_MODO no .env: DetectionOnly (só registra) ou On (bloqueia com 403). Comece em DetectionOnly, leia os registros
+# (docker compose logs caddy | grep coraza) e só então ligue On.
+{
+	order coraza_waf first
+}
+
 {$DOMINIO_BACK} {
 	encode gzip
-	header -Server
+
+	header {
+		-Server
+		Strict-Transport-Security "max-age=31536000"
+		X-Content-Type-Options "nosniff"
+		X-Frame-Options "DENY"
+		Referrer-Policy "no-referrer"
+		# Só JSON sai daqui: nada deve ser carregado nem embutido a partir destas respostas.
+		Content-Security-Policy "default-src 'none'; frame-ancestors 'none'"
+	}
+
+	# O back aceita até 32 kB de JSON; o resto nem chega a ele.
+	request_body {
+		max_size 64KB
+	}
+
+	coraza_waf {
+		load_owasp_crs
+		directives `
+			Include @coraza.conf-recommended
+			Include @crs-setup.conf.example
+			# A API usa PUT e PATCH; o CRS só libera GET, HEAD, POST e OPTIONS por padrão.
+			SecAction "id:900200,phase:1,pass,nolog,setvar:'tx.allowed_methods=GET HEAD POST OPTIONS PUT PATCH'"
+			Include @owasp_crs/*.conf
+			SecRuleEngine {$WAF_MODO:DetectionOnly}
+			SecRequestBodyLimit 65536
+			SecRequestBodyInMemoryLimit 65536
+			SecResponseBodyAccess Off
+			# Registro só do que casou com alguma regra, sem os corpos: os relatos têm dados pessoais.
+			SecAuditEngine RelevantOnly
+			SecAuditLogParts ABFHZ
+			SecAuditLogFormat json
+			SecAuditLog /dev/stdout
+		`
+	}
+
 	reverse_proxy back:3000
 }

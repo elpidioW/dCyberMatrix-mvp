@@ -7,7 +7,7 @@ set -euo pipefail
 destino="${1:?uso: infra/aws/implantar.sh ubuntu@IP [chave]}"
 chave="${2:-}"
 raiz="$(cd "$(dirname "$0")/../.." && pwd)"
-ssh_opts=(-o StrictHostKeyChecking=accept-new)
+ssh_opts=(-o StrictHostKeyChecking=accept-new -o IdentitiesOnly=yes)  # sshd aceita só 3 tentativas
 [ -n "$chave" ] && ssh_opts+=(-i "$chave")
 
 [ -f "$raiz/infra/aws/app/.env" ] || { echo "falta infra/aws/app/.env (copie de .env.example)"; exit 1; }
