@@ -171,9 +171,11 @@ Devolve as perguntas de `conteudo/assess/questionario.json` só com o que a tela
 {"status": "ok", "banco": "ok", "pipeline": "ok", "versoes_conteudo": {"taxonomia": "1.0.0", "regra_score": "1.0.0", "catalogo": "1.0.0", "normas": "1.0.0", "questionario": "1.0.0"}}
 ```
 
-### 3.8 Esclarecimento (se der tempo antes de 03/12)
+### 3.8 Esclarecimento (previsto, não implementado)
 
-`POST /api/v1/casos/{protocolo}/esclarecimento` com `{"resposta": "..."}`. Só é aceito em caso inconclusivo que tenha pergunta. Faz uma nova análise, uma vez só (regra da abstenção: no máximo uma rodada).
+**O MVP não tem esta rota.** No caso inconclusivo, o cartão mostra a pergunta de esclarecimento (`abstencao.pergunta`, vinda da pipeline) e orienta a pessoa a fazer um novo relato com essa informação, que gera outro protocolo.
+
+Quando for implementada: `POST /api/v1/casos/{protocolo}/esclarecimento` com `{"resposta": "..."}`. Só é aceito em caso inconclusivo que tenha pergunta. Faz uma nova análise, uma vez só (regra da abstenção: no máximo uma rodada).
 
 ## 4. Serviço da pipeline (Jaime)
 
@@ -221,7 +223,7 @@ Detalhe da regra em `docs/conteudo.md`, seção 4.
 
 ## 6. Pendências com o Brunno (front e conteúdo do chat)
 
-1. Os ids de `tipo_relato` e de `respostas` são provisórios. Quando sair `conteudo/chatbot/`, o schema muda junto.
-2. Trocar o protocolo de exemplo das telas (`DCM-2026-000123`) pelo formato aleatório (seção 2).
+1. ~~Os ids de `tipo_relato` e de `respostas` são provisórios.~~ Resolvido: `conteudo/chatbot/` (PR #12) é validado contra este contrato.
+2. ~~Trocar o protocolo de exemplo das telas pelo formato aleatório.~~ Resolvido: o front usa o formato da seção 2.
 3. O back usa o mesmo mascaramento da pipeline (mesmos marcadores). Nomes só são mascarados quando vêm depois de "meu nome é", "me chamo" ou "aqui é o/a"; nomes soltos no texto passam. O texto do chat não deve prometer mascarar nomes.
 4. Os limites dos casos sem playbook (inconclusivos, F0, F5, F6 e F8) vêm de `conteudo/chatbot/limites.json`; com playbook, valem os `limites` do próprio playbook.

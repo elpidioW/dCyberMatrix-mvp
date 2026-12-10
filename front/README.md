@@ -51,6 +51,5 @@ O projeto está no plano Hobby, que só aceita o dono da conta. Um deploy de pro
 
 ## Pendências
 
-- Perguntas e textos definitivos do chat, consentimento e limites: `conteudo/chatbot/` (hoje estão em `src/paginas/relatar.ts`, marcados `TODO(brunno)`; `versao_texto` do consentimento é `1.0.0` provisória).
-- F0 com ou sem número: hoje mostra o rótulo e o número em texto secundário (dúvida 3 de `docs/progresso-conteudo.md`).
-- Esclarecimento do caso inconclusivo (`POST .../esclarecimento`, seção 3.8 de `docs/api.md`): o cartão mostra a pergunta e sugere novo relato.
+- Consentimento: prazo de guarda do relato, como pedir exclusão e base legal da LGPD seguem marcados `verificar: true` em `conteudo/chatbot/consentimento.json` e não aparecem no chat. Os textos e perguntas do chat já vêm de `conteudo/chatbot/` (`src/chat-conteudo.ts`).
+- Esclarecimento do caso inconclusivo: o back não tem a rota (seção 3.8 de `docs/api.md`); o cartão mostra a pergunta e sugere novo relato.

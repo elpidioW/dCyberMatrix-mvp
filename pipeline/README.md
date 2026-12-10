@@ -43,6 +43,10 @@ levou 71 s (inclui carregar o modelo); as seguintes, cerca de 5 a 7 s.
 
 ## Publicar (Docker / Railway)
 
+**Hospedagem atual (09/12):** EC2 na AWS, em `infra/aws/` (Docker Compose com back, banco, pipeline e Caddy). Ela pode
+fechar a VPN com a UFG, o que o Railway não faz; com a VPN, use `PIPELINE_MOTOR=auto` e `OLLAMA_HOST` com o IP da L40S.
+O roteiro do Railway abaixo fica como referência.
+
 A imagem é construída a partir da **raiz do repositório**, porque a pipeline lê `conteudo/`:
 
 ```bash
@@ -142,6 +146,16 @@ referências; **ninguém conferiu se o texto de cada uma é sustentado pela font
 Modo padrão (`--motor auto`), uma medição, vendo só os totais: detecção 16/18, estado 14/18, família 9/16, estágio 8/16, fatores
 I 10, E 8, D 5, A 9 e U 5 (de 16), score na faixa 6/16, nenhuma ameaça declarada como sem ameaça. Recomendação de ponta a ponta:
 primeira ação aceita 8/18 e 20/43 normas; com a classificação do gabarito, 12/18 e 42/43. **O `dev` é otimista** em relação a isso.
+
+### Só regras (versão publicada), `teste` em 08/12/2026
+Uma medição, só totais, com as regras da `main` (PR #18): detecção 9/18, estado 9/18, família 7/16, estágio 5/16, score na faixa
+3/16, nenhuma ameaça declarada como sem ameaça. Recomendação de ponta a ponta: 7/18 e 13/43 normas. É o que a versão publicada entrega
+hoje: a diferença para o modo combinado está quase toda na detecção e na família.
+
+### Escolha do modelo (08/12/2026)
+Com as mesmas regras e só o modelo trocado, no `dev` (detecção / família / estágio / score na faixa): `gemma2:9b` 11 / 9 / 7 / 7,
+`gemma3:12b` 11 / 7 / 6 / 6 e `qwen2.5:14b` 7 / 6 / 6 / 2. O `qwen2.5:14b` ainda declarou uma ameaça (computador lento, ventoinha
+disparada) como sem ameaça no E2E. Fica o `gemma2:9b`, também o mais rápido (cerca de 6 s por caso).
 
 Foi testada e **abandonada** uma classificação em que o modelo extraía fatos de sim ou não e regras calculavam o resultado: melhorou
 bastante no `dev`, mas no teste não teve ganho consistente (família e estágio caíram em 1 caso, urgência em 3), com o dobro do tempo e

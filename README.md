@@ -15,7 +15,9 @@ O dCyberMatrix recebe o relato de um golpe ou ataque sofrido por uma pequena emp
 | `docs/` | Guia do conteúdo, progresso, revisão de segurança | todos |
 | `back/` | API, banco, motor de score | Kezer |
 | `pipeline/` | Classificadores e serviço HTTP | Jaime |
-| `front/` | Telas | a definir |
+| `front/` | Telas (Chat, Assess e Guide) | Brunno |
+| `e2e/` | Teste de ponta a ponta: relato → back → pipeline → cartão, com invariantes de segurança | Jaime |
+| `infra/aws/` | Hospedagem na AWS: EC2 (Terraform), Docker Compose de produção, Caddy com WAF e VPN para a L40S | Jaime |
 | `dCyberMatrix Protótipo Web.html` | Protótipo web (referência visual) | Wallace |
 
 Demandas e status de cada pessoa: `PROGRESSO.md`.
