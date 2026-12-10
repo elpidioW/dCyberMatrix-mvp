@@ -2,7 +2,7 @@ locals {
   nome = "dcybermatrix-${var.ambiente}"
 }
 
-# Ubuntu 24.04 LTS (x86_64): o cliente da VPN da UFG tem suporte mais garantido em x86 do que em ARM.
+# Ubuntu 24.04 LTS (x86_64). O cliente da VPN da UFG é o OpenVPN, que também roda em ARM; x86 por ser o tipo elegível da conta.
 data "aws_ssm_parameter" "ubuntu" {
   name = "/aws/service/canonical/ubuntu/server/24.04/stable/current/amd64/hvm/ebs-gp3/ami-id"
 }
@@ -107,8 +107,9 @@ resource "aws_instance" "app" {
   user_data = file("${path.module}/user_data.sh")
 
   metadata_options {
-    http_tokens   = "required" # IMDSv2
-    http_endpoint = "enabled"
+    http_tokens                 = "required" # IMDSv2
+    http_endpoint               = "enabled"
+    http_put_response_hop_limit = 1 # só o host alcança o IMDS; os contêineres não pegam as credenciais do papel
   }
 
   root_block_device {

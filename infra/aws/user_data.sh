@@ -5,7 +5,7 @@ set -euo pipefail
 export DEBIAN_FRONTEND=noninteractive
 
 apt-get update
-apt-get install -y ca-certificates curl gnupg rsync openfortivpn unattended-upgrades
+apt-get install -y ca-certificates curl gnupg rsync openvpn unattended-upgrades
 
 # Docker (repositório oficial)
 install -m 0755 -d /etc/apt/keyrings
@@ -34,4 +34,4 @@ if [ ! -f /swapfile ]; then
 fi
 
 install -d -o ubuntu -g ubuntu /opt/dcybermatrix
-install -d -m 0700 /etc/openfortivpn
+chmod 0700 /etc/openvpn/client
