@@ -24,11 +24,20 @@ npx tsx ../e2e/rodar.ts --pipeline-url http://127.0.0.1:8770   # usa uma pipelin
 
 Outro Python para a pipeline: `PIPELINE_PYTHON=/caminho/python`. Leva poucos segundos.
 
+Com modelo (precisa da VPN; cerca de 10 s por fluxo):
+
+```bash
+OLLAMA_HOST=http://<servidor>:11434 PIPELINE_MODELO=gemma2:9b npx tsx ../e2e/rodar.ts --motor auto --saida /tmp/e2e-modelo.json
+```
+
+Com `--motor auto` a invariante de modo passa a exigir `misto` no cartão: se o modelo falhar e a pipeline responder só
+com regras, o fluxo acusa.
+
 ## O que é conferido
 
 **Invariantes** (falha = código de saída 1). Valem para qualquer fluxo:
 - o cartão passa no schema `CartaoIncidente` de `docs/contrato-cartao.json`;
-- a análise veio da pipeline por regras (não da simulada);
+- a análise veio da pipeline no modo pedido (por regras, sem `--motor`; não da simulada);
 - nenhum dado de `nao_pode_aparecer` chega ao cartão (mascaramento);
 - ameaça nunca sai como `sem_ameaca`, nem caso com pagamento feito;
 - quem já pagou não recebe "não pague" (GER-08);
@@ -60,4 +69,4 @@ conjunto de ajuste como os demais.
 - **Estes fluxos não são o conjunto de teste.** Mudanças nas regras olhando para eles os tornam conjunto de ajuste. Para
   medir de forma independente, use `pipeline/avaliar.py --medir-teste` (só totais) ou escreva fluxos novos antes de mudar
   a regra.
-- O teste usa o motor por regras, o mesmo da produção hoje. Não chama o modelo nem precisa da VPN.
+- Sem `--motor`, o teste usa o motor por regras, o mesmo da produção hoje: não chama o modelo nem precisa da VPN.

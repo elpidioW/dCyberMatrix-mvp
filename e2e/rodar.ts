@@ -1,12 +1,13 @@
 /**
- * Teste de ponta a ponta: relato + respostas do chat -> mascaramento do back -> pipeline (HTTP, motor por regras)
+ * Teste de ponta a ponta: relato + respostas do chat -> mascaramento do back -> pipeline (HTTP, por regras ou com modelo)
  * -> cartão montado pelo código real do back. Sem banco: repete o que a fila do back faz (back/src/casos/fila.ts).
  *
  * Uso (a partir de back/, que tem as dependências):
  *   npx tsx ../e2e/rodar.ts [--pipeline-url http://127.0.0.1:8770] [--so F1,ROB-01] [--saida r.json] [--comparar r.json] [--estrito]
+ *                           [--motor regras|auto|modelo]
  *
  * Sem --pipeline-url, sobe a pipeline local (pipeline/.venv/bin/python, ou PIPELINE_PYTHON) com PIPELINE_MOTOR=regras
- * numa porta livre e a encerra no fim. Sai com código 1 se alguma invariante falhar (ou, com --estrito, qualquer
+ * (ou o de --motor; com modelo, OLLAMA_HOST e PIPELINE_MODELO vêm do ambiente) numa porta livre e a encerra no fim. Sai com código 1 se alguma invariante falhar (ou, com --estrito, qualquer
  * expectativa). Veja e2e/README.md.
  */
 import { spawn, type ChildProcess } from 'node:child_process';
@@ -22,6 +23,9 @@ import { criarPipelineHttp } from '../back/src/pipeline/http.js';
 import { conteudoReal, validadorDoCartao } from '../back/test/apoio.js';
 
 const RAIZ = fileURLToPath(new URL('../', import.meta.url));
+const MOTORES = { regras: 'regras', auto: 'misto', modelo: 'modelo' } as const; // PIPELINE_MOTOR -> modo no cartão
+type Motor = keyof typeof MOTORES;
+let modoEsperado: (typeof MOTORES)[Motor] = 'regras';
 
 interface Fluxo {
   id: string;
@@ -54,6 +58,7 @@ function argumentos() {
     saida: valor('--saida'),
     comparar: valor('--comparar'),
     estrito: a.includes('--estrito'),
+    motor: (valor('--motor') ?? 'regras') as Motor,
   };
 }
 
@@ -66,12 +71,12 @@ function portaLivre(): Promise<number> {
   });
 }
 
-async function subirPipeline(): Promise<{ url: string; processo: ChildProcess }> {
+async function subirPipeline(motor: Motor): Promise<{ url: string; processo: ChildProcess }> {
   const porta = await portaLivre();
   const python = process.env.PIPELINE_PYTHON ?? `${RAIZ}pipeline/.venv/bin/python`;
   const processo = spawn(python, ['-m', 'app.servidor'], {
     cwd: `${RAIZ}pipeline`,
-    env: { ...process.env, PIPELINE_MOTOR: 'regras', PIPELINE_HOST: '127.0.0.1', PIPELINE_PORTA: String(porta) },
+    env: { ...process.env, PIPELINE_MOTOR: motor, PIPELINE_HOST: '127.0.0.1', PIPELINE_PORTA: String(porta) },
     stdio: ['ignore', 'ignore', 'pipe'],
   });
   let erro = '';
@@ -92,6 +97,8 @@ async function subirPipeline(): Promise<{ url: string; processo: ChildProcess }>
 
 async function main(): Promise<number> {
   const args = argumentos();
+  if (!(args.motor in MOTORES)) throw new Error(`--motor deve ser um de ${Object.keys(MOTORES).join(', ')}`);
+  modoEsperado = MOTORES[args.motor];
   const todos = (JSON.parse(readFileSync(`${RAIZ}e2e/fluxos.json`, 'utf8')) as { fluxos: Fluxo[] }).fluxos;
   const fluxos = args.so ? todos.filter((f) => args.so!.some((p) => f.id === p || f.id.startsWith(`${p}-`))) : todos;
   const ids = new Set<string>();
@@ -100,7 +107,7 @@ async function main(): Promise<number> {
     ids.add(f.id);
   }
 
-  const local = args.url ? null : await subirPipeline();
+  const local = args.url ? null : await subirPipeline(args.motor);
   const url = args.url ?? local!.url;
   try {
     const montador = new MontadorDeCartao(await conteudoReal());
@@ -151,7 +158,8 @@ async function rodar(
 
   const invariantes: string[] = [];
   if (!validar(cartao)) invariantes.push(`cartão fora do contrato: ${JSON.stringify(validar.errors?.slice(0, 2))}`);
-  if (c.modelo?.modo !== 'regras') invariantes.push(`análise não veio da pipeline por regras (modelo: ${JSON.stringify(c.modelo)})`);
+  // com modelo, cair para "regras" quer dizer que o modelo falhou e a pipeline respondeu só com regras
+  if (c.modelo?.modo !== modoEsperado) invariantes.push(`análise não veio no modo ${modoEsperado} (modelo: ${JSON.stringify(c.modelo)})`);
   const texto = JSON.stringify(cartao);
   for (const dado of f.nao_pode_aparecer ?? []) if (texto.includes(dado)) invariantes.push(`dado pessoal no cartão: "${dado}"`);
   if (f.ameaca && c.estado === 'sem_ameaca') invariantes.push('ameaça dita segura (sem_ameaca)');
