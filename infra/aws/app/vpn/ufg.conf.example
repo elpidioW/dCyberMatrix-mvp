@@ -1,0 +1,20 @@
+# Acrescente estas linhas ao FIM do perfil .ovpn fornecido pela UFG e salve como /etc/openvpn/client/ufg.conf
+# (dono root, chmod 600). O resto do .ovpn (remote, ca, cert, cipher...) fica como veio.
+
+# Credencial de serviço da UFG, em /etc/openvpn/client/ufg.auth (chmod 600): 1ª linha usuário, 2ª linha senha.
+auth-user-pass /etc/openvpn/client/ufg.auth
+auth-nocache
+
+# Reconexão automática
+persist-key
+persist-tun
+keepalive 10 60
+
+# Split tunneling: não aceita a rota padrão do servidor (o tráfego da internet continua saindo pela AWS) nem troca o DNS.
+# As rotas para a rede da UFG que o servidor enviar continuam valendo.
+pull-filter ignore "redirect-gateway"
+pull-filter ignore "dhcp-option DNS"
+
+# Alternativa, se o servidor não enviar rota para a rede da L40S: ignore todas as rotas e declare só a necessária.
+# route-nopull
+# route 10.0.0.0 255.255.255.0
