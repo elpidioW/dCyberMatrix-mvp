@@ -1,0 +1,75 @@
+# Produção na EC2: banco, pipeline, back e Caddy (HTTPS). Rodar de infra/aws/app/:
+#   docker compose -f docker-compose.prod.yml --env-file .env up -d --build
+# Só o Caddy publica portas. Banco e pipeline ficam na rede interna (a pipeline não tem autenticação).
+name: dcybermatrix
+
+services:
+  banco:
+    image: postgres:16-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: dcm
+      POSTGRES_PASSWORD: ${BANCO_SENHA:?defina BANCO_SENHA no .env}
+      POSTGRES_DB: dcm
+    volumes:
+      - banco:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U dcm -d dcm"]
+      interval: 5s
+      timeout: 3s
+      retries: 30
+
+  pipeline:
+    build:
+      context: ../../..
+      dockerfile: pipeline/Dockerfile
+    restart: unless-stopped
+    environment:
+      # auto: regras + modelo na L40S (pela VPN do host); se o modelo falhar, responde só com regras.
+      PIPELINE_MOTOR: ${PIPELINE_MOTOR:-auto}
+      OLLAMA_HOST: ${OLLAMA_HOST:-}
+      PIPELINE_MODELO: ${PIPELINE_MODELO:-gemma2:9b}
+
+  back:
+    build:
+      context: ../../..
+      dockerfile: back/Dockerfile
+    restart: unless-stopped
+    environment:
+      DATABASE_URL: postgres://dcm:${BANCO_SENHA}@banco:5432/dcm
+      PORTA: "3000"
+      ORIGEM_FRONT: ${ORIGEM_FRONT:?defina ORIGEM_FRONT no .env (URL do front na Vercel)}
+      PIPELINE_URL: http://pipeline:8770
+      PIPELINE_TEMPO_LIMITE_MS: ${PIPELINE_TEMPO_LIMITE_MS:-180000}
+      PIPELINE_RECOMENDAR: ligado
+      LIMITE_CASOS_POR_HORA: ${LIMITE_CASOS_POR_HORA:-10}
+      LIMITE_ASSESS_POR_HORA: ${LIMITE_ASSESS_POR_HORA:-10}
+      LIMITE_CONSULTAS_POR_MINUTO: ${LIMITE_CONSULTAS_POR_MINUTO:-120}
+      # Caddy na frente = 1; Caddy + proxy da Cloudflare = 2. Errado, o limite por IP conta o IP do proxy.
+      PROXIES_CONFIAVEIS: ${PROXIES_CONFIAVEIS:-1}
+    depends_on:
+      banco:
+        condition: service_healthy
+      pipeline:
+        condition: service_started
+
+  caddy:
+    image: caddy:2-alpine
+    restart: unless-stopped
+    ports:
+      - "80:80"
+      - "443:443"
+      - "443:443/udp"
+    environment:
+      DOMINIO_BACK: ${DOMINIO_BACK:?defina DOMINIO_BACK no .env}
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy_dados:/data
+      - caddy_config:/config
+    depends_on:
+      - back
+
+volumes:
+  banco:
+  caddy_dados:
+  caddy_config:

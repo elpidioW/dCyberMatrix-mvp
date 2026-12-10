@@ -1,0 +1,16 @@
+# Cliente openfortivpn (FortiGate). Vai em /etc/openfortivpn/ufg.conf, dono root, chmod 600.
+# Use uma credencial de serviço fornecida pela infra da UFG, não um login pessoal.
+host = vpn.exemplo.ufg.br
+port = 443
+username = usuario-de-servico
+password = troque-aqui
+# Impressão digital do certificado do servidor (o openfortivpn mostra na primeira tentativa de conexão)
+trusted-cert = 0000000000000000000000000000000000000000000000000000000000000000
+
+# Split tunneling: só as rotas que o servidor anuncia para a rede da UFG. Se o servidor mandar rota padrão
+# (todo o tráfego), use set-routes = 0 e crie só a rota para a rede da L40S em /etc/ppp/ip-up.d/ (ver README).
+set-routes = 1
+half-internet-routes = 0
+# Não troca o DNS da máquina: o OLLAMA_HOST usa o IP da L40S.
+set-dns = 0
+pppd-use-peerdns = 0

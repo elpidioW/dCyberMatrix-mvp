@@ -1,0 +1,7 @@
+# HTTPS automático (Let's Encrypt) para o back. Com o proxy da Cloudflare ligado, o certificado continua válido
+# para o modo SSL "Full (strict)".
+{$DOMINIO_BACK} {
+	encode gzip
+	header -Server
+	reverse_proxy back:3000
+}
